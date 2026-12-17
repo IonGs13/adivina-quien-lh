@@ -21,7 +21,19 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Preparar la clave privada
+        env:
+          CLAVE_EN_TEXTO: ${{ secrets.CLAVE_EN_TEXTO }}
+        run: |
+          if [ -n "$CLAVE_EN_TEXTO" ]; then
+            echo "$CLAVE_EN_TEXTO" | base64 -d > clave-privada.keystore
+          fi
+
       - name: Compilar APK de prueba
+        env:
+          CLAVE_CONTRASENA_ARCHIVO: ${{ secrets.CLAVE_CONTRASENA_ARCHIVO }}
+          CLAVE_ALIAS: ${{ secrets.CLAVE_ALIAS }}
+          CLAVE_CONTRASENA_LLAVE: ${{ secrets.CLAVE_CONTRASENA_LLAVE }}
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
@@ -41,4 +53,3 @@ jobs:
         run: |
           gh release view apk-de-prueba >/dev/null 2>&1 || gh release create apk-de-prueba --title "APK de prueba" --notes "Versión de prueba de Adivina Quién, compilada automáticamente desde la rama principal."
           gh release upload apk-de-prueba AdivinaQuien.apk --clobber
-          
