@@ -93,6 +93,9 @@ fun AdivinaQuienApp() {
     var winnerName by remember { mutableStateOf("") }
     var winnerSecretName by remember { mutableStateOf("") }
     var mpMessage by remember { mutableStateOf("") }
+    var lobbyStatus by remember { mutableStateOf("Conectando…") }
+    var lastGameStarted by remember { mutableStateOf<Message.GameStarted?>(null) }
+    val appScope = rememberCoroutineScope()
 
     // Cuando el motor del anfitrión entra en juego, avisa a todos.
     fun checkGameplayStarted() {
@@ -178,59 +181,88 @@ fun AdivinaQuienApp() {
             onRoomSelected = { room ->
                 val connection = ClientConnection()
                 clientConnection = connection
-                screen = Screen.LOBBY_CLIENT
-                // La conexión se hace desde la pantalla de la sala.
                 pendingRoom = room
+                lobbyStatus = "Conectando…"
+                screen = Screen.LOBBY_CLIENT
+                appScope.launch {
+                    try {
+                        connection.connect(
+                            host = room.host,
+                            port = room.port,
+                            playerName = playerName.ifBlank { "Jugador" },
+                            onMessage = { message ->
+                                when (message) {
+                                    is Message.RoomJoined -> {
+                                        myPlayerId = message.playerId
+                                        lobbyPlayers = message.players
+                                        lobbyStatus = "Ya estás en la sala. " +
+                                            "Espera a que el anfitrión empiece."
+                                    }
+                                    is Message.PlayersUpdate ->
+                                        lobbyPlayers = message.players
+                                    is Message.ErrorMessage ->
+                                        lobbyStatus = message.text
+                                    is Message.GameStarted -> {
+                                        val cat = categories
+                                            .firstOrNull { it.id == message.categoryId }
+                                        if (cat != null) {
+                                            mpCategory = cat
+                                            mpCharacters = repository.loadCharacters(cat)
+                                            mpTargetName =
+                                                message.targetNames[myPlayerId] ?: ""
+                                            isHostMp = false
+                                            screen = Screen.MP_PICKER
+                                        }
+                                    }
+                                    is Message.AssignTarget -> {
+                                        val cat = categories
+                                            .firstOrNull { it.id == message.categoryId }
+                                        if (cat != null) {
+                                            mpCategory = cat
+                                            mpCharacters = repository.loadCharacters(cat)
+                                            mpTargetName = message.targetName
+                                            isHostMp = false
+                                            screen = Screen.MP_PICKER
+                                        }
+                                    }
+                                    is Message.GameplayStarted ->
+                                        screen = Screen.MP_BOARD
+                                    is Message.GuessWrong -> {
+                                        val name = mpCharacters
+                                            .firstOrNull { it.id == message.characterId }
+                                            ?.name ?: ""
+                                        mpMessage = "No es $name. " +
+                                            "No pasa nada, sigue intentando."
+                                    }
+                                    is Message.GameOver -> {
+                                        winnerName = message.winnerName
+                                        winnerSecretName = mpCharacters
+                                            .firstOrNull {
+                                                it.id == message.secrets[message.winnerId]
+                                            }?.name ?: ""
+                                        screen = Screen.MP_WINNER
+                                    }
+                                    is Message.ReturnToLobby ->
+                                        screen = Screen.LOBBY_CLIENT
+                                    else -> {}
+                                }
+                            },
+                            onDisconnected = {
+                                lobbyStatus = "Se cortó la conexión con la sala."
+                            }
+                        )
+                    } catch (e: Exception) {
+                        lobbyStatus = "No se pudo conectar a la sala."
+                    }
+                }
             },
             onBack = { screen = Screen.HOME }
         )
 
-        Screen.LOBBY_CLIENT -> ClientLobbyScreen(
-            playerName = playerName.ifBlank { "Jugador" },
-            room = pendingRoom,
-            connection = clientConnection,
+        Screen.LOBBY_CLIENT -> LobbyContent(
+            title = "Sala de ${pendingRoom?.hostName ?: ""}",
+            status = lobbyStatus,
             players = lobbyPlayers,
-            onPlayersChange = { lobbyPlayers = it },
-            onGameMessage = { message ->
-                when (message) {
-                    is Message.RoomJoined -> myPlayerId = message.playerId
-                    is Message.AssignTarget -> {
-                        val cat = categories.firstOrNull { it.id == message.categoryId }
-                        if (cat != null) {
-                            mpCategory = cat
-                            mpCharacters = repository.loadCharacters(cat)
-                            mpTargetName = message.targetName
-                            isHostMp = false
-                            screen = Screen.MP_PICKER
-                        }
-                    }
-                    is Message.GameStarted -> {
-                        val cat = categories.firstOrNull { it.id == message.categoryId }
-                        if (cat != null) {
-                            mpCategory = cat
-                            mpCharacters = repository.loadCharacters(cat)
-                            mpTargetName = message.targetNames[myPlayerId] ?: ""
-                            isHostMp = false
-                            screen = Screen.MP_PICKER
-                        }
-                    }
-                    is Message.GameplayStarted -> screen = Screen.MP_BOARD
-                    is Message.GuessWrong -> {
-                        val name = mpCharacters
-                            .firstOrNull { it.id == message.characterId }?.name ?: ""
-                        mpMessage = "No es $name. No pasa nada, sigue intentando."
-                    }
-                    is Message.GameOver -> {
-                        winnerName = message.winnerName
-                        winnerSecretName = mpCharacters
-                            .firstOrNull { it.id == message.secrets[message.winnerId] }
-                            ?.name ?: ""
-                        screen = Screen.MP_WINNER
-                    }
-                    is Message.ReturnToLobby -> screen = Screen.LOBBY_CLIENT
-                    else -> {}
-                }
-            },
             onExit = {
                 clientConnection?.close()
                 clientConnection = null
@@ -239,67 +271,6 @@ fun AdivinaQuienApp() {
             }
         )
 
-        Screen.CATEGORY -> CategoryScreen(
-            categories = categories,
-            onCategorySelected = { selected ->
-                category = selected
-                characters = repository.loadCharacters(selected)
-                val newEngine = GameEngine(testPlayers, characters)
-                // Los jugadores simulados eligen al azar.
-                // Tú eliges en la siguiente pantalla, y tu propio
-                // personaje secreto queda oculto para ti.
-                testPlayers.filter { !it.isHost }.forEach { bot ->
-                    val options = characters.shuffled()
-                    for (option in options) {
-                        if (newEngine.chooseSecret(bot.id, option.id)) break
-                    }
-                }
-                engine = newEngine
-                screen = Screen.PICKER
-            },
-            onBack = { screen = Screen.HOME }
-        )
-
-        Screen.PICKER -> {
-            val currentEngine = engine
-            if (currentEngine != null) {
-                val targetId = currentEngine.targetFor("tu")
-                val targetName = testPlayers.firstOrNull { it.id == targetId }?.name ?: ""
-                PickerScreen(
-                    targetName = targetName,
-                    characters = characters,
-                    onCharacterSelected = { character ->
-                        if (currentEngine.chooseSecret("tu", character.id)) {
-                            screen = Screen.BOARD
-                        }
-                    }
-                )
-            }
-        }
-
-        Screen.BOARD -> {
-            val currentEngine = engine
-            if (currentEngine != null) {
-                BoardScreen(
-                    categoryName = category?.name ?: "",
-                    characters = characters,
-                    engine = currentEngine,
-                    onWin = { screen = Screen.WINNER },
-                    onExit = { screen = Screen.HOME }
-                )
-            }
-        }
-
-        Screen.WINNER -> {
-            val currentEngine = engine
-            val secretId = currentEngine?.secretFor("tu")
-            val secretName = characters.firstOrNull { it.id == secretId }?.name ?: ""
-            WinnerScreen(
-                secretName = secretName,
-                onPlayAgain = { screen = Screen.CATEGORY },
-                onHome = { screen = Screen.HOME }
-            )
-        }
         Screen.MP_CATEGORY -> CategoryScreen(
             categories = categories,
             onCategorySelected = { selected ->
@@ -319,9 +290,11 @@ fun AdivinaQuienApp() {
                         player.id to (players
                             .firstOrNull { it.id == targetId }?.name ?: "")
                     }
-                    server.broadcast(
-                        Message.GameStarted(selected.id, assignments, targetNames)
+                    val started = Message.GameStarted(
+                        selected.id, assignments, targetNames
                     )
+                    lastGameStarted = started
+                    server.broadcast(started)
                     val hostTargetId = engine.targetFor("host") ?: ""
                     mpTargetName = players
                         .firstOrNull { it.id == hostTargetId }?.name ?: ""
@@ -348,7 +321,14 @@ fun AdivinaQuienApp() {
         )
 
         Screen.MP_WAITING -> WaitingScreen(
-            text = "Esperando a que todos elijan su personaje…"
+            text = "Esperando a que todos elijan su personaje…",
+            onResend = if (isHostMp) {
+                {
+                    lastGameStarted?.let { hostServer?.broadcast(it) }
+                }
+            } else {
+                null
+            }
         )
 
         Screen.MP_BOARD -> MpBoardScreen(
@@ -395,7 +375,14 @@ fun AdivinaQuienApp() {
 }
 
 @Composable
-private fun WaitingScreen(text: String) {
+private fun WaitingScreen(text: String, onResend: (() -> Unit)? = null) {
+    // Reenvía el aviso de inicio por si a algún teléfono no le llegó.
+    LaunchedEffect(onResend) {
+        while (onResend != null) {
+            kotlinx.coroutines.delay(3000)
+            onResend()
+        }
+    }
     Column(
         modifier = Modifier
             .fillMaxSize()

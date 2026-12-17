@@ -75,7 +75,7 @@ class HostServer {
                 socket.close()
                 return
             }
-            if (first.version != 12) {
+            if (first.version != 13) {
                 MessageFraming.write(
                     output,
                     Message.ErrorMessage(
