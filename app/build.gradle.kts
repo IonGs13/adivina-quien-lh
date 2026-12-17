@@ -104,8 +104,8 @@ val descargarImagenes by tasks.registering {
     doLast {
         val assetsDir = file("src/main/assets")
         val categoriesDir = File(assetsDir, "categories")
-        val pathRegex = Regex("\"imagePath\"\s*:\s*\"([^\"]+)\"")
-        val urlRegex = Regex("\"imageUrl\"\s*:\s*\"([^\"]+)\"")
+        val pathRegex = Regex(""""imagePath"\s*:\s*"([^"]+)"""")
+        val urlRegex = Regex(""""imageUrl"\s*:\s*"([^"]+)"""")
         categoriesDir.walkTopDown()
             .filter { it.name == "characters.json" }
             .forEach { jsonFile ->
@@ -117,13 +117,13 @@ val descargarImagenes by tasks.registering {
                     if (!target.exists() || target.length() == 0L) {
                         try {
                             target.parentFile.mkdirs()
-                            val connection = java.net.URL(url).openConnection()
+                            val connection = java.net.URI(url).toURL().openConnection()
                             connection.setRequestProperty(
                                 "User-Agent",
                                 "AdivinaQuien/0.7 (proyecto personal)"
                             )
-                            connection.connectTimeout = 15000
-                            connection.readTimeout = 30000
+                            connection.setConnectTimeout(15000)
+                            connection.setReadTimeout(30000)
                             connection.getInputStream().use { input ->
                                 target.outputStream().use { output ->
                                     input.copyTo(output)
