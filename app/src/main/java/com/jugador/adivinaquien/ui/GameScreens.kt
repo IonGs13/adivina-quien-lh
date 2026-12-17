@@ -333,7 +333,8 @@ fun AdivinaQuienApp() {
                                         val cat = categories
                                             .firstOrNull { it.id == message.categoryId }
                                         if (cat != null &&
-                                            screen == Screen.LOBBY_CLIENT
+                                            (screen == Screen.LOBBY_CLIENT ||
+                                                screen == Screen.MP_PICKER)
                                         ) {
                                             mpCategory = cat
                                             mpCharacters = repository.loadCharacters(cat)
@@ -426,14 +427,18 @@ fun AdivinaQuienApp() {
                     Log.d("AdivinaQuien-Assign",
                         "Asignaciones generadas: $assignments")
                     players.filter { !it.isHost }.forEach { player ->
-                        server.sendTo(
+                        val targetId = assignments[player.id] ?: ""
+                        val ok = server.sendTo(
                             player.id,
                             Message.AssignTarget(
                                 categoryId = selected.id,
-                                targetId = assignments[player.id] ?: "",
+                                targetId = targetId,
                                 targetName = targetNames[player.id] ?: ""
                             )
                         )
+                        Log.d("AdivinaQuien-Assign",
+                            "AssignTarget enviado a ${player.id} " +
+                                "-> $targetId (ok=$ok)")
                     }
                     server.broadcast(started)
                     val clientIds = players.filter { !it.isHost }.map { it.id }
