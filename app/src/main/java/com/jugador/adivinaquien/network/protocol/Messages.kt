@@ -1,0 +1,74 @@
+package com.jugador.adivinaquien.network.protocol
+
+import com.jugador.adivinaquien.data.models.Player
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import java.io.DataInputStream
+import java.io.DataOutputStream
+
+// Mensajes que se envían entre el anfitrión y los clientes.
+// Van en JSON por la conexión TCP, con 4 bytes antes que
+// indican el tamaño del mensaje.
+@Serializable
+sealed class Message {
+
+    // Un cliente pide entrar a la sala.
+    @Serializable
+    @SerialName("join_room")
+    data class JoinRoom(val playerName: String) : Message()
+
+    // El anfitrión confirma la entrada y manda la lista de jugadores.
+    @Serializable
+    @SerialName("room_joined")
+    data class RoomJoined(
+        val playerId: String,
+        val players: List<Player>
+    ) : Message()
+
+    // La lista de jugadores cambió: alguien entró o salió.
+    @Serializable
+    @SerialName("players_update")
+    data class PlayersUpdate(val players: List<Player>) : Message()
+
+    // Algo salió mal.
+    @Serializable
+    @SerialName("error")
+    data class ErrorMessage(val text: String) : Message()
+}
+
+// Convierte mensajes a texto JSON y de vuelta, y los escribe
+// y lee de la conexión con su tamaño por delante.
+object MessageFraming {
+
+    private val json = Json {
+        classDiscriminator = "type"
+        ignoreUnknownKeys = true
+    }
+
+    fun write(output: DataOutputStream, message: Message) {
+        val bytes = json.encodeToString(Message.serializer(), message)
+            .toByteArray(Charsets.UTF_8)
+        synchronized(output) {
+            output.writeInt(bytes.size)
+            output.write(bytes)
+            output.flush()
+        }
+    }
+
+    // Devuelve null si la conexión se cerró.
+    fun read(input: DataInputStream): Message? {
+        val size = try {
+            input.readInt()
+        } catch (e: Exception) {
+            return null
+        }
+        if (size <= 0 || size > 1_000_000) return null
+        val bytes = ByteArray(size)
+        input.readFully(bytes)
+        return json.decodeFromString(
+            Message.serializer(),
+            String(bytes, Charsets.UTF_8)
+        )
+    }
+}

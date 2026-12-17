@@ -22,8 +22,13 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -44,10 +49,16 @@ import com.jugador.adivinaquien.data.models.Character
 import com.jugador.adivinaquien.data.models.Player
 import com.jugador.adivinaquien.game.GameEngine
 import com.jugador.adivinaquien.game.GuessResult
+import com.jugador.adivinaquien.network.ClientConnection
+import com.jugador.adivinaquien.network.DiscoveredRoom
+import com.jugador.adivinaquien.network.HostServer
+import com.jugador.adivinaquien.network.NsdHelper
+import com.jugador.adivinaquien.network.protocol.Message
+import kotlinx.coroutines.launch
 
 // Pantallas de la aplicación. Por ahora se cambia de pantalla
 // con estado, sin biblioteca de navegación.
-private enum class Screen { HOME, CATEGORY, PICKER, BOARD, WINNER }
+private enum class Screen { HOME, CATEGORY, PICKER, BOARD, WINNER, LOBBY_HOST, JOIN, LOBBY_CLIENT }
 
 // Jugadores de la partida de prueba en un solo teléfono.
 // En la fase de red serán jugadores reales en otros teléfonos.
@@ -67,10 +78,48 @@ fun AdivinaQuienApp() {
     var category by remember { mutableStateOf<Category?>(null) }
     var characters by remember { mutableStateOf<List<Character>>(emptyList()) }
     var engine by remember { mutableStateOf<GameEngine?>(null) }
+    var playerName by remember { mutableStateOf("") }
+    var lobbyPlayers by remember { mutableStateOf<List<Player>>(emptyList()) }
+    var clientConnection by remember { mutableStateOf<ClientConnection?>(null) }
+    var pendingRoom by remember { mutableStateOf<DiscoveredRoom?>(null) }
 
     when (screen) {
         Screen.HOME -> HomeScreen(
-            onPlay = { screen = Screen.CATEGORY }
+            playerName = playerName,
+            onPlayerNameChange = { playerName = it },
+            onPlay = { screen = Screen.CATEGORY },
+            onCreateRoom = { screen = Screen.LOBBY_HOST },
+            onJoinRoom = { screen = Screen.JOIN }
+        )
+
+        Screen.LOBBY_HOST -> HostLobbyScreen(
+            hostName = playerName.ifBlank { "Anfitrión" },
+            onExit = { screen = Screen.HOME }
+        )
+
+        Screen.JOIN -> JoinScreen(
+            onRoomSelected = { room ->
+                val connection = ClientConnection()
+                clientConnection = connection
+                screen = Screen.LOBBY_CLIENT
+                // La conexión se hace desde la pantalla de la sala.
+                pendingRoom = room
+            },
+            onBack = { screen = Screen.HOME }
+        )
+
+        Screen.LOBBY_CLIENT -> ClientLobbyScreen(
+            playerName = playerName.ifBlank { "Jugador" },
+            room = pendingRoom,
+            connection = clientConnection,
+            players = lobbyPlayers,
+            onPlayersChange = { lobbyPlayers = it },
+            onExit = {
+                clientConnection?.close()
+                clientConnection = null
+                lobbyPlayers = emptyList()
+                screen = Screen.HOME
+            }
         )
 
         Screen.CATEGORY -> CategoryScreen(
@@ -138,7 +187,13 @@ fun AdivinaQuienApp() {
 }
 
 @Composable
-private fun HomeScreen(onPlay: () -> Unit) {
+private fun HomeScreen(
+    playerName: String,
+    onPlayerNameChange: (String) -> Unit,
+    onPlay: () -> Unit,
+    onCreateRoom: () -> Unit,
+    onJoinRoom: () -> Unit
+) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -156,17 +211,201 @@ private fun HomeScreen(onPlay: () -> Unit) {
             text = "Adivina tu personaje secreto antes que los demás.",
             textAlign = TextAlign.Center
         )
-        Spacer(modifier = Modifier.height(32.dp))
-        Button(onClick = onPlay, modifier = Modifier.fillMaxWidth()) {
+        Spacer(modifier = Modifier.height(24.dp))
+        OutlinedTextField(
+            value = playerName,
+            onValueChange = onPlayerNameChange,
+            label = { Text("Tu nombre") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        Button(onClick = onCreateRoom, modifier = Modifier.fillMaxWidth()) {
+            Text("Crear sala")
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        Button(onClick = onJoinRoom, modifier = Modifier.fillMaxWidth()) {
+            Text("Unirse a una sala")
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        OutlinedButton(onClick = onPlay, modifier = Modifier.fillMaxWidth()) {
             Text("Jugar en este teléfono")
         }
         Spacer(modifier = Modifier.height(12.dp))
         Text(
-            text = "Partida de prueba contra dos jugadores simulados. " +
-                "El modo con varios teléfonos llega en la siguiente fase.",
+            text = "Para jugar con otros teléfonos, todos deben estar " +
+                "conectados a la misma red WiFi.",
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.bodySmall
         )
+    }
+}
+
+// Sala del anfitrión: anuncia la sala en la WiFi y muestra
+// los jugadores que van entrando.
+@Composable
+private fun HostLobbyScreen(hostName: String, onExit: () -> Unit) {
+    val context = LocalContext.current
+    val server = remember { HostServer() }
+    val nsd = remember { NsdHelper(context) }
+    val players by server.players.collectAsState()
+
+    DisposableEffect(Unit) {
+        val port = server.start(hostName)
+        nsd.registerRoom(hostName, port)
+        onDispose {
+            nsd.unregisterRoom()
+            server.stop()
+        }
+    }
+
+    LobbyContent(
+        title = "Sala de $hostName",
+        status = "Esperando jugadores en la misma WiFi…",
+        players = players,
+        onExit = onExit
+    )
+}
+
+// Busca salas en la WiFi y deja elegir una.
+@Composable
+private fun JoinScreen(
+    onRoomSelected: (DiscoveredRoom) -> Unit,
+    onBack: () -> Unit
+) {
+    val context = LocalContext.current
+    val nsd = remember { NsdHelper(context) }
+    var rooms by remember { mutableStateOf<List<DiscoveredRoom>>(emptyList()) }
+
+    DisposableEffect(Unit) {
+        nsd.discoverRooms { room ->
+            rooms = (rooms.filter { it.serviceName != room.serviceName } + room)
+        }
+        onDispose { nsd.stopDiscovery() }
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(24.dp),
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(
+            text = "Salas en tu WiFi",
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Bold
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        if (rooms.isEmpty()) {
+            Text("Buscando salas… Asegúrate de que el anfitrión ya creó su sala.")
+        } else {
+            rooms.forEach { room ->
+                Button(
+                    onClick = { onRoomSelected(room) },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Sala de ${room.hostName}")
+                }
+                Spacer(modifier = Modifier.height(12.dp))
+            }
+        }
+        Spacer(modifier = Modifier.height(12.dp))
+        OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
+            Text("Volver")
+        }
+    }
+}
+
+// Sala vista por un cliente: se conecta y muestra los jugadores.
+@Composable
+private fun ClientLobbyScreen(
+    playerName: String,
+    room: DiscoveredRoom?,
+    connection: ClientConnection?,
+    players: List<Player>,
+    onPlayersChange: (List<Player>) -> Unit,
+    onExit: () -> Unit
+) {
+    var status by remember { mutableStateOf("Conectando…") }
+    val scope = rememberCoroutineScope()
+
+    LaunchedEffect(room) {
+        if (room != null && connection != null) {
+            scope.launch {
+                try {
+                    connection.connect(
+                        host = room.host,
+                        port = room.port,
+                        playerName = playerName,
+                        onMessage = { message ->
+                            when (message) {
+                                is Message.RoomJoined -> {
+                                    onPlayersChange(message.players)
+                                    status = "Ya estás en la sala. " +
+                                        "Espera a que el anfitrión empiece."
+                                }
+                                is Message.PlayersUpdate ->
+                                    onPlayersChange(message.players)
+                                is Message.ErrorMessage -> status = message.text
+                                else -> {}
+                            }
+                        },
+                        onDisconnected = {
+                            status = "Se cortó la conexión con la sala."
+                        }
+                    )
+                } catch (e: Exception) {
+                    status = "No se pudo conectar a la sala."
+                }
+            }
+        }
+    }
+
+    LobbyContent(
+        title = "Sala de ${room?.hostName ?: ""}",
+        status = status,
+        players = players,
+        onExit = onExit
+    )
+}
+
+@Composable
+private fun LobbyContent(
+    title: String,
+    status: String,
+    players: List<Player>,
+    onExit: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(24.dp)
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Bold
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(status)
+        Spacer(modifier = Modifier.height(24.dp))
+        Text(
+            text = "Jugadores (${players.size})",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold
+        )
+        Spacer(modifier = Modifier.height(12.dp))
+        players.forEach { player ->
+            Text(
+                text = if (player.isHost) "${player.name} (anfitrión)" else player.name,
+                style = MaterialTheme.typography.bodyLarge
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+        }
+        Spacer(modifier = Modifier.weight(1f))
+        OutlinedButton(onClick = onExit, modifier = Modifier.fillMaxWidth()) {
+            Text("Salir de la sala")
+        }
     }
 }
 

@@ -1,0 +1,119 @@
+package com.jugador.adivinaquien.network
+
+import com.jugador.adivinaquien.data.models.Player
+import com.jugador.adivinaquien.network.protocol.Message
+import com.jugador.adivinaquien.network.protocol.MessageFraming
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+import java.io.DataInputStream
+import java.io.DataOutputStream
+import java.net.ServerSocket
+import java.net.Socket
+import java.util.UUID
+
+// Servidor del anfitrión: acepta conexiones de otros teléfonos
+// en la misma WiFi y mantiene la lista de jugadores de la sala.
+class HostServer {
+
+    private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
+    private var serverSocket: ServerSocket? = null
+
+    // Conexiones abiertas, por identificador de jugador.
+    private val clients = mutableMapOf<String, DataOutputStream>()
+
+    private val _players = MutableStateFlow<List<Player>>(emptyList())
+    val players: StateFlow<List<Player>> = _players
+
+    // Arranca el servidor y devuelve el puerto que quedó abierto.
+    // El anfitrión se agrega como primer jugador.
+    fun start(hostName: String): Int {
+        val socket = ServerSocket(0)
+        serverSocket = socket
+        _players.value = listOf(
+            Player(id = "host", name = hostName, isHost = true)
+        )
+        scope.launch {
+            while (!socket.isClosed) {
+                try {
+                    val client = socket.accept()
+                    launch { handleClient(client) }
+                } catch (e: Exception) {
+                    break
+                }
+            }
+        }
+        return socket.localPort
+    }
+
+    fun stop() {
+        try {
+            serverSocket?.close()
+        } catch (e: Exception) {
+            // Ya estaba cerrado.
+        }
+        scope.cancel()
+    }
+
+    // Atiende a un cliente: espera su JoinRoom, lo agrega a la
+    // sala y avisa a todos de la lista actualizada.
+    private fun handleClient(socket: Socket) {
+        var playerId: String? = null
+        try {
+            val input = DataInputStream(socket.getInputStream())
+            val output = DataOutputStream(socket.getOutputStream())
+
+            val first = MessageFraming.read(input)
+            if (first !is Message.JoinRoom) {
+                socket.close()
+                return
+            }
+
+            val id = UUID.randomUUID().toString()
+            playerId = id
+            synchronized(clients) { clients[id] = output }
+            val player = Player(id = id, name = first.playerName, isHost = false)
+            _players.value = _players.value + player
+
+            MessageFraming.write(
+                output,
+                Message.RoomJoined(playerId = id, players = _players.value)
+            )
+            broadcast(Message.PlayersUpdate(_players.value))
+
+            // Queda escuchando hasta que el cliente se desconecte.
+            while (MessageFraming.read(input) != null) {
+                // En esta fase el cliente no manda más mensajes.
+            }
+        } catch (e: Exception) {
+            // El cliente se desconectó o hubo un error de red.
+        } finally {
+            playerId?.let { id ->
+                synchronized(clients) { clients.remove(id) }
+                _players.value = _players.value.filter { it.id != id }
+                broadcast(Message.PlayersUpdate(_players.value))
+            }
+            try {
+                socket.close()
+            } catch (e: Exception) {
+                // Ya estaba cerrado.
+            }
+        }
+    }
+
+    // Manda un mensaje a todos los clientes conectados.
+    fun broadcast(message: Message) {
+        val outputs = synchronized(clients) { clients.values.toList() }
+        outputs.forEach { output ->
+            try {
+                MessageFraming.write(output, message)
+            } catch (e: Exception) {
+                // Ese cliente ya no está; se limpia al desconectarse.
+            }
+        }
+    }
+}
