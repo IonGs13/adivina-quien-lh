@@ -32,7 +32,7 @@ android {
     // Si la clave no está presente (por ejemplo, en compilaciones locales),
     // se usa la firma temporal de prueba de siempre.
     signingConfigs {
-        getByName("debug") {
+        create("privada") {
             if (clavePrivada.exists() &&
                 !contrasenaArchivo.isNullOrEmpty() &&
                 !aliasClave.isNullOrEmpty() &&
@@ -46,6 +46,15 @@ android {
         }
     }
     buildTypes {
+        debug {
+            if (clavePrivada.exists() &&
+                !contrasenaArchivo.isNullOrEmpty() &&
+                !aliasClave.isNullOrEmpty() &&
+                !contrasenaLlave.isNullOrEmpty()
+            ) {
+                signingConfig = signingConfigs.getByName("privada")
+            }
+        }
         release {
             isMinifyEnabled = false
             proguardFiles(
