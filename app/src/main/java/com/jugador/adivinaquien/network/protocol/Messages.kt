@@ -16,7 +16,7 @@ sealed class Message {
     // Un cliente pide entrar a la sala.
     @Serializable
     @SerialName("join_room")
-    data class JoinRoom(val playerName: String) : Message()
+    data class JoinRoom(val playerName: String, val version: Int = 0) : Message()
 
     // El anfitrión confirma la entrada y manda la lista de jugadores.
     @Serializable
@@ -111,9 +111,17 @@ object MessageFraming {
         if (size <= 0 || size > 1_000_000) return null
         val bytes = ByteArray(size)
         input.readFully(bytes)
-        return json.decodeFromString(
-            Message.serializer(),
-            String(bytes, Charsets.UTF_8)
-        )
+        return try {
+            json.decodeFromString(
+                Message.serializer(),
+                String(bytes, Charsets.UTF_8)
+            )
+        } catch (e: Exception) {
+            // Mensaje de una versión distinta de la aplicación.
+            Message.ErrorMessage(
+                "Hay una versión distinta de la aplicación en la sala. " +
+                    "Actualicen todos a la misma versión."
+            )
+        }
     }
 }

@@ -75,6 +75,17 @@ class HostServer {
                 socket.close()
                 return
             }
+            if (first.version != 11) {
+                MessageFraming.write(
+                    output,
+                    Message.ErrorMessage(
+                        "Tu aplicación está en una versión anterior. " +
+                            "Actualízala para poder jugar."
+                    )
+                )
+                socket.close()
+                return
+            }
 
             val id = UUID.randomUUID().toString()
             playerId = id
