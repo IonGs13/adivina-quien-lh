@@ -42,6 +42,17 @@ sealed class Message {
         val targetName: String
     ) : Message()
 
+    // El anfitrión empieza la partida y avisa a todos a la vez.
+    // assignments dice a quién le elige cada jugador; no trae
+    // ningún personaje secreto.
+    @Serializable
+    @SerialName("game_started")
+    data class GameStarted(
+        val categoryId: String,
+        val assignments: Map<String, String>,
+        val targetNames: Map<String, String>
+    ) : Message()
+
     // Un cliente eligió el personaje secreto de su jugador asignado.
     @Serializable
     @SerialName("character_chosen")

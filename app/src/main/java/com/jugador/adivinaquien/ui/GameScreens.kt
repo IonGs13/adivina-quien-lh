@@ -204,6 +204,16 @@ fun AdivinaQuienApp() {
                             screen = Screen.MP_PICKER
                         }
                     }
+                    is Message.GameStarted -> {
+                        val cat = categories.firstOrNull { it.id == message.categoryId }
+                        if (cat != null) {
+                            mpCategory = cat
+                            mpCharacters = repository.loadCharacters(cat)
+                            mpTargetName = message.targetNames[myPlayerId] ?: ""
+                            isHostMp = false
+                            screen = Screen.MP_PICKER
+                        }
+                    }
                     is Message.GameplayStarted -> screen = Screen.MP_BOARD
                     is Message.GuessWrong -> {
                         val name = mpCharacters
@@ -300,16 +310,18 @@ fun AdivinaQuienApp() {
                     mpCharacters = repository.loadCharacters(selected)
                     val engine = GameEngine(players, mpCharacters)
                     mpEngine = engine
-                    // A cada cliente se le manda solo su asignación.
-                    players.filter { !it.isHost }.forEach { player ->
-                        val targetId = engine.targetFor(player.id) ?: ""
-                        val targetName = players
-                            .firstOrNull { it.id == targetId }?.name ?: ""
-                        server.sendTo(
-                            player.id,
-                            Message.AssignTarget(selected.id, targetId, targetName)
-                        )
+                    // Se avisa a todos a la vez quién le elige a quién.
+                    val assignments = players.associate {
+                        it.id to (engine.targetFor(it.id) ?: "")
                     }
+                    val targetNames = players.associate { player ->
+                        val targetId = assignments[player.id] ?: ""
+                        player.id to (players
+                            .firstOrNull { it.id == targetId }?.name ?: "")
+                    }
+                    server.broadcast(
+                        Message.GameStarted(selected.id, assignments, targetNames)
+                    )
                     val hostTargetId = engine.targetFor("host") ?: ""
                     mpTargetName = players
                         .firstOrNull { it.id == hostTargetId }?.name ?: ""
