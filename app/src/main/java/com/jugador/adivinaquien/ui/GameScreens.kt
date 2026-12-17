@@ -100,6 +100,9 @@ fun AdivinaQuienApp() {
     var lastGameStarted by remember { mutableStateOf<Message.GameStarted?>(null) }
     var mpTargetId by remember { mutableStateOf("") }
     val assignAcked = remember { mutableStateListOf<String>() }
+    val chosenIds = remember { mutableStateListOf<String>() }
+    var diagCount by remember { mutableStateOf(0) }
+    var diagLast by remember { mutableStateOf("ninguno") }
     val appScope = rememberCoroutineScope()
 
     // Cuando el motor del anfitrión entra en juego, avisa a todos.
@@ -177,6 +180,9 @@ fun AdivinaQuienApp() {
                                 Log.d("AdivinaQuien-Assign",
                                     "Elección de $senderId aceptada: $accepted")
                                 if (accepted) {
+                                    if (senderId !in chosenIds) {
+                                        chosenIds.add(senderId)
+                                    }
                                     checkGameplayStarted()
                                 } else {
                                     server.sendTo(
@@ -290,6 +296,20 @@ fun AdivinaQuienApp() {
                             port = room.port,
                             playerName = playerName.ifBlank { "Jugador" },
                             onMessage = { message ->
+                                diagCount += 1
+                                diagLast = when (message) {
+                                    is Message.RoomJoined -> "entrada a la sala"
+                                    is Message.PlayersUpdate -> "lista de jugadores"
+                                    is Message.AssignTarget -> "asignación"
+                                    is Message.GameStarted -> "inicio de partida"
+                                    is Message.GameplayStarted -> "a adivinar"
+                                    is Message.CharacterRejected -> "elección rechazada"
+                                    is Message.GuessWrong -> "adivinanza fallida"
+                                    is Message.GameOver -> "fin de la partida"
+                                    is Message.ReturnToLobby -> "volver a la sala"
+                                    is Message.ErrorMessage -> "error"
+                                    else -> "otro"
+                                }
                                 when (message) {
                                     is Message.RoomJoined -> {
                                         myPlayerId = message.playerId
@@ -322,8 +342,12 @@ fun AdivinaQuienApp() {
                                             Log.d("AdivinaQuien-Assign",
                                                 "Abriendo elección para " +
                                                     mpTargetName)
+                                            connection.send(Message.AssignAck)
+                                        } else if (cat == null) {
+                                            lobbyStatus = "Llegó la asignación " +
+                                                "pero no se encontró la " +
+                                                "categoría ${message.categoryId}."
                                         }
-                                        connection.send(Message.AssignAck)
                                     }
                                     is Message.AssignTarget -> {
                                         Log.d("AdivinaQuien-Assign",
@@ -345,8 +369,12 @@ fun AdivinaQuienApp() {
                                             Log.d("AdivinaQuien-Assign",
                                                 "Abriendo elección para " +
                                                     mpTargetName)
+                                            connection.send(Message.AssignAck)
+                                        } else if (cat == null) {
+                                            lobbyStatus = "Llegó la asignación " +
+                                                "pero no se encontró la " +
+                                                "categoría ${message.categoryId}."
                                         }
-                                        connection.send(Message.AssignAck)
                                     }
                                     is Message.CharacterRejected -> {
                                         mpMessage = "Ese personaje ya fue " +
@@ -390,7 +418,9 @@ fun AdivinaQuienApp() {
 
         Screen.LOBBY_CLIENT -> LobbyContent(
             title = "Sala de ${pendingRoom?.hostName ?: ""}",
-            status = lobbyStatus,
+            status = lobbyStatus +
+                "\nEsperando a que el anfitrión elija la categoría…" +
+                "\nMensajes recibidos: $diagCount · Último: $diagLast",
             players = lobbyPlayers,
             onExit = {
                 clientConnection?.close()
@@ -424,6 +454,7 @@ fun AdivinaQuienApp() {
                     )
                     lastGameStarted = started
                     assignAcked.clear()
+                    chosenIds.clear()
                     Log.d("AdivinaQuien-Assign",
                         "Asignaciones generadas: $assignments")
                     players.filter { !it.isHost }.forEach { player ->
@@ -481,6 +512,7 @@ fun AdivinaQuienApp() {
             onCharacterSelected = { character ->
                 if (isHostMp) {
                     if (mpEngine?.chooseSecret("host", character.id) == true) {
+                        if ("host" !in chosenIds) chosenIds.add("host")
                         screen = Screen.MP_WAITING
                         checkGameplayStarted()
                     }
@@ -497,7 +529,14 @@ fun AdivinaQuienApp() {
         )
 
         Screen.MP_WAITING -> WaitingScreen(
-            text = "Esperando a que todos elijan su personaje…",
+            text = if (isHostMp) {
+                val total = hostServer?.players?.value?.size ?: 0
+                "Esperando a los demás jugadores…\n" +
+                    "Ya eligieron ${chosenIds.size} de $total.\n" +
+                    "Confirmaron su asignación: ${assignAcked.size}."
+            } else {
+                "Ya elegiste. Esperando a que todos elijan su personaje…"
+            },
             onResend = if (isHostMp) {
                 {
                     lastGameStarted?.let { hostServer?.broadcast(it) }
@@ -598,6 +637,11 @@ private fun MpBoardScreen(
             fontWeight = FontWeight.Bold
         )
         Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            "Es tu turno: pregunta en voz alta, descarta " +
+                "personajes y adivina quién eres."
+        )
+        Spacer(modifier = Modifier.height(4.dp))
         Text(shownMessage)
         Spacer(modifier = Modifier.height(16.dp))
         Box(modifier = Modifier.weight(1f)) {
@@ -968,7 +1012,7 @@ private fun PickerScreen(
             .padding(16.dp)
     ) {
         Text(
-            text = "Elige un personaje para: $targetName",
+            text = "Es tu turno: elige un personaje para $targetName",
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.Bold
         )
