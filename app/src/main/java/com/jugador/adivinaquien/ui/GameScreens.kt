@@ -198,6 +198,73 @@ fun AdivinaQuienApp() {
             }
         )
 
+        Screen.CATEGORY -> CategoryScreen(
+            categories = categories,
+            onCategorySelected = { selected ->
+                category = selected
+                characters = repository.loadCharacters(selected)
+                val newEngine = GameEngine(testPlayers, characters)
+                // Los jugadores simulados eligen al azar.
+                val options = characters.shuffled()
+                newEngine.chooseSecret("bot1", options[0].id)
+                newEngine.chooseSecret("bot2", options[1].id)
+                engine = newEngine
+                screen = Screen.PICKER
+            },
+            onBack = { screen = Screen.HOME }
+        )
+
+        Screen.PICKER -> {
+            val currentEngine = engine
+            val targetId = currentEngine?.targetFor("tu") ?: ""
+            PickerScreen(
+                targetName = testPlayers
+                    .firstOrNull { it.id == targetId }?.name ?: "",
+                characters = characters,
+                onCharacterSelected = { character ->
+                    if (currentEngine?.chooseSecret("tu", character.id) == true) {
+                        screen = Screen.BOARD
+                    }
+                }
+            )
+        }
+
+        Screen.BOARD -> {
+            val currentEngine = engine
+            if (currentEngine != null) {
+                BoardScreen(
+                    categoryName = category?.name ?: "",
+                    characters = characters,
+                    engine = currentEngine,
+                    onWin = {
+                        winnerSecretName = characters
+                            .firstOrNull {
+                                it.id == currentEngine.secretFor("tu")
+                            }?.name ?: ""
+                        screen = Screen.WINNER
+                    },
+                    onExit = { screen = Screen.HOME }
+                )
+            }
+        }
+
+        Screen.WINNER -> WinnerScreen(
+            secretName = winnerSecretName,
+            onPlayAgain = {
+                val currentEngine = engine
+                if (currentEngine != null) {
+                    currentEngine.reset()
+                    val options = characters.shuffled()
+                    currentEngine.chooseSecret("bot1", options[0].id)
+                    currentEngine.chooseSecret("bot2", options[1].id)
+                    screen = Screen.PICKER
+                } else {
+                    screen = Screen.CATEGORY
+                }
+            },
+            onHome = { screen = Screen.HOME }
+        )
+
         Screen.JOIN -> JoinScreen(
             onRoomSelected = { room ->
                 val connection = ClientConnection()
