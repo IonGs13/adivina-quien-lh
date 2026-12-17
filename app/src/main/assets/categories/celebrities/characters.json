@@ -1,5 +1,74 @@
 [
-  { "id": "cantante_pop", "name": "La Cantante Pop", "imagePath": "categories/celebrities/cantante_pop.webp", "category": "celebrities" },
-  { "id": "futbolista_estrella", "name": "El Futbolista Estrella", "imagePath": "categories/celebrities/futbolista_estrella.webp", "category": "celebrities" },
-  { "id": "actor_de_accion", "name": "El Actor de Acción", "imagePath": "categories/celebrities/actor_de_accion.webp", "category": "celebrities" }
+  {
+    "id": "la_cantante_pop",
+    "name": "La Cantante Pop",
+    "imagePath": "categories/celebrities/la_cantante_pop.webp",
+    "category": "celebrities"
+  },
+  {
+    "id": "el_futbolista_estrella",
+    "name": "El Futbolista Estrella",
+    "imagePath": "categories/celebrities/el_futbolista_estrella.webp",
+    "category": "celebrities"
+  },
+  {
+    "id": "el_actor_de_accion",
+    "name": "El Actor de Acción",
+    "imagePath": "categories/celebrities/el_actor_de_accion.webp",
+    "category": "celebrities"
+  },
+  {
+    "id": "la_presentadora_de_tv",
+    "name": "La Presentadora de TV",
+    "imagePath": "categories/celebrities/la_presentadora_de_tv.webp",
+    "category": "celebrities"
+  },
+  {
+    "id": "el_chef_famoso",
+    "name": "El Chef Famoso",
+    "imagePath": "categories/celebrities/el_chef_famoso.webp",
+    "category": "celebrities"
+  },
+  {
+    "id": "la_modelo_internacional",
+    "name": "La Modelo Internacional",
+    "imagePath": "categories/celebrities/la_modelo_internacional.webp",
+    "category": "celebrities"
+  },
+  {
+    "id": "el_rapero_del_barrio",
+    "name": "El Rapero del Barrio",
+    "imagePath": "categories/celebrities/el_rapero_del_barrio.webp",
+    "category": "celebrities"
+  },
+  {
+    "id": "la_actriz_de_comedia",
+    "name": "La Actriz de Comedia",
+    "imagePath": "categories/celebrities/la_actriz_de_comedia.webp",
+    "category": "celebrities"
+  },
+  {
+    "id": "el_boxeador_campeon",
+    "name": "El Boxeador Campeón",
+    "imagePath": "categories/celebrities/el_boxeador_campeon.webp",
+    "category": "celebrities"
+  },
+  {
+    "id": "la_influencer",
+    "name": "La Influencer",
+    "imagePath": "categories/celebrities/la_influencer.webp",
+    "category": "celebrities"
+  },
+  {
+    "id": "el_cantante_ranchero",
+    "name": "El Cantante Ranchero",
+    "imagePath": "categories/celebrities/el_cantante_ranchero.webp",
+    "category": "celebrities"
+  },
+  {
+    "id": "la_bailarina_estrella",
+    "name": "La Bailarina Estrella",
+    "imagePath": "categories/celebrities/la_bailarina_estrella.webp",
+    "category": "celebrities"
+  }
 ]

@@ -1,5 +1,74 @@
 [
-  { "id": "hero_solar", "name": "Héroe Solar", "imagePath": "categories/heroes/hero_solar.webp", "category": "heroes" },
-  { "id": "capitana_luna", "name": "Capitana Luna", "imagePath": "categories/heroes/capitana_luna.webp", "category": "heroes" },
-  { "id": "doctor_rayo", "name": "Doctor Rayo", "imagePath": "categories/heroes/doctor_rayo.webp", "category": "heroes" }
+  {
+    "id": "heroe_solar",
+    "name": "Héroe Solar",
+    "imagePath": "categories/heroes/heroe_solar.webp",
+    "category": "heroes"
+  },
+  {
+    "id": "capitana_luna",
+    "name": "Capitana Luna",
+    "imagePath": "categories/heroes/capitana_luna.webp",
+    "category": "heroes"
+  },
+  {
+    "id": "doctor_rayo",
+    "name": "Doctor Rayo",
+    "imagePath": "categories/heroes/doctor_rayo.webp",
+    "category": "heroes"
+  },
+  {
+    "id": "la_flecha_verde",
+    "name": "La Flecha Verde",
+    "imagePath": "categories/heroes/la_flecha_verde.webp",
+    "category": "heroes"
+  },
+  {
+    "id": "el_hombre_de_acero",
+    "name": "El Hombre de Acero",
+    "imagePath": "categories/heroes/el_hombre_de_acero.webp",
+    "category": "heroes"
+  },
+  {
+    "id": "la_mujer_invisible",
+    "name": "La Mujer Invisible",
+    "imagePath": "categories/heroes/la_mujer_invisible.webp",
+    "category": "heroes"
+  },
+  {
+    "id": "capitan_trueno",
+    "name": "Capitán Trueno",
+    "imagePath": "categories/heroes/capitan_trueno.webp",
+    "category": "heroes"
+  },
+  {
+    "id": "la_arana_nocturna",
+    "name": "La Araña Nocturna",
+    "imagePath": "categories/heroes/la_arana_nocturna.webp",
+    "category": "heroes"
+  },
+  {
+    "id": "el_guardian_del_mar",
+    "name": "El Guardián del Mar",
+    "imagePath": "categories/heroes/el_guardian_del_mar.webp",
+    "category": "heroes"
+  },
+  {
+    "id": "la_reina_amazona",
+    "name": "La Reina Amazona",
+    "imagePath": "categories/heroes/la_reina_amazona.webp",
+    "category": "heroes"
+  },
+  {
+    "id": "el_caballero_oscuro",
+    "name": "El Caballero Oscuro",
+    "imagePath": "categories/heroes/el_caballero_oscuro.webp",
+    "category": "heroes"
+  },
+  {
+    "id": "la_chica_electrica",
+    "name": "La Chica Eléctrica",
+    "imagePath": "categories/heroes/la_chica_electrica.webp",
+    "category": "heroes"
+  }
 ]
