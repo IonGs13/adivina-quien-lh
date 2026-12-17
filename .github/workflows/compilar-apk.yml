@@ -21,9 +21,6 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Instalar plataforma Android 34
-        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
-
       - name: Compilar APK de prueba
         run: |
           chmod +x gradlew
