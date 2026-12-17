@@ -66,6 +66,12 @@ sealed class Message {
     @SerialName("assign_ack")
     data object AssignAck : Message()
 
+    // El anfitrión no aceptó la elección (ese personaje ya
+    // es el secreto de otro jugador). Debe elegir otro.
+    @Serializable
+    @SerialName("character_rejected")
+    data object CharacterRejected : Message()
+
     // Todos eligieron: empieza el juego.
     @Serializable
     @SerialName("gameplay_started")

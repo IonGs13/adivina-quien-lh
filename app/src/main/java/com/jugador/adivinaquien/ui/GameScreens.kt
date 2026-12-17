@@ -4,6 +4,7 @@ import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
 import android.util.Log
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -170,8 +171,18 @@ fun AdivinaQuienApp() {
                                 (message.forPlayerId.isEmpty() ||
                                     message.forPlayerId == expected)
                             ) {
-                                engine.chooseSecret(senderId, message.characterId)
-                                checkGameplayStarted()
+                                val accepted = engine.chooseSecret(
+                                    senderId, message.characterId
+                                )
+                                Log.d("AdivinaQuien-Assign",
+                                    "Elección de $senderId aceptada: $accepted")
+                                if (accepted) {
+                                    checkGameplayStarted()
+                                } else {
+                                    server.sendTo(
+                                        senderId, Message.CharacterRejected
+                                    )
+                                }
                             }
                         }
                         is Message.GuessCharacter -> {
@@ -336,6 +347,12 @@ fun AdivinaQuienApp() {
                                         }
                                         connection.send(Message.AssignAck)
                                     }
+                                    is Message.CharacterRejected -> {
+                                        mpMessage = "Ese personaje ya fue " +
+                                            "elegido para otro jugador. " +
+                                            "Elige otro."
+                                        screen = Screen.MP_PICKER
+                                    }
                                     is Message.GameplayStarted ->
                                         screen = Screen.MP_BOARD
                                     is Message.GuessWrong -> {
@@ -455,6 +472,7 @@ fun AdivinaQuienApp() {
         } else PickerScreen(
             targetName = mpTargetName,
             characters = mpCharacters,
+            message = mpMessage,
             onCharacterSelected = { character ->
                 if (isHostMp) {
                     if (mpEngine?.chooseSecret("host", character.id) == true) {
@@ -464,6 +482,7 @@ fun AdivinaQuienApp() {
                 } else {
                     Log.d("AdivinaQuien-Assign",
                         "Enviando CharacterChosen para $mpTargetId")
+                    mpMessage = ""
                     clientConnection?.send(
                         Message.CharacterChosen(character.id, mpTargetId)
                     )
@@ -934,8 +953,10 @@ private fun CategoryScreen(
 private fun PickerScreen(
     targetName: String,
     characters: List<Character>,
+    message: String = "",
     onCharacterSelected: (Character) -> Unit
 ) {
+    var selected by remember { mutableStateOf<Character?>(null) }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -947,13 +968,30 @@ private fun PickerScreen(
             fontWeight = FontWeight.Bold
         )
         Spacer(modifier = Modifier.height(8.dp))
-        Text("Tu propio personaje ya fue elegido por otro jugador y no lo conoces.")
-        Spacer(modifier = Modifier.height(16.dp))
-        CharacterGrid(
-            characters = characters,
-            eliminatedIds = emptySet(),
-            onCharacterClick = onCharacterSelected
+        Text(
+            if (message.isNotEmpty()) message
+            else "Toca un personaje y luego confirma tu elección."
         )
+        Spacer(modifier = Modifier.height(16.dp))
+        Box(modifier = Modifier.weight(1f)) {
+            CharacterGrid(
+                characters = characters,
+                eliminatedIds = emptySet(),
+                selectedId = selected?.id,
+                onCharacterClick = { selected = it }
+            )
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        Button(
+            onClick = { selected?.let(onCharacterSelected) },
+            enabled = selected != null,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(
+                if (selected == null) "Elige un personaje"
+                else "Confirmar: ${selected?.name}"
+            )
+        }
     }
 }
 
@@ -1071,6 +1109,7 @@ private fun WinnerScreen(
 private fun CharacterGrid(
     characters: List<Character>,
     eliminatedIds: Set<String>,
+    selectedId: String? = null,
     onCharacterClick: (Character) -> Unit
 ) {
     LazyVerticalGrid(
@@ -1082,7 +1121,19 @@ private fun CharacterGrid(
             val eliminated = character.id in eliminatedIds
             Card(
                 onClick = { onCharacterClick(character) },
-                modifier = Modifier.alpha(if (eliminated) 0.35f else 1f),
+                modifier = Modifier
+                    .alpha(if (eliminated) 0.35f else 1f)
+                    .then(
+                        if (character.id == selectedId) {
+                            Modifier.border(
+                                3.dp,
+                                MaterialTheme.colorScheme.primary,
+                                CardDefaults.shape
+                            )
+                        } else {
+                            Modifier
+                        }
+                    ),
                 colors = CardDefaults.cardColors(
                     containerColor = MaterialTheme.colorScheme.surfaceVariant
                 )
