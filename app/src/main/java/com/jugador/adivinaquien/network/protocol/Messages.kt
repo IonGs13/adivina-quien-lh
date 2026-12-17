@@ -31,6 +31,51 @@ sealed class Message {
     @SerialName("players_update")
     data class PlayersUpdate(val players: List<Player>) : Message()
 
+    // El anfitrión empieza la partida: manda a cada jugador
+    // la categoría elegida y a quién le elige el personaje.
+    // Nunca se manda el personaje secreto de nadie.
+    @Serializable
+    @SerialName("assign_target")
+    data class AssignTarget(
+        val categoryId: String,
+        val targetId: String,
+        val targetName: String
+    ) : Message()
+
+    // Un cliente eligió el personaje secreto de su jugador asignado.
+    @Serializable
+    @SerialName("character_chosen")
+    data class CharacterChosen(val characterId: String) : Message()
+
+    // Todos eligieron: empieza el juego.
+    @Serializable
+    @SerialName("gameplay_started")
+    data object GameplayStarted : Message()
+
+    // Un cliente intenta adivinar su personaje.
+    @Serializable
+    @SerialName("guess_character")
+    data class GuessCharacter(val characterId: String) : Message()
+
+    // Resultado de un intento fallido, solo para quien adivinó.
+    @Serializable
+    @SerialName("guess_wrong")
+    data class GuessWrong(val characterId: String) : Message()
+
+    // Alguien ganó. Recién aquí se revelan los secretos.
+    @Serializable
+    @SerialName("game_over")
+    data class GameOver(
+        val winnerId: String,
+        val winnerName: String,
+        val secrets: Map<String, String>
+    ) : Message()
+
+    // El anfitrión quiere jugar otra partida: todos a la sala.
+    @Serializable
+    @SerialName("return_to_lobby")
+    data object ReturnToLobby : Message()
+
     // Algo salió mal.
     @Serializable
     @SerialName("error")

@@ -58,7 +58,7 @@ import kotlinx.coroutines.launch
 
 // Pantallas de la aplicación. Por ahora se cambia de pantalla
 // con estado, sin biblioteca de navegación.
-private enum class Screen { HOME, CATEGORY, PICKER, BOARD, WINNER, LOBBY_HOST, JOIN, LOBBY_CLIENT }
+private enum class Screen { HOME, CATEGORY, PICKER, BOARD, WINNER, LOBBY_HOST, JOIN, LOBBY_CLIENT, MP_CATEGORY, MP_PICKER, MP_WAITING, MP_BOARD, MP_WINNER }
 
 // Jugadores de la partida de prueba en un solo teléfono.
 // En la fase de red serán jugadores reales en otros teléfonos.
@@ -82,6 +82,44 @@ fun AdivinaQuienApp() {
     var lobbyPlayers by remember { mutableStateOf<List<Player>>(emptyList()) }
     var clientConnection by remember { mutableStateOf<ClientConnection?>(null) }
     var pendingRoom by remember { mutableStateOf<DiscoveredRoom?>(null) }
+    var hostServer by remember { mutableStateOf<HostServer?>(null) }
+    var mpEngine by remember { mutableStateOf<GameEngine?>(null) }
+    var mpCategory by remember { mutableStateOf<Category?>(null) }
+    var mpCharacters by remember { mutableStateOf<List<Character>>(emptyList()) }
+    var mpTargetName by remember { mutableStateOf("") }
+    var myPlayerId by remember { mutableStateOf("") }
+    var isHostMp by remember { mutableStateOf(false) }
+    var winnerName by remember { mutableStateOf("") }
+    var winnerSecretName by remember { mutableStateOf("") }
+    var mpMessage by remember { mutableStateOf("") }
+
+    // Cuando el motor del anfitrión entra en juego, avisa a todos.
+    fun checkGameplayStarted() {
+        val engine = mpEngine ?: return
+        if (engine.phase == com.jugador.adivinaquien.data.models.GamePhase.GAMEPLAY) {
+            hostServer?.broadcast(Message.GameplayStarted)
+            screen = Screen.MP_BOARD
+        }
+    }
+
+    // El anfitrión anuncia el ganador y revela los secretos.
+    fun announceWinner(winnerId: String) {
+        val engine = mpEngine ?: return
+        val players = hostServer?.players?.value ?: emptyList()
+        val winner = players.firstOrNull { it.id == winnerId }
+        val secrets = players.associate { it.id to (engine.secretFor(it.id) ?: "") }
+        hostServer?.broadcast(
+            Message.GameOver(
+                winnerId = winnerId,
+                winnerName = winner?.name ?: "",
+                secrets = secrets
+            )
+        )
+        winnerName = winner?.name ?: ""
+        winnerSecretName = mpCharacters
+            .firstOrNull { it.id == secrets[winnerId] }?.name ?: ""
+        screen = Screen.MP_WINNER
+    }
 
     when (screen) {
         Screen.HOME -> HomeScreen(
@@ -94,7 +132,36 @@ fun AdivinaQuienApp() {
 
         Screen.LOBBY_HOST -> HostLobbyScreen(
             hostName = playerName.ifBlank { "Anfitrión" },
-            onExit = { screen = Screen.HOME }
+            onServerReady = { server ->
+                hostServer = server
+                isHostMp = true
+                myPlayerId = "host"
+                server.onClientMessage = { senderId, message ->
+                    when (message) {
+                        is Message.CharacterChosen -> {
+                            mpEngine?.chooseSecret(senderId, message.characterId)
+                            checkGameplayStarted()
+                        }
+                        is Message.GuessCharacter -> {
+                            val result = mpEngine?.guess(senderId, message.characterId)
+                            if (result == GuessResult.CORRECT) {
+                                announceWinner(senderId)
+                            } else if (result == GuessResult.WRONG) {
+                                server.sendTo(
+                                    senderId,
+                                    Message.GuessWrong(message.characterId)
+                                )
+                            }
+                        }
+                        else -> {}
+                    }
+                }
+            },
+            onStart = { screen = Screen.MP_CATEGORY },
+            onExit = {
+                hostServer = null
+                screen = Screen.HOME
+            }
         )
 
         Screen.JOIN -> JoinScreen(
@@ -114,6 +181,36 @@ fun AdivinaQuienApp() {
             connection = clientConnection,
             players = lobbyPlayers,
             onPlayersChange = { lobbyPlayers = it },
+            onGameMessage = { message ->
+                when (message) {
+                    is Message.RoomJoined -> myPlayerId = message.playerId
+                    is Message.AssignTarget -> {
+                        val cat = categories.firstOrNull { it.id == message.categoryId }
+                        if (cat != null) {
+                            mpCategory = cat
+                            mpCharacters = repository.loadCharacters(cat)
+                            mpTargetName = message.targetName
+                            isHostMp = false
+                            screen = Screen.MP_PICKER
+                        }
+                    }
+                    is Message.GameplayStarted -> screen = Screen.MP_BOARD
+                    is Message.GuessWrong -> {
+                        val name = mpCharacters
+                            .firstOrNull { it.id == message.characterId }?.name ?: ""
+                        mpMessage = "No es $name. No pasa nada, sigue intentando."
+                    }
+                    is Message.GameOver -> {
+                        winnerName = message.winnerName
+                        winnerSecretName = mpCharacters
+                            .firstOrNull { it.id == message.secrets[message.winnerId] }
+                            ?.name ?: ""
+                        screen = Screen.MP_WINNER
+                    }
+                    is Message.ReturnToLobby -> screen = Screen.LOBBY_CLIENT
+                    else -> {}
+                }
+            },
             onExit = {
                 clientConnection?.close()
                 clientConnection = null
@@ -183,6 +280,218 @@ fun AdivinaQuienApp() {
                 onHome = { screen = Screen.HOME }
             )
         }
+        Screen.MP_CATEGORY -> CategoryScreen(
+            categories = categories,
+            onCategorySelected = { selected ->
+                val server = hostServer
+                val players = server?.players?.value ?: emptyList()
+                if (server != null && players.size >= 2) {
+                    mpCategory = selected
+                    mpCharacters = repository.loadCharacters(selected)
+                    val engine = GameEngine(players, mpCharacters)
+                    mpEngine = engine
+                    // A cada cliente se le manda solo su asignación.
+                    players.filter { !it.isHost }.forEach { player ->
+                        val targetId = engine.targetFor(player.id) ?: ""
+                        val targetName = players
+                            .firstOrNull { it.id == targetId }?.name ?: ""
+                        server.sendTo(
+                            player.id,
+                            Message.AssignTarget(selected.id, targetId, targetName)
+                        )
+                    }
+                    val hostTargetId = engine.targetFor("host") ?: ""
+                    mpTargetName = players
+                        .firstOrNull { it.id == hostTargetId }?.name ?: ""
+                    screen = Screen.MP_PICKER
+                }
+            },
+            onBack = { screen = Screen.LOBBY_HOST }
+        )
+
+        Screen.MP_PICKER -> PickerScreen(
+            targetName = mpTargetName,
+            characters = mpCharacters,
+            onCharacterSelected = { character ->
+                if (isHostMp) {
+                    if (mpEngine?.chooseSecret("host", character.id) == true) {
+                        screen = Screen.MP_WAITING
+                        checkGameplayStarted()
+                    }
+                } else {
+                    clientConnection?.send(Message.CharacterChosen(character.id))
+                    screen = Screen.MP_WAITING
+                }
+            }
+        )
+
+        Screen.MP_WAITING -> WaitingScreen(
+            text = "Esperando a que todos elijan su personaje…"
+        )
+
+        Screen.MP_BOARD -> MpBoardScreen(
+            categoryName = mpCategory?.name ?: "",
+            characters = mpCharacters,
+            message = mpMessage,
+            onMessageChange = { mpMessage = it },
+            onGuess = { character ->
+                if (isHostMp) {
+                    val result = mpEngine?.guess("host", character.id)
+                    if (result == GuessResult.CORRECT) {
+                        announceWinner("host")
+                    } else if (result == GuessResult.WRONG) {
+                        mpMessage = "No es ${character.name}. " +
+                            "No pasa nada, sigue intentando."
+                    }
+                } else {
+                    clientConnection?.send(Message.GuessCharacter(character.id))
+                }
+            }
+        )
+
+        Screen.MP_WINNER -> MpWinnerScreen(
+            winnerName = winnerName,
+            secretName = winnerSecretName,
+            isHost = isHostMp,
+            onPlayAgain = {
+                hostServer?.broadcast(Message.ReturnToLobby)
+                screen = Screen.LOBBY_HOST
+            },
+            onHome = {
+                if (isHostMp) {
+                    hostServer = null
+                } else {
+                    clientConnection?.close()
+                    clientConnection = null
+                }
+                screen = Screen.HOME
+            }
+        )
+    }
+}
+
+@Composable
+private fun WaitingScreen(text: String) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(text = text, textAlign = TextAlign.Center)
+    }
+}
+
+// Tablero multijugador: descartes privados en este teléfono
+// y la adivinanza la valida el anfitrión.
+@Composable
+private fun MpBoardScreen(
+    categoryName: String,
+    characters: List<Character>,
+    message: String,
+    onMessageChange: (String) -> Unit,
+    onGuess: (Character) -> Unit
+) {
+    var eliminatedIds by remember { mutableStateOf<Set<String>>(emptySet()) }
+    var guessMode by remember { mutableStateOf(false) }
+    val shownMessage = message.ifBlank {
+        "Toca un personaje para descartarlo de tu tablero."
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp)
+    ) {
+        Text(
+            text = "Tu tablero · $categoryName",
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(shownMessage)
+        Spacer(modifier = Modifier.height(16.dp))
+        Box(modifier = Modifier.weight(1f)) {
+            CharacterGrid(
+                characters = characters,
+                eliminatedIds = eliminatedIds,
+                onCharacterClick = { character ->
+                    if (guessMode) {
+                        guessMode = false
+                        onGuess(character)
+                        eliminatedIds = eliminatedIds + character.id
+                    } else {
+                        eliminatedIds = if (character.id in eliminatedIds) {
+                            eliminatedIds - character.id
+                        } else {
+                            eliminatedIds + character.id
+                        }
+                    }
+                }
+            )
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        Button(
+            onClick = {
+                guessMode = !guessMode
+                onMessageChange(
+                    if (guessMode) {
+                        "Toca el personaje que crees que eres tú."
+                    } else {
+                        "Toca un personaje para descartarlo de tu tablero."
+                    }
+                )
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(if (guessMode) "Cancelar adivinanza" else "¡Ya sé quién soy! Adivinar")
+        }
+    }
+}
+
+@Composable
+private fun MpWinnerScreen(
+    winnerName: String,
+    secretName: String,
+    isHost: Boolean,
+    onPlayAgain: () -> Unit,
+    onHome: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text(
+            text = "¡$winnerName ganó!",
+            style = MaterialTheme.typography.headlineLarge,
+            fontWeight = FontWeight.Bold,
+            textAlign = TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(12.dp))
+        Text(
+            text = "Su personaje secreto era $secretName.",
+            textAlign = TextAlign.Center
+        )
+        Spacer(modifier = Modifier.height(32.dp))
+        if (isHost) {
+            Button(onClick = onPlayAgain, modifier = Modifier.fillMaxWidth()) {
+                Text("Jugar otra vez")
+            }
+            Spacer(modifier = Modifier.height(12.dp))
+        } else {
+            Text(
+                text = "Espera a que el anfitrión decida si juegan otra vez.",
+                textAlign = TextAlign.Center
+            )
+            Spacer(modifier = Modifier.height(12.dp))
+        }
+        OutlinedButton(onClick = onHome, modifier = Modifier.fillMaxWidth()) {
+            Text("Salir")
+        }
     }
 }
 
@@ -244,13 +553,19 @@ private fun HomeScreen(
 // Sala del anfitrión: anuncia la sala en la WiFi y muestra
 // los jugadores que van entrando.
 @Composable
-private fun HostLobbyScreen(hostName: String, onExit: () -> Unit) {
+private fun HostLobbyScreen(
+    hostName: String,
+    onServerReady: (HostServer) -> Unit,
+    onStart: () -> Unit,
+    onExit: () -> Unit
+) {
     val context = LocalContext.current
     val server = remember { HostServer() }
     val nsd = remember { NsdHelper(context) }
     val players by server.players.collectAsState()
 
     DisposableEffect(Unit) {
+        onServerReady(server)
         val port = server.start(hostName)
         nsd.registerRoom(hostName, port)
         onDispose {
@@ -261,8 +576,13 @@ private fun HostLobbyScreen(hostName: String, onExit: () -> Unit) {
 
     LobbyContent(
         title = "Sala de $hostName",
-        status = "Esperando jugadores en la misma WiFi…",
+        status = if (players.size < 2) {
+            "Esperando jugadores en la misma WiFi…"
+        } else {
+            "Ya pueden empezar la partida."
+        },
         players = players,
+        onStart = if (players.size >= 2) onStart else null,
         onExit = onExit
     )
 }
@@ -324,6 +644,7 @@ private fun ClientLobbyScreen(
     connection: ClientConnection?,
     players: List<Player>,
     onPlayersChange: (List<Player>) -> Unit,
+    onGameMessage: (Message) -> Unit,
     onExit: () -> Unit
 ) {
     var status by remember { mutableStateOf("Conectando…") }
@@ -347,6 +668,10 @@ private fun ClientLobbyScreen(
                                 is Message.PlayersUpdate ->
                                     onPlayersChange(message.players)
                                 is Message.ErrorMessage -> status = message.text
+                                else -> {}
+                            }
+                            onGameMessage(message)
+                            when (message) {
                                 else -> {}
                             }
                         },
@@ -374,6 +699,7 @@ private fun LobbyContent(
     title: String,
     status: String,
     players: List<Player>,
+    onStart: (() -> Unit)? = null,
     onExit: () -> Unit
 ) {
     Column(
@@ -403,6 +729,12 @@ private fun LobbyContent(
             Spacer(modifier = Modifier.height(8.dp))
         }
         Spacer(modifier = Modifier.weight(1f))
+        if (onStart != null) {
+            Button(onClick = onStart, modifier = Modifier.fillMaxWidth()) {
+                Text("Empezar partida")
+            }
+            Spacer(modifier = Modifier.height(12.dp))
+        }
         OutlinedButton(onClick = onExit, modifier = Modifier.fillMaxWidth()) {
             Text("Salir de la sala")
         }

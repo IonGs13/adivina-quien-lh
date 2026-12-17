@@ -26,6 +26,9 @@ class HostServer {
     // Conexiones abiertas, por identificador de jugador.
     private val clients = mutableMapOf<String, DataOutputStream>()
 
+    // Se llama cuando un cliente manda un mensaje del juego.
+    var onClientMessage: ((playerId: String, message: Message) -> Unit)? = null
+
     private val _players = MutableStateFlow<List<Player>>(emptyList())
     val players: StateFlow<List<Player>> = _players
 
@@ -85,9 +88,10 @@ class HostServer {
             )
             broadcast(Message.PlayersUpdate(_players.value))
 
-            // Queda escuchando hasta que el cliente se desconecte.
-            while (MessageFraming.read(input) != null) {
-                // En esta fase el cliente no manda más mensajes.
+            // Queda escuchando los mensajes del juego de este cliente.
+            while (true) {
+                val message = MessageFraming.read(input) ?: break
+                onClientMessage?.invoke(id, message)
             }
         } catch (e: Exception) {
             // El cliente se desconectó o hubo un error de red.
@@ -102,6 +106,16 @@ class HostServer {
             } catch (e: Exception) {
                 // Ya estaba cerrado.
             }
+        }
+    }
+
+    // Manda un mensaje a un solo cliente.
+    fun sendTo(playerId: String, message: Message) {
+        val output = synchronized(clients) { clients[playerId] } ?: return
+        try {
+            MessageFraming.write(output, message)
+        } catch (e: Exception) {
+            // Ese cliente ya no está.
         }
     }
 
