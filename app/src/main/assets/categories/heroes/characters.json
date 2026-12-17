@@ -3,120 +3,140 @@
     "id": "spider_man",
     "name": "Spider-Man",
     "imagePath": "categories/heroes/spider_man.webp",
-    "category": "heroes"
+    "category": "heroes",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/21/Web_of_Spider-Man_Vol_1_129-1.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "iron_man",
     "name": "Iron Man",
     "imagePath": "categories/heroes/iron_man.webp",
-    "category": "heroes"
+    "category": "heroes",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/47/Iron_Man_%28circa_2018%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "capitan_america",
     "name": "Capitán América",
     "imagePath": "categories/heroes/capitan_america.webp",
-    "category": "heroes"
+    "category": "heroes",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f4/Captain_America.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   {
     "id": "thor",
     "name": "Thor",
     "imagePath": "categories/heroes/thor.webp",
-    "category": "heroes"
+    "category": "heroes",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1a/Thor_%28Marvel_Comics%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "hulk",
     "name": "Hulk",
     "imagePath": "categories/heroes/hulk.webp",
-    "category": "heroes"
+    "category": "heroes",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/aa/Hulk_%28circa_2019%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "black_widow",
     "name": "Black Widow",
     "imagePath": "categories/heroes/black_widow.webp",
-    "category": "heroes"
+    "category": "heroes",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/37/Natasha_Romanova_incarnations.jpg"
   },
   {
     "id": "doctor_strange",
     "name": "Doctor Strange",
     "imagePath": "categories/heroes/doctor_strange.webp",
-    "category": "heroes"
+    "category": "heroes",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4f/Doctor_Strange_Vol_4_2_Ross_Variant_Textless.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "black_panther",
     "name": "Black Panther",
     "imagePath": "categories/heroes/black_panther.webp",
-    "category": "heroes"
+    "category": "heroes",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f7/Black_Panther_%28T%27Challa%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "capitana_marvel",
     "name": "Capitana Marvel",
     "imagePath": "categories/heroes/capitana_marvel.webp",
-    "category": "heroes"
+    "category": "heroes",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/3e/Generations_Captain_Marvel_%26_Captain_Mar-Vell.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "deadpool",
     "name": "Deadpool",
     "imagePath": "categories/heroes/deadpool.webp",
-    "category": "heroes"
+    "category": "heroes",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/c/ca/Deadpool.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "wolverine",
     "name": "Wolverine",
     "imagePath": "categories/heroes/wolverine.webp",
-    "category": "heroes"
+    "category": "heroes",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/d3/Wolverine_%28circa_2024%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "batman",
     "name": "Batman",
     "imagePath": "categories/heroes/batman.webp",
-    "category": "heroes"
+    "category": "heroes",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/c/c7/Batman_Infobox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "superman",
     "name": "Superman",
     "imagePath": "categories/heroes/superman.webp",
-    "category": "heroes"
+    "category": "heroes",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/35/Supermanflying.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "wonder_woman",
     "name": "Wonder Woman",
     "imagePath": "categories/heroes/wonder_woman.webp",
-    "category": "heroes"
+    "category": "heroes",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/6b/Wonder_Woman_750.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "flash",
     "name": "Flash",
     "imagePath": "categories/heroes/flash.webp",
-    "category": "heroes"
+    "category": "heroes",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ed/The_Flash_Family.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "aquaman",
     "name": "Aquaman",
     "imagePath": "categories/heroes/aquaman.webp",
-    "category": "heroes"
+    "category": "heroes",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/9d/Aquaman_Rebirth_1.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "linterna_verde",
     "name": "Linterna Verde",
     "imagePath": "categories/heroes/linterna_verde.webp",
-    "category": "heroes"
+    "category": "heroes",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/80/Green_Lantern_Rebirth_6.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "joker",
     "name": "Joker",
     "imagePath": "categories/heroes/joker.webp",
-    "category": "heroes"
+    "category": "heroes",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/5f/Batman_Three_Jokers.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "harley_quinn",
     "name": "Harley Quinn",
     "imagePath": "categories/heroes/harley_quinn.webp",
-    "category": "heroes"
+    "category": "heroes",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/c/c9/HarleyQuinn_Various_incarnations.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "catwoman",
     "name": "Catwoman",
     "imagePath": "categories/heroes/catwoman.webp",
-    "category": "heroes"
+    "category": "heroes",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e4/Catwoman_Infobox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   }
 ]

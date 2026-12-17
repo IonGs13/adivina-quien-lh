@@ -3,120 +3,140 @@
     "id": "lionel_messi",
     "name": "Lionel Messi",
     "imagePath": "categories/celebrities/lionel_messi.webp",
-    "category": "celebrities"
+    "category": "celebrities",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg/500px-Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "cristiano_ronaldo",
     "name": "Cristiano Ronaldo",
     "imagePath": "categories/celebrities/cristiano_ronaldo.webp",
-    "category": "celebrities"
+    "category": "celebrities",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg/500px-Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "shakira",
     "name": "Shakira",
     "imagePath": "categories/celebrities/shakira.webp",
-    "category": "celebrities"
+    "category": "celebrities",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/2023-11-16_Gala_de_los_Latin_Grammy%2C_03_%28cropped%2902.jpg/500px-2023-11-16_Gala_de_los_Latin_Grammy%2C_03_%28cropped%2902.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "taylor_swift",
     "name": "Taylor Swift",
     "imagePath": "categories/celebrities/taylor_swift.webp",
-    "category": "celebrities"
+    "category": "celebrities",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%283%29.png/500px-Taylor_Swift_at_the_2023_MTV_Video_Music_Awards_%283%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "bad_bunny",
     "name": "Bad Bunny",
     "imagePath": "categories/celebrities/bad_bunny.webp",
-    "category": "celebrities"
+    "category": "celebrities",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Bad_Bunny_2019_by_Glenn_Francis_%28cropped%29.jpg/500px-Bad_Bunny_2019_by_Glenn_Francis_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "beyonce",
     "name": "Beyoncé",
     "imagePath": "categories/celebrities/beyonce.webp",
-    "category": "celebrities"
+    "category": "celebrities",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Beyonc%C3%A9_-_Tottenham_Hotspur_Stadium_-_1st_June_2023_%2810_of_118%29_%2852946364598%29_%28best_crop%29.jpg/500px-Beyonc%C3%A9_-_Tottenham_Hotspur_Stadium_-_1st_June_2023_%2810_of_118%29_%2852946364598%29_%28best_crop%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "tom_cruise",
     "name": "Tom Cruise",
     "imagePath": "categories/celebrities/tom_cruise.webp",
-    "category": "celebrities"
+    "category": "celebrities",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg/500px-Tom_Cruise_at_53rd_Saturn_Awards_2026-01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "scarlett_johansson",
     "name": "Scarlett Johansson",
     "imagePath": "categories/celebrities/scarlett_johansson.webp",
-    "category": "celebrities"
+    "category": "celebrities",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Scarlett_Johansson-8588.jpg/500px-Scarlett_Johansson-8588.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "dwayne_johnson",
     "name": "Dwayne Johnson",
     "imagePath": "categories/celebrities/dwayne_johnson.webp",
-    "category": "celebrities"
+    "category": "celebrities",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Dwayne_Johnson-1764_%284x5_cropped_with_moderate_headroom%29.jpg/500px-Dwayne_Johnson-1764_%284x5_cropped_with_moderate_headroom%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "selena_gomez",
     "name": "Selena Gomez",
     "imagePath": "categories/celebrities/selena_gomez.webp",
-    "category": "celebrities"
+    "category": "celebrities",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Selena_Gomez_at_the_2024_Toronto_International_Film_Festival_10_%28cropped%29.jpg/500px-Selena_Gomez_at_the_2024_Toronto_International_Film_Festival_10_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "justin_bieber",
     "name": "Justin Bieber",
     "imagePath": "categories/celebrities/justin_bieber.webp",
-    "category": "celebrities"
+    "category": "celebrities",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/P20260719DT-1213_President_Donald_J._Trump_and_First_Lady_Melania_Trump_attend_the_FIFA_World_Cup_Final_%28cropped_2%29.jpg/500px-P20260719DT-1213_President_Donald_J._Trump_and_First_Lady_Melania_Trump_attend_the_FIFA_World_Cup_Final_%28cropped_2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "ariana_grande",
     "name": "Ariana Grande",
     "imagePath": "categories/celebrities/ariana_grande.webp",
-    "category": "celebrities"
+    "category": "celebrities",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/ArianaGrande-byPhilipRomano6_%28crop_1%29.jpg/500px-ArianaGrande-byPhilipRomano6_%28crop_1%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "leonardo_dicaprio",
     "name": "Leonardo DiCaprio",
     "imagePath": "categories/celebrities/leonardo_dicaprio.webp",
-    "category": "celebrities"
+    "category": "celebrities",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/LeoPTABFI191125-28_%28cropped%29.jpg/500px-LeoPTABFI191125-28_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "jennifer_lopez",
     "name": "Jennifer Lopez",
     "imagePath": "categories/celebrities/jennifer_lopez.webp",
-    "category": "celebrities"
+    "category": "celebrities",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Jennifer_Lopez_at_the_2025_Sundance_Film_Festival_%28cropped_3%29.jpg/500px-Jennifer_Lopez_at_the_2025_Sundance_Film_Festival_%28cropped_3%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "michael_jordan",
     "name": "Michael Jordan",
     "imagePath": "categories/celebrities/michael_jordan.webp",
-    "category": "celebrities"
+    "category": "celebrities",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Michael_Jordan_in_2014.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "serena_williams",
     "name": "Serena Williams",
     "imagePath": "categories/celebrities/serena_williams.webp",
-    "category": "celebrities"
+    "category": "celebrities",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Serena-Smiling-2020.png/500px-Serena-Smiling-2020.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "ed_sheeran",
     "name": "Ed Sheeran",
     "imagePath": "categories/celebrities/ed_sheeran.webp",
-    "category": "celebrities"
+    "category": "celebrities",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Ed_Sheeran_2022_%283x4_crop%29.jpg/500px-Ed_Sheeran_2022_%283x4_crop%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "rihanna",
     "name": "Rihanna",
     "imagePath": "categories/celebrities/rihanna.webp",
-    "category": "celebrities"
+    "category": "celebrities",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Rihanna_Fenty_2018.png/500px-Rihanna_Fenty_2018.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "will_smith",
     "name": "Will Smith",
     "imagePath": "categories/celebrities/will_smith.webp",
-    "category": "celebrities"
+    "category": "celebrities",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/TechCrunch_Disrupt_San_Francisco_2019_-_Day_1_%2848834070763%29_%28cropped%29.jpg/500px-TechCrunch_Disrupt_San_Francisco_2019_-_Day_1_%2848834070763%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "angelina_jolie",
     "name": "Angelina Jolie",
     "imagePath": "categories/celebrities/angelina_jolie.webp",
-    "category": "celebrities"
+    "category": "celebrities",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Angelina_Jolie-643531_%28cropped%29.jpg/500px-Angelina_Jolie-643531_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   }
 ]

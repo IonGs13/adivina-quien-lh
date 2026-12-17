@@ -19,8 +19,8 @@ android {
         applicationId = "com.jugador.adivinaquien"
         minSdk = 24
         targetSdk = 34
-        versionCode = 6
-        versionName = "0.6"
+        versionCode = 7
+        versionName = "0.7"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -94,4 +94,52 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.3")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.0")
     testImplementation("junit:junit:4.13.2")
+}
+
+// Descarga las imágenes de los personajes desde las direcciones
+// guardadas en los characters.json, solo las que falten.
+// Así las imágenes van dentro de la aplicación sin guardar
+// archivos binarios en el repositorio.
+val descargarImagenes by tasks.registering {
+    doLast {
+        val assetsDir = file("src/main/assets")
+        val categoriesDir = File(assetsDir, "categories")
+        val pathRegex = Regex("\"imagePath\"\s*:\s*\"([^\"]+)\"")
+        val urlRegex = Regex("\"imageUrl\"\s*:\s*\"([^\"]+)\"")
+        categoriesDir.walkTopDown()
+            .filter { it.name == "characters.json" }
+            .forEach { jsonFile ->
+                val text = jsonFile.readText()
+                val paths = pathRegex.findAll(text).map { it.groupValues[1] }.toList()
+                val urls = urlRegex.findAll(text).map { it.groupValues[1] }.toList()
+                paths.zip(urls).forEach { (path, url) ->
+                    val target = File(assetsDir, path)
+                    if (!target.exists() || target.length() == 0L) {
+                        try {
+                            target.parentFile.mkdirs()
+                            val connection = java.net.URL(url).openConnection()
+                            connection.setRequestProperty(
+                                "User-Agent",
+                                "AdivinaQuien/0.7 (proyecto personal)"
+                            )
+                            connection.connectTimeout = 15000
+                            connection.readTimeout = 30000
+                            connection.getInputStream().use { input ->
+                                target.outputStream().use { output ->
+                                    input.copyTo(output)
+                                }
+                            }
+                            println("Imagen descargada: $path")
+                        } catch (e: Exception) {
+                            println("No se pudo descargar $path: ${e.message}")
+                            target.delete()
+                        }
+                    }
+                }
+            }
+    }
+}
+
+tasks.named("preBuild") {
+    dependsOn(descargarImagenes)
 }

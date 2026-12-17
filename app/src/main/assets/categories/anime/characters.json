@@ -3,120 +3,140 @@
     "id": "goku",
     "name": "Goku",
     "imagePath": "categories/anime/goku.webp",
-    "category": "anime"
+    "category": "anime",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4c/GokumangaToriyama.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "vegeta",
     "name": "Vegeta",
     "imagePath": "categories/anime/vegeta.webp",
-    "category": "anime"
+    "category": "anime",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/88/Vegeta_Dragon_Ball.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "naruto",
     "name": "Naruto",
     "imagePath": "categories/anime/naruto.webp",
-    "category": "anime"
+    "category": "anime",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/9a/NarutoUzumaki.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "sasuke",
     "name": "Sasuke",
     "imagePath": "categories/anime/sasuke.webp",
-    "category": "anime"
+    "category": "anime",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/42/SasukeKishimoto.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "luffy",
     "name": "Luffy",
     "imagePath": "categories/anime/luffy.webp",
-    "category": "anime"
+    "category": "anime",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/c/cb/Monkey_D_Luffy.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "zoro",
     "name": "Zoro",
     "imagePath": "categories/anime/zoro.webp",
-    "category": "anime"
+    "category": "anime",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/a4/Roronoa_Zoro.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "ichigo",
     "name": "Ichigo",
     "imagePath": "categories/anime/ichigo.webp",
-    "category": "anime"
+    "category": "anime",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/IchigoKurosakiBleach.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "light_yagami",
     "name": "Light Yagami",
     "imagePath": "categories/anime/light_yagami.webp",
-    "category": "anime"
+    "category": "anime",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/0c/Light_from_Death_Note.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "l",
     "name": "L",
     "imagePath": "categories/anime/l.webp",
-    "category": "anime"
+    "category": "anime",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/6c/L_from_Death_Note.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "edward_elric",
     "name": "Edward Elric",
     "imagePath": "categories/anime/edward_elric.webp",
-    "category": "anime"
+    "category": "anime",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/b/b5/Edward85as.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "alphonse_elric",
     "name": "Alphonse Elric",
     "imagePath": "categories/anime/alphonse_elric.webp",
-    "category": "anime"
+    "category": "anime",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/7/7c/AlphonseElricArakawa.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "saitama",
     "name": "Saitama",
     "imagePath": "categories/anime/saitama.webp",
-    "category": "anime"
+    "category": "anime",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/98/SaitamaWikipediapage.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "tanjiro",
     "name": "Tanjiro",
     "imagePath": "categories/anime/tanjiro.webp",
-    "category": "anime"
+    "category": "anime",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ea/Tanjirou_manga.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "nezuko",
     "name": "Nezuko",
     "imagePath": "categories/anime/nezuko.webp",
-    "category": "anime"
+    "category": "anime",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/c/c0/NezukoKamado.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "eren_jaeger",
     "name": "Eren Jaeger",
     "imagePath": "categories/anime/eren_jaeger.webp",
-    "category": "anime"
+    "category": "anime",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f0/ErenYeagerIsayama.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   {
     "id": "mikasa_ackerman",
     "name": "Mikasa Ackerman",
     "imagePath": "categories/anime/mikasa_ackerman.webp",
-    "category": "anime"
+    "category": "anime",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/14/MikasaAkerman.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "levi_ackerman",
     "name": "Levi Ackerman",
     "imagePath": "categories/anime/levi_ackerman.webp",
-    "category": "anime"
+    "category": "anime",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4b/Leviackerman.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   {
     "id": "ash_ketchum",
     "name": "Ash Ketchum",
     "imagePath": "categories/anime/ash_ketchum.webp",
-    "category": "anime"
+    "category": "anime",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e4/Ash_Ketchum_Journeys.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "pikachu",
     "name": "Pikachu",
     "imagePath": "categories/anime/pikachu.webp",
-    "category": "anime"
+    "category": "anime",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/a6/Pok%C3%A9mon_Pikachu_art.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "sailor_moon",
     "name": "Sailor Moon",
     "imagePath": "categories/anime/sailor_moon.webp",
-    "category": "anime"
+    "category": "anime",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/2b/Sailor_Moon_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   }
 ]

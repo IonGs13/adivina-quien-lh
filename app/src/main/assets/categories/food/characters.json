@@ -3,120 +3,140 @@
     "id": "pizza",
     "name": "Pizza",
     "imagePath": "categories/food/pizza.webp",
-    "category": "food"
+    "category": "food",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Pizza-3007395.jpg/500px-Pizza-3007395.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "hamburguesa",
     "name": "Hamburguesa",
     "imagePath": "categories/food/hamburguesa.webp",
-    "category": "food"
+    "category": "food",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/RedDot_Burger.jpg/500px-RedDot_Burger.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "tacos",
     "name": "Tacos",
     "imagePath": "categories/food/tacos.webp",
-    "category": "food"
+    "category": "food",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/001_Tacos_de_carnitas%2C_carne_asada_y_al_pastor.jpg/500px-001_Tacos_de_carnitas%2C_carne_asada_y_al_pastor.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "sushi",
     "name": "Sushi",
     "imagePath": "categories/food/sushi.webp",
-    "category": "food"
+    "category": "food",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Sushi_platter.jpg/500px-Sushi_platter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "pasta",
     "name": "Pasta",
     "imagePath": "categories/food/pasta.webp",
-    "category": "food"
+    "category": "food",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/%28Pasta%29_by_David_Adam_Kess_%28pic.2%29.jpg/500px-%28Pasta%29_by_David_Adam_Kess_%28pic.2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "ensalada_cesar",
     "name": "Ensalada César",
     "imagePath": "categories/food/ensalada_cesar.webp",
-    "category": "food"
+    "category": "food",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Caesar_salad_%282%29.jpg/500px-Caesar_salad_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "sopa_de_tomate",
     "name": "Sopa de tomate",
     "imagePath": "categories/food/sopa_de_tomate.webp",
-    "category": "food"
+    "category": "food",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Tomato_soup%2C_plant-based_%2844040252791%29.jpg/500px-Tomato_soup%2C_plant-based_%2844040252791%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "pollo_frito",
     "name": "Pollo frito",
     "imagePath": "categories/food/pollo_frito.webp",
-    "category": "food"
+    "category": "food",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Fried-Chicken-Set.jpg/500px-Fried-Chicken-Set.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "papas_fritas",
     "name": "Papas fritas",
     "imagePath": "categories/food/papas_fritas.webp",
-    "category": "food"
+    "category": "food",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/French_Fries.JPG/500px-French_Fries.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "helado",
     "name": "Helado",
     "imagePath": "categories/food/helado.webp",
-    "category": "food"
+    "category": "food",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Vanilla_Ice_Cream_Cone_at_Camp_Manitoulin.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
   },
   {
     "id": "pastel_de_chocolate",
     "name": "Pastel de chocolate",
     "imagePath": "categories/food/pastel_de_chocolate.webp",
-    "category": "food"
+    "category": "food",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Chocolate_fudge_cake.jpg/500px-Chocolate_fudge_cake.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "burrito",
     "name": "Burrito",
     "imagePath": "categories/food/burrito.webp",
-    "category": "food"
+    "category": "food",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Burrito.JPG/500px-Burrito.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "ramen",
     "name": "Ramen",
     "imagePath": "categories/food/ramen.webp",
-    "category": "food"
+    "category": "food",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg/500px-Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "paella",
     "name": "Paella",
     "imagePath": "categories/food/paella.webp",
-    "category": "food"
+    "category": "food",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/01_Paella_Valenciana_original.jpg/500px-01_Paella_Valenciana_original.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "ceviche",
     "name": "Ceviche",
     "imagePath": "categories/food/ceviche.webp",
-    "category": "food"
+    "category": "food",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Cebiche_de_corvina.JPG/500px-Cebiche_de_corvina.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "empanadas",
     "name": "Empanadas",
     "imagePath": "categories/food/empanadas.webp",
-    "category": "food"
+    "category": "food",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Tapa_de_empanadillitas.JPG/500px-Tapa_de_empanadillitas.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "hot_dog",
     "name": "Hot dog",
     "imagePath": "categories/food/hot_dog.webp",
-    "category": "food"
+    "category": "food",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Hot_dog_with_mustard.png/500px-Hot_dog_with_mustard.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "sandwich",
     "name": "Sándwich",
     "imagePath": "categories/food/sandwich.webp",
-    "category": "food"
+    "category": "food",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Bacon%2C_lettuce%2C_tomato%2C_and_avocado.jpg/500px-Bacon%2C_lettuce%2C_tomato%2C_and_avocado.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "quesadillas",
     "name": "Quesadillas",
     "imagePath": "categories/food/quesadillas.webp",
-    "category": "food"
+    "category": "food",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Empanada_flor_de_Calabaza.jpg/500px-Empanada_flor_de_Calabaza.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
     "id": "donas",
     "name": "Donas",
     "imagePath": "categories/food/donas.webp",
-    "category": "food"
+    "category": "food",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Glazed-Donut.jpg/500px-Glazed-Donut.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   }
 ]

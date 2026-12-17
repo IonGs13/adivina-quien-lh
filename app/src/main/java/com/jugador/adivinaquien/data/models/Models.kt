@@ -10,7 +10,9 @@ data class Character(
     val id: String,
     val name: String,
     val imagePath: String,
-    val category: String
+    val category: String,
+    // Dirección de donde se descarga la imagen al compilar.
+    val imageUrl: String? = null
 )
 
 // Una categoría de personajes, por ejemplo Héroes o Películas.

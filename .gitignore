@@ -9,3 +9,6 @@
 .cxx
 local.properties
 app/build/
+
+# Imágenes descargadas al compilar
+app/src/main/assets/categories/*/*.webp
