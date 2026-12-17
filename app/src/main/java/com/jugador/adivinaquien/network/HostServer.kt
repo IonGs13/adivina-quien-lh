@@ -1,5 +1,6 @@
 package com.jugador.adivinaquien.network
 
+import android.util.Log
 import com.jugador.adivinaquien.data.models.Player
 import com.jugador.adivinaquien.network.protocol.Message
 import com.jugador.adivinaquien.network.protocol.MessageFraming
@@ -75,7 +76,7 @@ class HostServer {
                 socket.close()
                 return
             }
-            if (first.version != 13) {
+            if (first.version != 14) {
                 MessageFraming.write(
                     output,
                     Message.ErrorMessage(
@@ -90,6 +91,8 @@ class HostServer {
             val id = UUID.randomUUID().toString()
             playerId = id
             synchronized(clients) { clients[id] = output }
+            Log.d("AdivinaQuien-Assign", "Sesión guardada para $id; " +
+                "sesiones: ${synchronized(clients) { clients.size }}")
             val player = Player(id = id, name = first.playerName, isHost = false)
             _players.value = _players.value + player
 
@@ -121,18 +124,28 @@ class HostServer {
     }
 
     // Manda un mensaje a un solo cliente.
-    fun sendTo(playerId: String, message: Message) {
-        val output = synchronized(clients) { clients[playerId] } ?: return
-        try {
+    fun sendTo(playerId: String, message: Message): Boolean {
+        val output = synchronized(clients) { clients[playerId] }
+        if (output == null) {
+            Log.e("AdivinaQuien-Assign",
+                "sendTo sin sesión para $playerId: $message")
+            return false
+        }
+        Log.d("AdivinaQuien-Assign", "sendTo $playerId: $message")
+        return try {
             MessageFraming.write(output, message)
+            true
         } catch (e: Exception) {
-            // Ese cliente ya no está.
+            Log.e("AdivinaQuien-Assign", "sendTo falló para $playerId", e)
+            false
         }
     }
 
     // Manda un mensaje a todos los clientes conectados.
     fun broadcast(message: Message) {
         val outputs = synchronized(clients) { clients.values.toList() }
+        Log.d("AdivinaQuien-Assign",
+            "broadcast a ${outputs.size} clientes: $message")
         outputs.forEach { output ->
             try {
                 MessageFraming.write(output, message)

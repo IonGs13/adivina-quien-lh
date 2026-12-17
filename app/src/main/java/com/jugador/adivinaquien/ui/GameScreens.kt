@@ -2,6 +2,7 @@ package com.jugador.adivinaquien.ui
 
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -95,6 +96,8 @@ fun AdivinaQuienApp() {
     var mpMessage by remember { mutableStateOf("") }
     var lobbyStatus by remember { mutableStateOf("Conectando…") }
     var lastGameStarted by remember { mutableStateOf<Message.GameStarted?>(null) }
+    var mpTargetId by remember { mutableStateOf("") }
+    val assignAcked = remember { mutableStateListOf<String>() }
     val appScope = rememberCoroutineScope()
 
     // Cuando el motor del anfitrión entra en juego, avisa a todos.
@@ -149,9 +152,26 @@ fun AdivinaQuienApp() {
                 myPlayerId = "host"
                 server.onClientMessage = { senderId, message ->
                     when (message) {
+                        is Message.AssignAck -> {
+                            if (senderId !in assignAcked) assignAcked.add(senderId)
+                            Log.d("AdivinaQuien-Assign",
+                                "Acuse de asignación de $senderId; " +
+                                    "confirmados: ${assignAcked.size}")
+                        }
                         is Message.CharacterChosen -> {
-                            mpEngine?.chooseSecret(senderId, message.characterId)
-                            checkGameplayStarted()
+                            val engine = mpEngine
+                            val expected = engine?.targetFor(senderId)
+                            Log.d("AdivinaQuien-Assign",
+                                "CharacterChosen de $senderId para " +
+                                    "${message.forPlayerId} " +
+                                    "(esperado: $expected)")
+                            if (engine != null && expected != null &&
+                                (message.forPlayerId.isEmpty() ||
+                                    message.forPlayerId == expected)
+                            ) {
+                                engine.chooseSecret(senderId, message.characterId)
+                                checkGameplayStarted()
+                            }
                         }
                         is Message.GuessCharacter -> {
                             val result = mpEngine?.guess(senderId, message.characterId)
@@ -203,27 +223,50 @@ fun AdivinaQuienApp() {
                                     is Message.ErrorMessage ->
                                         lobbyStatus = message.text
                                     is Message.GameStarted -> {
+                                        Log.d("AdivinaQuien-Assign",
+                                            "GameStarted recibido; yo soy " +
+                                                "$myPlayerId, mi destino: " +
+                                                "${message.assignments[myPlayerId]}")
                                         val cat = categories
                                             .firstOrNull { it.id == message.categoryId }
-                                        if (cat != null) {
+                                        if (cat != null &&
+                                            screen == Screen.LOBBY_CLIENT
+                                        ) {
                                             mpCategory = cat
                                             mpCharacters = repository.loadCharacters(cat)
+                                            mpTargetId =
+                                                message.assignments[myPlayerId] ?: ""
                                             mpTargetName =
                                                 message.targetNames[myPlayerId] ?: ""
                                             isHostMp = false
                                             screen = Screen.MP_PICKER
+                                            Log.d("AdivinaQuien-Assign",
+                                                "Abriendo elección para " +
+                                                    mpTargetName)
                                         }
+                                        connection.send(Message.AssignAck)
                                     }
                                     is Message.AssignTarget -> {
+                                        Log.d("AdivinaQuien-Assign",
+                                            "AssignTarget recibido: destino " +
+                                                "${message.targetId} " +
+                                                "(${message.targetName})")
                                         val cat = categories
                                             .firstOrNull { it.id == message.categoryId }
-                                        if (cat != null) {
+                                        if (cat != null &&
+                                            screen == Screen.LOBBY_CLIENT
+                                        ) {
                                             mpCategory = cat
                                             mpCharacters = repository.loadCharacters(cat)
+                                            mpTargetId = message.targetId
                                             mpTargetName = message.targetName
                                             isHostMp = false
                                             screen = Screen.MP_PICKER
+                                            Log.d("AdivinaQuien-Assign",
+                                                "Abriendo elección para " +
+                                                    mpTargetName)
                                         }
+                                        connection.send(Message.AssignAck)
                                     }
                                     is Message.GameplayStarted ->
                                         screen = Screen.MP_BOARD
@@ -294,8 +337,43 @@ fun AdivinaQuienApp() {
                         selected.id, assignments, targetNames
                     )
                     lastGameStarted = started
+                    assignAcked.clear()
+                    Log.d("AdivinaQuien-Assign",
+                        "Asignaciones generadas: $assignments")
+                    players.filter { !it.isHost }.forEach { player ->
+                        server.sendTo(
+                            player.id,
+                            Message.AssignTarget(
+                                categoryId = selected.id,
+                                targetId = assignments[player.id] ?: "",
+                                targetName = targetNames[player.id] ?: ""
+                            )
+                        )
+                    }
                     server.broadcast(started)
+                    val clientIds = players.filter { !it.isHost }.map { it.id }
+                    appScope.launch {
+                        repeat(20) {
+                            kotlinx.coroutines.delay(2000)
+                            val missing = clientIds.filter { it !in assignAcked }
+                            if (missing.isEmpty()) return@launch
+                            Log.d("AdivinaQuien-Assign",
+                                "Reenviando asignación a: $missing")
+                            missing.forEach { id ->
+                                server.sendTo(
+                                    id,
+                                    Message.AssignTarget(
+                                        categoryId = selected.id,
+                                        targetId = assignments[id] ?: "",
+                                        targetName = targetNames[id] ?: ""
+                                    )
+                                )
+                            }
+                            server.broadcast(started)
+                        }
+                    }
                     val hostTargetId = engine.targetFor("host") ?: ""
+                    mpTargetId = hostTargetId
                     mpTargetName = players
                         .firstOrNull { it.id == hostTargetId }?.name ?: ""
                     screen = Screen.MP_PICKER
@@ -304,7 +382,9 @@ fun AdivinaQuienApp() {
             onBack = { screen = Screen.LOBBY_HOST }
         )
 
-        Screen.MP_PICKER -> PickerScreen(
+        Screen.MP_PICKER -> if (mpTargetName.isEmpty() || mpCharacters.isEmpty()) {
+            WaitingScreen(text = "Preparando asignación…")
+        } else PickerScreen(
             targetName = mpTargetName,
             characters = mpCharacters,
             onCharacterSelected = { character ->
@@ -314,7 +394,11 @@ fun AdivinaQuienApp() {
                         checkGameplayStarted()
                     }
                 } else {
-                    clientConnection?.send(Message.CharacterChosen(character.id))
+                    Log.d("AdivinaQuien-Assign",
+                        "Enviando CharacterChosen para $mpTargetId")
+                    clientConnection?.send(
+                        Message.CharacterChosen(character.id, mpTargetId)
+                    )
                     screen = Screen.MP_WAITING
                 }
             }

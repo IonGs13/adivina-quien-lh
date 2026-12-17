@@ -37,7 +37,7 @@ class ClientConnection {
             val out = DataOutputStream(newSocket.getOutputStream())
             output = out
 
-            MessageFraming.write(out, Message.JoinRoom(playerName, version = 13))
+            MessageFraming.write(out, Message.JoinRoom(playerName, version = 14))
 
             scope.launch {
                 try {

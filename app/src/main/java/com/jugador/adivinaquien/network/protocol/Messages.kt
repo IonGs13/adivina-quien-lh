@@ -56,7 +56,15 @@ sealed class Message {
     // Un cliente eligió el personaje secreto de su jugador asignado.
     @Serializable
     @SerialName("character_chosen")
-    data class CharacterChosen(val characterId: String) : Message()
+    data class CharacterChosen(
+        val characterId: String,
+        val forPlayerId: String = ""
+    ) : Message()
+
+    // El cliente confirma que recibió su asignación y abrió la elección.
+    @Serializable
+    @SerialName("assign_ack")
+    data object AssignAck : Message()
 
     // Todos eligieron: empieza el juego.
     @Serializable
