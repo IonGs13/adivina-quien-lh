@@ -21,6 +21,27 @@ android {
         }
     }
 
+    // Firma con la clave privada de Erick, guardada en los secretos de GitHub.
+    // Si la clave no está presente (por ejemplo, en compilaciones locales),
+    // se usa la firma temporal de prueba de siempre.
+    signingConfigs {
+        getByName("debug") {
+            val clavePrivada = rootProject.file("clave-privada.keystore")
+            val contrasenaArchivo = System.getenv("CLAVE_CONTRASENA_ARCHIVO")
+            val aliasClave = System.getenv("CLAVE_ALIAS")
+            val contrasenaLlave = System.getenv("CLAVE_CONTRASENA_LLAVE")
+            if (clavePrivada.exists() &&
+                !contrasenaArchivo.isNullOrEmpty() &&
+                !aliasClave.isNullOrEmpty() &&
+                !contrasenaLlave.isNullOrEmpty()
+            ) {
+                storeFile = clavePrivada
+                storePassword = contrasenaArchivo
+                keyAlias = aliasClave
+                keyPassword = contrasenaLlave
+            }
+        }
+    }
     buildTypes {
         release {
             isMinifyEnabled = false
