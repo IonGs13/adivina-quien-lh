@@ -72,6 +72,12 @@ sealed class Message {
     @SerialName("character_rejected")
     data object CharacterRejected : Message()
 
+    // Estado de cada jugador: en sala, eligiendo, ya eligió
+    // o adivinando. No trae ningún personaje secreto.
+    @Serializable
+    @SerialName("status_update")
+    data class StatusUpdate(val statuses: Map<String, String>) : Message()
+
     // Todos eligieron: empieza el juego.
     @Serializable
     @SerialName("gameplay_started")

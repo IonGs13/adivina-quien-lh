@@ -103,12 +103,47 @@ fun AdivinaQuienApp() {
     val chosenIds = remember { mutableStateListOf<String>() }
     var diagCount by remember { mutableStateOf(0) }
     var diagLast by remember { mutableStateOf("ninguno") }
+    var playerStatuses by remember {
+        mutableStateOf<Map<String, String>>(emptyMap())
+    }
     val appScope = rememberCoroutineScope()
+
+    // Estado visible de cada jugador, sin revelar secretos.
+    fun broadcastStatuses() {
+        val players = hostServer?.players?.value ?: return
+        val statuses = players.associate { player ->
+            player.id to when {
+                player.id in chosenIds -> "ya eligió · esperando"
+                player.isHost || player.id in assignAcked ->
+                    "eligiendo personaje"
+                mpEngine != null -> "esperando asignación"
+                else -> "en la sala"
+            }
+        }
+        playerStatuses = statuses
+        hostServer?.broadcast(Message.StatusUpdate(statuses))
+    }
+
+    fun statusLines(): String {
+        val players = if (isHostMp) {
+            hostServer?.players?.value ?: emptyList()
+        } else {
+            lobbyPlayers
+        }
+        if (players.isEmpty()) return ""
+        return players.joinToString("\n") { player ->
+            val state = playerStatuses[player.id] ?: "en la sala"
+            "• ${player.name}: $state"
+        }
+    }
 
     // Cuando el motor del anfitrión entra en juego, avisa a todos.
     fun checkGameplayStarted() {
         val engine = mpEngine ?: return
         if (engine.phase == com.jugador.adivinaquien.data.models.GamePhase.GAMEPLAY) {
+            val players = hostServer?.players?.value ?: emptyList()
+            playerStatuses = players.associate { it.id to "adivinando" }
+            hostServer?.broadcast(Message.StatusUpdate(playerStatuses))
             hostServer?.broadcast(Message.GameplayStarted)
             screen = Screen.MP_BOARD
         }
@@ -159,6 +194,7 @@ fun AdivinaQuienApp() {
                     when (message) {
                         is Message.AssignAck -> {
                             if (senderId !in assignAcked) assignAcked.add(senderId)
+                            broadcastStatuses()
                             Log.d("AdivinaQuien-Assign",
                                 "Acuse de asignación de $senderId; " +
                                     "confirmados: ${assignAcked.size}")
@@ -183,6 +219,7 @@ fun AdivinaQuienApp() {
                                     if (senderId !in chosenIds) {
                                         chosenIds.add(senderId)
                                     }
+                                    broadcastStatuses()
                                     checkGameplayStarted()
                                 } else {
                                     server.sendTo(
@@ -304,6 +341,7 @@ fun AdivinaQuienApp() {
                                     is Message.GameStarted -> "inicio de partida"
                                     is Message.GameplayStarted -> "a adivinar"
                                     is Message.CharacterRejected -> "elección rechazada"
+                                    is Message.StatusUpdate -> "estado de jugadores"
                                     is Message.GuessWrong -> "adivinanza fallida"
                                     is Message.GameOver -> "fin de la partida"
                                     is Message.ReturnToLobby -> "volver a la sala"
@@ -376,6 +414,8 @@ fun AdivinaQuienApp() {
                                                 "categoría ${message.categoryId}."
                                         }
                                     }
+                                    is Message.StatusUpdate ->
+                                        playerStatuses = message.statuses
                                     is Message.CharacterRejected -> {
                                         mpMessage = "Ese personaje ya fue " +
                                             "elegido para otro jugador. " +
@@ -472,6 +512,7 @@ fun AdivinaQuienApp() {
                                 "-> $targetId (ok=$ok)")
                     }
                     server.broadcast(started)
+                    broadcastStatuses()
                     val clientIds = players.filter { !it.isHost }.map { it.id }
                     appScope.launch {
                         repeat(20) {
@@ -508,11 +549,14 @@ fun AdivinaQuienApp() {
         } else PickerScreen(
             targetName = mpTargetName,
             characters = mpCharacters,
-            message = mpMessage,
+            message = listOf(mpMessage, statusLines())
+                .filter { it.isNotEmpty() }
+                .joinToString("\n\n"),
             onCharacterSelected = { character ->
                 if (isHostMp) {
                     if (mpEngine?.chooseSecret("host", character.id) == true) {
                         if ("host" !in chosenIds) chosenIds.add("host")
+                        broadcastStatuses()
                         screen = Screen.MP_WAITING
                         checkGameplayStarted()
                     }
@@ -529,14 +573,13 @@ fun AdivinaQuienApp() {
         )
 
         Screen.MP_WAITING -> WaitingScreen(
-            text = if (isHostMp) {
-                val total = hostServer?.players?.value?.size ?: 0
-                "Esperando a los demás jugadores…\n" +
-                    "Ya eligieron ${chosenIds.size} de $total.\n" +
-                    "Confirmaron su asignación: ${assignAcked.size}."
-            } else {
-                "Ya elegiste. Esperando a que todos elijan su personaje…"
-            },
+            text = "Esperando a que todos elijan su personaje…\n\n" +
+                statusLines() +
+                if (isHostMp) {
+                    "\n\nConfirmaron su asignación: ${assignAcked.size}."
+                } else {
+                    ""
+                },
             onResend = if (isHostMp) {
                 {
                     lastGameStarted?.let { hostServer?.broadcast(it) }
