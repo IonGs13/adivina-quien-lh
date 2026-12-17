@@ -36,7 +36,7 @@ jobs:
           CLAVE_CONTRASENA_LLAVE: ${{ secrets.CLAVE_CONTRASENA_LLAVE }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew testDebugUnitTest assembleDebug
 
       - name: Preparar el archivo para descargar
         run: cp app/build/outputs/apk/debug/app-debug.apk AdivinaQuien.apk
