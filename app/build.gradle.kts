@@ -1,3 +1,5 @@
+import java.net.URI
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -117,7 +119,7 @@ val descargarImagenes by tasks.registering {
                     if (!target.exists() || target.length() == 0L) {
                         try {
                             target.parentFile.mkdirs()
-                            val connection = java.net.URI(url).toURL().openConnection()
+                            val connection = URI(url).toURL().openConnection()
                             connection.setRequestProperty(
                                 "User-Agent",
                                 "AdivinaQuien/0.7 (proyecto personal)"
