@@ -4,6 +4,13 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization")
 }
 
+// Datos de la clave privada de Erick, leídos desde los secretos de GitHub.
+// Nunca se escriben en el código.
+val clavePrivada = rootProject.file("clave-privada.keystore")
+val contrasenaArchivo: String? = System.getenv("CLAVE_CONTRASENA_ARCHIVO")
+val aliasClave: String? = System.getenv("CLAVE_ALIAS")
+val contrasenaLlave: String? = System.getenv("CLAVE_CONTRASENA_LLAVE")
+
 android {
     namespace = "com.jugador.adivinaquien"
     compileSdk = 34
@@ -26,10 +33,6 @@ android {
     // se usa la firma temporal de prueba de siempre.
     signingConfigs {
         getByName("debug") {
-            val clavePrivada = rootProject.file("clave-privada.keystore")
-            val contrasenaArchivo = System.getenv("CLAVE_CONTRASENA_ARCHIVO")
-            val aliasClave = System.getenv("CLAVE_ALIAS")
-            val contrasenaLlave = System.getenv("CLAVE_CONTRASENA_LLAVE")
             if (clavePrivada.exists() &&
                 !contrasenaArchivo.isNullOrEmpty() &&
                 !aliasClave.isNullOrEmpty() &&
