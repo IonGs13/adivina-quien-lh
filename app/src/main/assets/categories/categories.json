@@ -1,0 +1,5 @@
+[
+  { "id": "heroes", "name": "Héroes", "folder": "heroes" },
+  { "id": "movies", "name": "Películas", "folder": "movies" },
+  { "id": "celebrities", "name": "Celebridades", "folder": "celebrities" }
+]

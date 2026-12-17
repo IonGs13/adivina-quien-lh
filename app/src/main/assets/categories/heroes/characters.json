@@ -1,0 +1,5 @@
+[
+  { "id": "hero_solar", "name": "Héroe Solar", "imagePath": "categories/heroes/hero_solar.webp", "category": "heroes" },
+  { "id": "capitana_luna", "name": "Capitana Luna", "imagePath": "categories/heroes/capitana_luna.webp", "category": "heroes" },
+  { "id": "doctor_rayo", "name": "Doctor Rayo", "imagePath": "categories/heroes/doctor_rayo.webp", "category": "heroes" }
+]

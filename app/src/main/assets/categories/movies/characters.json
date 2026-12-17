@@ -1,0 +1,5 @@
+[
+  { "id": "pirata_del_caribe", "name": "El Pirata del Caribe", "imagePath": "categories/movies/pirata_del_caribe.webp", "category": "movies" },
+  { "id": "mago_de_la_escuela", "name": "El Mago de la Escuela", "imagePath": "categories/movies/mago_de_la_escuela.webp", "category": "movies" },
+  { "id": "reina_del_espacio", "name": "La Reina del Espacio", "imagePath": "categories/movies/reina_del_espacio.webp", "category": "movies" }
+]

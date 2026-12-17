@@ -1,0 +1,5 @@
+[
+  { "id": "cantante_pop", "name": "La Cantante Pop", "imagePath": "categories/celebrities/cantante_pop.webp", "category": "celebrities" },
+  { "id": "futbolista_estrella", "name": "El Futbolista Estrella", "imagePath": "categories/celebrities/futbolista_estrella.webp", "category": "celebrities" },
+  { "id": "actor_de_accion", "name": "El Actor de Acción", "imagePath": "categories/celebrities/actor_de_accion.webp", "category": "celebrities" }
+]
