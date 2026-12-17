@@ -378,9 +378,10 @@ fun AdivinaQuienApp() {
 private fun WaitingScreen(text: String, onResend: (() -> Unit)? = null) {
     // Reenvía el aviso de inicio por si a algún teléfono no le llegó.
     LaunchedEffect(onResend) {
-        while (onResend != null) {
+        val resend = onResend
+        while (resend != null) {
             kotlinx.coroutines.delay(3000)
-            onResend()
+            resend()
         }
     }
     Column(
