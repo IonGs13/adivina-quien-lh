@@ -1,0 +1,122 @@
+[
+  {
+    "id": "pizza",
+    "name": "Pizza",
+    "imagePath": "categories/food/pizza.webp",
+    "category": "food"
+  },
+  {
+    "id": "hamburguesa",
+    "name": "Hamburguesa",
+    "imagePath": "categories/food/hamburguesa.webp",
+    "category": "food"
+  },
+  {
+    "id": "tacos",
+    "name": "Tacos",
+    "imagePath": "categories/food/tacos.webp",
+    "category": "food"
+  },
+  {
+    "id": "sushi",
+    "name": "Sushi",
+    "imagePath": "categories/food/sushi.webp",
+    "category": "food"
+  },
+  {
+    "id": "pasta",
+    "name": "Pasta",
+    "imagePath": "categories/food/pasta.webp",
+    "category": "food"
+  },
+  {
+    "id": "ensalada_cesar",
+    "name": "Ensalada César",
+    "imagePath": "categories/food/ensalada_cesar.webp",
+    "category": "food"
+  },
+  {
+    "id": "sopa_de_tomate",
+    "name": "Sopa de tomate",
+    "imagePath": "categories/food/sopa_de_tomate.webp",
+    "category": "food"
+  },
+  {
+    "id": "pollo_frito",
+    "name": "Pollo frito",
+    "imagePath": "categories/food/pollo_frito.webp",
+    "category": "food"
+  },
+  {
+    "id": "papas_fritas",
+    "name": "Papas fritas",
+    "imagePath": "categories/food/papas_fritas.webp",
+    "category": "food"
+  },
+  {
+    "id": "helado",
+    "name": "Helado",
+    "imagePath": "categories/food/helado.webp",
+    "category": "food"
+  },
+  {
+    "id": "pastel_de_chocolate",
+    "name": "Pastel de chocolate",
+    "imagePath": "categories/food/pastel_de_chocolate.webp",
+    "category": "food"
+  },
+  {
+    "id": "burrito",
+    "name": "Burrito",
+    "imagePath": "categories/food/burrito.webp",
+    "category": "food"
+  },
+  {
+    "id": "ramen",
+    "name": "Ramen",
+    "imagePath": "categories/food/ramen.webp",
+    "category": "food"
+  },
+  {
+    "id": "paella",
+    "name": "Paella",
+    "imagePath": "categories/food/paella.webp",
+    "category": "food"
+  },
+  {
+    "id": "ceviche",
+    "name": "Ceviche",
+    "imagePath": "categories/food/ceviche.webp",
+    "category": "food"
+  },
+  {
+    "id": "empanadas",
+    "name": "Empanadas",
+    "imagePath": "categories/food/empanadas.webp",
+    "category": "food"
+  },
+  {
+    "id": "hot_dog",
+    "name": "Hot dog",
+    "imagePath": "categories/food/hot_dog.webp",
+    "category": "food"
+  },
+  {
+    "id": "sandwich",
+    "name": "Sándwich",
+    "imagePath": "categories/food/sandwich.webp",
+    "category": "food"
+  },
+  {
+    "id": "quesadillas",
+    "name": "Quesadillas",
+    "imagePath": "categories/food/quesadillas.webp",
+    "category": "food"
+  },
+  {
+    "id": "donas",
+    "name": "Donas",
+    "imagePath": "categories/food/donas.webp",
+    "category": "food"
+  }
+]

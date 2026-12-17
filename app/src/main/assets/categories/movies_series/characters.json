@@ -1,0 +1,122 @@
+[
+  {
+    "id": "harry_potter",
+    "name": "Harry Potter",
+    "imagePath": "categories/movies_series/harry_potter.webp",
+    "category": "movies_series"
+  },
+  {
+    "id": "hermione_granger",
+    "name": "Hermione Granger",
+    "imagePath": "categories/movies_series/hermione_granger.webp",
+    "category": "movies_series"
+  },
+  {
+    "id": "darth_vader",
+    "name": "Darth Vader",
+    "imagePath": "categories/movies_series/darth_vader.webp",
+    "category": "movies_series"
+  },
+  {
+    "id": "luke_skywalker",
+    "name": "Luke Skywalker",
+    "imagePath": "categories/movies_series/luke_skywalker.webp",
+    "category": "movies_series"
+  },
+  {
+    "id": "jack_sparrow",
+    "name": "Jack Sparrow",
+    "imagePath": "categories/movies_series/jack_sparrow.webp",
+    "category": "movies_series"
+  },
+  {
+    "id": "forrest_gump",
+    "name": "Forrest Gump",
+    "imagePath": "categories/movies_series/forrest_gump.webp",
+    "category": "movies_series"
+  },
+  {
+    "id": "john_wick",
+    "name": "John Wick",
+    "imagePath": "categories/movies_series/john_wick.webp",
+    "category": "movies_series"
+  },
+  {
+    "id": "james_bond",
+    "name": "James Bond",
+    "imagePath": "categories/movies_series/james_bond.webp",
+    "category": "movies_series"
+  },
+  {
+    "id": "sherlock_holmes",
+    "name": "Sherlock Holmes",
+    "imagePath": "categories/movies_series/sherlock_holmes.webp",
+    "category": "movies_series"
+  },
+  {
+    "id": "walter_white",
+    "name": "Walter White",
+    "imagePath": "categories/movies_series/walter_white.webp",
+    "category": "movies_series"
+  },
+  {
+    "id": "eleven",
+    "name": "Eleven",
+    "imagePath": "categories/movies_series/eleven.webp",
+    "category": "movies_series"
+  },
+  {
+    "id": "jon_snow",
+    "name": "Jon Snow",
+    "imagePath": "categories/movies_series/jon_snow.webp",
+    "category": "movies_series"
+  },
+  {
+    "id": "daenerys_targaryen",
+    "name": "Daenerys Targaryen",
+    "imagePath": "categories/movies_series/daenerys_targaryen.webp",
+    "category": "movies_series"
+  },
+  {
+    "id": "michael_scott",
+    "name": "Michael Scott",
+    "imagePath": "categories/movies_series/michael_scott.webp",
+    "category": "movies_series"
+  },
+  {
+    "id": "chandler_bing",
+    "name": "Chandler Bing",
+    "imagePath": "categories/movies_series/chandler_bing.webp",
+    "category": "movies_series"
+  },
+  {
+    "id": "rachel_green",
+    "name": "Rachel Green",
+    "imagePath": "categories/movies_series/rachel_green.webp",
+    "category": "movies_series"
+  },
+  {
+    "id": "tony_soprano",
+    "name": "Tony Soprano",
+    "imagePath": "categories/movies_series/tony_soprano.webp",
+    "category": "movies_series"
+  },
+  {
+    "id": "dexter_morgan",
+    "name": "Dexter Morgan",
+    "imagePath": "categories/movies_series/dexter_morgan.webp",
+    "category": "movies_series"
+  },
+  {
+    "id": "rick_grimes",
+    "name": "Rick Grimes",
+    "imagePath": "categories/movies_series/rick_grimes.webp",
+    "category": "movies_series"
+  },
+  {
+    "id": "wednesday_addams",
+    "name": "Wednesday Addams",
+    "imagePath": "categories/movies_series/wednesday_addams.webp",
+    "category": "movies_series"
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "goku",
+    "name": "Goku",
+    "imagePath": "categories/anime/goku.webp",
+    "category": "anime"
+  },
+  {
+    "id": "vegeta",
+    "name": "Vegeta",
+    "imagePath": "categories/anime/vegeta.webp",
+    "category": "anime"
+  },
+  {
+    "id": "naruto",
+    "name": "Naruto",
+    "imagePath": "categories/anime/naruto.webp",
+    "category": "anime"
+  },
+  {
+    "id": "sasuke",
+    "name": "Sasuke",
+    "imagePath": "categories/anime/sasuke.webp",
+    "category": "anime"
+  },
+  {
+    "id": "luffy",
+    "name": "Luffy",
+    "imagePath": "categories/anime/luffy.webp",
+    "category": "anime"
+  },
+  {
+    "id": "zoro",
+    "name": "Zoro",
+    "imagePath": "categories/anime/zoro.webp",
+    "category": "anime"
+  },
+  {
+    "id": "ichigo",
+    "name": "Ichigo",
+    "imagePath": "categories/anime/ichigo.webp",
+    "category": "anime"
+  },
+  {
+    "id": "light_yagami",
+    "name": "Light Yagami",
+    "imagePath": "categories/anime/light_yagami.webp",
+    "category": "anime"
+  },
+  {
+    "id": "l",
+    "name": "L",
+    "imagePath": "categories/anime/l.webp",
+    "category": "anime"
+  },
+  {
+    "id": "edward_elric",
+    "name": "Edward Elric",
+    "imagePath": "categories/anime/edward_elric.webp",
+    "category": "anime"
+  },
+  {
+    "id": "alphonse_elric",
+    "name": "Alphonse Elric",
+    "imagePath": "categories/anime/alphonse_elric.webp",
+    "category": "anime"
+  },
+  {
+    "id": "saitama",
+    "name": "Saitama",
+    "imagePath": "categories/anime/saitama.webp",
+    "category": "anime"
+  },
+  {
+    "id": "tanjiro",
+    "name": "Tanjiro",
+    "imagePath": "categories/anime/tanjiro.webp",
+    "category": "anime"
+  },
+  {
+    "id": "nezuko",
+    "name": "Nezuko",
+    "imagePath": "categories/anime/nezuko.webp",
+    "category": "anime"
+  },
+  {
+    "id": "eren_jaeger",
+    "name": "Eren Jaeger",
+    "imagePath": "categories/anime/eren_jaeger.webp",
+    "category": "anime"
+  },
+  {
+    "id": "mikasa_ackerman",
+    "name": "Mikasa Ackerman",
+    "imagePath": "categories/anime/mikasa_ackerman.webp",
+    "category": "anime"
+  },
+  {
+    "id": "levi_ackerman",
+    "name": "Levi Ackerman",
+    "imagePath": "categories/anime/levi_ackerman.webp",
+    "category": "anime"
+  },
+  {
+    "id": "ash_ketchum",
+    "name": "Ash Ketchum",
+    "imagePath": "categories/anime/ash_ketchum.webp",
+    "category": "anime"
+  },
+  {
+    "id": "pikachu",
+    "name": "Pikachu",
+    "imagePath": "categories/anime/pikachu.webp",
+    "category": "anime"
+  },
+  {
+    "id": "sailor_moon",
+    "name": "Sailor Moon",
+    "imagePath": "categories/anime/sailor_moon.webp",
+    "category": "anime"
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "mickey_mouse",
+    "name": "Mickey Mouse",
+    "imagePath": "categories/animated/mickey_mouse.webp",
+    "category": "animated"
+  },
+  {
+    "id": "donald_duck",
+    "name": "Donald Duck",
+    "imagePath": "categories/animated/donald_duck.webp",
+    "category": "animated"
+  },
+  {
+    "id": "goofy",
+    "name": "Goofy",
+    "imagePath": "categories/animated/goofy.webp",
+    "category": "animated"
+  },
+  {
+    "id": "bob_esponja",
+    "name": "Bob Esponja",
+    "imagePath": "categories/animated/bob_esponja.webp",
+    "category": "animated"
+  },
+  {
+    "id": "patricio_estrella",
+    "name": "Patricio Estrella",
+    "imagePath": "categories/animated/patricio_estrella.webp",
+    "category": "animated"
+  },
+  {
+    "id": "homero_simpson",
+    "name": "Homero Simpson",
+    "imagePath": "categories/animated/homero_simpson.webp",
+    "category": "animated"
+  },
+  {
+    "id": "bart_simpson",
+    "name": "Bart Simpson",
+    "imagePath": "categories/animated/bart_simpson.webp",
+    "category": "animated"
+  },
+  {
+    "id": "lisa_simpson",
+    "name": "Lisa Simpson",
+    "imagePath": "categories/animated/lisa_simpson.webp",
+    "category": "animated"
+  },
+  {
+    "id": "shrek",
+    "name": "Shrek",
+    "imagePath": "categories/animated/shrek.webp",
+    "category": "animated"
+  },
+  {
+    "id": "burro",
+    "name": "Burro",
+    "imagePath": "categories/animated/burro.webp",
+    "category": "animated"
+  },
+  {
+    "id": "woody",
+    "name": "Woody",
+    "imagePath": "categories/animated/woody.webp",
+    "category": "animated"
+  },
+  {
+    "id": "buzz_lightyear",
+    "name": "Buzz Lightyear",
+    "imagePath": "categories/animated/buzz_lightyear.webp",
+    "category": "animated"
+  },
+  {
+    "id": "elsa",
+    "name": "Elsa",
+    "imagePath": "categories/animated/elsa.webp",
+    "category": "animated"
+  },
+  {
+    "id": "anna",
+    "name": "Anna",
+    "imagePath": "categories/animated/anna.webp",
+    "category": "animated"
+  },
+  {
+    "id": "simba",
+    "name": "Simba",
+    "imagePath": "categories/animated/simba.webp",
+    "category": "animated"
+  },
+  {
+    "id": "nemo",
+    "name": "Nemo",
+    "imagePath": "categories/animated/nemo.webp",
+    "category": "animated"
+  },
+  {
+    "id": "dory",
+    "name": "Dory",
+    "imagePath": "categories/animated/dory.webp",
+    "category": "animated"
+  },
+  {
+    "id": "scooby_doo",
+    "name": "Scooby-Doo",
+    "imagePath": "categories/animated/scooby_doo.webp",
+    "category": "animated"
+  },
+  {
+    "id": "tom",
+    "name": "Tom",
+    "imagePath": "categories/animated/tom.webp",
+    "category": "animated"
+  },
+  {
+    "id": "jerry",
+    "name": "Jerry",
+    "imagePath": "categories/animated/jerry.webp",
+    "category": "animated"
+  }
+]

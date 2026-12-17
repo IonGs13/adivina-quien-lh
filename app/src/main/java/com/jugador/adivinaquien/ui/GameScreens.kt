@@ -1,11 +1,14 @@
 package com.jugador.adivinaquien.ui
 
+import android.graphics.BitmapFactory
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -29,6 +32,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -332,9 +337,9 @@ private fun WinnerScreen(
     }
 }
 
-// Cuadrícula de personajes. Los descartados se ven apagados.
-// Por ahora cada personaje se muestra con su inicial; las
-// imágenes llegan cuando tengamos los personajes reales.
+// Cuadrícula de 4 x 5: imagen arriba y nombre abajo.
+// Si la imagen todavía no existe en assets, se muestra
+// la inicial del personaje en un círculo de color.
 @Composable
 private fun CharacterGrid(
     characters: List<Character>,
@@ -342,7 +347,7 @@ private fun CharacterGrid(
     onCharacterClick: (Character) -> Unit
 ) {
     LazyVerticalGrid(
-        columns = GridCells.Fixed(3),
+        columns = GridCells.Fixed(4),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -358,29 +363,62 @@ private fun CharacterGrid(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(8.dp),
+                        .padding(6.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(48.dp)
-                            .background(colorFor(character.id), CircleShape),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = character.name.take(1),
-                            color = Color.White,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                    Spacer(modifier = Modifier.height(8.dp))
+                    CharacterImage(character)
+                    Spacer(modifier = Modifier.height(6.dp))
                     Text(
                         text = character.name,
                         textAlign = TextAlign.Center,
-                        style = MaterialTheme.typography.bodySmall
+                        style = MaterialTheme.typography.bodySmall,
+                        minLines = 2,
+                        maxLines = 2
                     )
                 }
             }
+        }
+    }
+}
+
+// Imagen del personaje desde assets. Sin bibliotecas extra:
+// se lee el archivo directamente.
+@Composable
+private fun CharacterImage(character: Character) {
+    val context = LocalContext.current
+    val bitmap = remember(character.imagePath) {
+        try {
+            context.assets.open(character.imagePath).use { input ->
+                BitmapFactory.decodeStream(input)
+            }
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    if (bitmap != null) {
+        Image(
+            bitmap = bitmap.asImageBitmap(),
+            contentDescription = character.name,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(1f)
+        )
+    } else {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(1f)
+                .background(colorFor(character.id), CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = character.name.take(1),
+                color = Color.White,
+                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.headlineMedium
+            )
         }
     }
 }

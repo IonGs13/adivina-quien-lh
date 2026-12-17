@@ -1,74 +1,122 @@
 [
   {
-    "id": "heroe_solar",
-    "name": "Héroe Solar",
-    "imagePath": "categories/heroes/heroe_solar.webp",
+    "id": "spider_man",
+    "name": "Spider-Man",
+    "imagePath": "categories/heroes/spider_man.webp",
     "category": "heroes"
   },
   {
-    "id": "capitana_luna",
-    "name": "Capitana Luna",
-    "imagePath": "categories/heroes/capitana_luna.webp",
+    "id": "iron_man",
+    "name": "Iron Man",
+    "imagePath": "categories/heroes/iron_man.webp",
     "category": "heroes"
   },
   {
-    "id": "doctor_rayo",
-    "name": "Doctor Rayo",
-    "imagePath": "categories/heroes/doctor_rayo.webp",
+    "id": "capitan_america",
+    "name": "Capitán América",
+    "imagePath": "categories/heroes/capitan_america.webp",
     "category": "heroes"
   },
   {
-    "id": "la_flecha_verde",
-    "name": "La Flecha Verde",
-    "imagePath": "categories/heroes/la_flecha_verde.webp",
+    "id": "thor",
+    "name": "Thor",
+    "imagePath": "categories/heroes/thor.webp",
     "category": "heroes"
   },
   {
-    "id": "el_hombre_de_acero",
-    "name": "El Hombre de Acero",
-    "imagePath": "categories/heroes/el_hombre_de_acero.webp",
+    "id": "hulk",
+    "name": "Hulk",
+    "imagePath": "categories/heroes/hulk.webp",
     "category": "heroes"
   },
   {
-    "id": "la_mujer_invisible",
-    "name": "La Mujer Invisible",
-    "imagePath": "categories/heroes/la_mujer_invisible.webp",
+    "id": "black_widow",
+    "name": "Black Widow",
+    "imagePath": "categories/heroes/black_widow.webp",
     "category": "heroes"
   },
   {
-    "id": "capitan_trueno",
-    "name": "Capitán Trueno",
-    "imagePath": "categories/heroes/capitan_trueno.webp",
+    "id": "doctor_strange",
+    "name": "Doctor Strange",
+    "imagePath": "categories/heroes/doctor_strange.webp",
     "category": "heroes"
   },
   {
-    "id": "la_arana_nocturna",
-    "name": "La Araña Nocturna",
-    "imagePath": "categories/heroes/la_arana_nocturna.webp",
+    "id": "black_panther",
+    "name": "Black Panther",
+    "imagePath": "categories/heroes/black_panther.webp",
     "category": "heroes"
   },
   {
-    "id": "el_guardian_del_mar",
-    "name": "El Guardián del Mar",
-    "imagePath": "categories/heroes/el_guardian_del_mar.webp",
+    "id": "capitana_marvel",
+    "name": "Capitana Marvel",
+    "imagePath": "categories/heroes/capitana_marvel.webp",
     "category": "heroes"
   },
   {
-    "id": "la_reina_amazona",
-    "name": "La Reina Amazona",
-    "imagePath": "categories/heroes/la_reina_amazona.webp",
+    "id": "deadpool",
+    "name": "Deadpool",
+    "imagePath": "categories/heroes/deadpool.webp",
     "category": "heroes"
   },
   {
-    "id": "el_caballero_oscuro",
-    "name": "El Caballero Oscuro",
-    "imagePath": "categories/heroes/el_caballero_oscuro.webp",
+    "id": "wolverine",
+    "name": "Wolverine",
+    "imagePath": "categories/heroes/wolverine.webp",
     "category": "heroes"
   },
   {
-    "id": "la_chica_electrica",
-    "name": "La Chica Eléctrica",
-    "imagePath": "categories/heroes/la_chica_electrica.webp",
+    "id": "batman",
+    "name": "Batman",
+    "imagePath": "categories/heroes/batman.webp",
+    "category": "heroes"
+  },
+  {
+    "id": "superman",
+    "name": "Superman",
+    "imagePath": "categories/heroes/superman.webp",
+    "category": "heroes"
+  },
+  {
+    "id": "wonder_woman",
+    "name": "Wonder Woman",
+    "imagePath": "categories/heroes/wonder_woman.webp",
+    "category": "heroes"
+  },
+  {
+    "id": "flash",
+    "name": "Flash",
+    "imagePath": "categories/heroes/flash.webp",
+    "category": "heroes"
+  },
+  {
+    "id": "aquaman",
+    "name": "Aquaman",
+    "imagePath": "categories/heroes/aquaman.webp",
+    "category": "heroes"
+  },
+  {
+    "id": "linterna_verde",
+    "name": "Linterna Verde",
+    "imagePath": "categories/heroes/linterna_verde.webp",
+    "category": "heroes"
+  },
+  {
+    "id": "joker",
+    "name": "Joker",
+    "imagePath": "categories/heroes/joker.webp",
+    "category": "heroes"
+  },
+  {
+    "id": "harley_quinn",
+    "name": "Harley Quinn",
+    "imagePath": "categories/heroes/harley_quinn.webp",
+    "category": "heroes"
+  },
+  {
+    "id": "catwoman",
+    "name": "Catwoman",
+    "imagePath": "categories/heroes/catwoman.webp",
     "category": "heroes"
   }
 ]

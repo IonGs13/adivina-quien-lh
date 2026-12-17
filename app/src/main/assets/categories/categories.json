@@ -1,5 +1,32 @@
 [
-  { "id": "heroes", "name": "Héroes", "folder": "heroes" },
-  { "id": "movies", "name": "Películas", "folder": "movies" },
-  { "id": "celebrities", "name": "Celebridades", "folder": "celebrities" }
+  {
+    "id": "celebrities",
+    "name": "Celebridades",
+    "folder": "celebrities"
+  },
+  {
+    "id": "heroes",
+    "name": "Héroes",
+    "folder": "heroes"
+  },
+  {
+    "id": "anime",
+    "name": "Personajes de anime",
+    "folder": "anime"
+  },
+  {
+    "id": "movies_series",
+    "name": "Películas y series",
+    "folder": "movies_series"
+  },
+  {
+    "id": "food",
+    "name": "Comida",
+    "folder": "food"
+  },
+  {
+    "id": "animated",
+    "name": "Personajes animados",
+    "folder": "animated"
+  }
 ]

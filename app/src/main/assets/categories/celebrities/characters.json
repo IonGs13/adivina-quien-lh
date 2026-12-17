@@ -1,74 +1,122 @@
 [
   {
-    "id": "la_cantante_pop",
-    "name": "La Cantante Pop",
-    "imagePath": "categories/celebrities/la_cantante_pop.webp",
+    "id": "lionel_messi",
+    "name": "Lionel Messi",
+    "imagePath": "categories/celebrities/lionel_messi.webp",
     "category": "celebrities"
   },
   {
-    "id": "el_futbolista_estrella",
-    "name": "El Futbolista Estrella",
-    "imagePath": "categories/celebrities/el_futbolista_estrella.webp",
+    "id": "cristiano_ronaldo",
+    "name": "Cristiano Ronaldo",
+    "imagePath": "categories/celebrities/cristiano_ronaldo.webp",
     "category": "celebrities"
   },
   {
-    "id": "el_actor_de_accion",
-    "name": "El Actor de Acción",
-    "imagePath": "categories/celebrities/el_actor_de_accion.webp",
+    "id": "shakira",
+    "name": "Shakira",
+    "imagePath": "categories/celebrities/shakira.webp",
     "category": "celebrities"
   },
   {
-    "id": "la_presentadora_de_tv",
-    "name": "La Presentadora de TV",
-    "imagePath": "categories/celebrities/la_presentadora_de_tv.webp",
+    "id": "taylor_swift",
+    "name": "Taylor Swift",
+    "imagePath": "categories/celebrities/taylor_swift.webp",
     "category": "celebrities"
   },
   {
-    "id": "el_chef_famoso",
-    "name": "El Chef Famoso",
-    "imagePath": "categories/celebrities/el_chef_famoso.webp",
+    "id": "bad_bunny",
+    "name": "Bad Bunny",
+    "imagePath": "categories/celebrities/bad_bunny.webp",
     "category": "celebrities"
   },
   {
-    "id": "la_modelo_internacional",
-    "name": "La Modelo Internacional",
-    "imagePath": "categories/celebrities/la_modelo_internacional.webp",
+    "id": "beyonce",
+    "name": "Beyoncé",
+    "imagePath": "categories/celebrities/beyonce.webp",
     "category": "celebrities"
   },
   {
-    "id": "el_rapero_del_barrio",
-    "name": "El Rapero del Barrio",
-    "imagePath": "categories/celebrities/el_rapero_del_barrio.webp",
+    "id": "tom_cruise",
+    "name": "Tom Cruise",
+    "imagePath": "categories/celebrities/tom_cruise.webp",
     "category": "celebrities"
   },
   {
-    "id": "la_actriz_de_comedia",
-    "name": "La Actriz de Comedia",
-    "imagePath": "categories/celebrities/la_actriz_de_comedia.webp",
+    "id": "scarlett_johansson",
+    "name": "Scarlett Johansson",
+    "imagePath": "categories/celebrities/scarlett_johansson.webp",
     "category": "celebrities"
   },
   {
-    "id": "el_boxeador_campeon",
-    "name": "El Boxeador Campeón",
-    "imagePath": "categories/celebrities/el_boxeador_campeon.webp",
+    "id": "dwayne_johnson",
+    "name": "Dwayne Johnson",
+    "imagePath": "categories/celebrities/dwayne_johnson.webp",
     "category": "celebrities"
   },
   {
-    "id": "la_influencer",
-    "name": "La Influencer",
-    "imagePath": "categories/celebrities/la_influencer.webp",
+    "id": "selena_gomez",
+    "name": "Selena Gomez",
+    "imagePath": "categories/celebrities/selena_gomez.webp",
     "category": "celebrities"
   },
   {
-    "id": "el_cantante_ranchero",
-    "name": "El Cantante Ranchero",
-    "imagePath": "categories/celebrities/el_cantante_ranchero.webp",
+    "id": "justin_bieber",
+    "name": "Justin Bieber",
+    "imagePath": "categories/celebrities/justin_bieber.webp",
     "category": "celebrities"
   },
   {
-    "id": "la_bailarina_estrella",
-    "name": "La Bailarina Estrella",
-    "imagePath": "categories/celebrities/la_bailarina_estrella.webp",
+    "id": "ariana_grande",
+    "name": "Ariana Grande",
+    "imagePath": "categories/celebrities/ariana_grande.webp",
+    "category": "celebrities"
+  },
+  {
+    "id": "leonardo_dicaprio",
+    "name": "Leonardo DiCaprio",
+    "imagePath": "categories/celebrities/leonardo_dicaprio.webp",
+    "category": "celebrities"
+  },
+  {
+    "id": "jennifer_lopez",
+    "name": "Jennifer Lopez",
+    "imagePath": "categories/celebrities/jennifer_lopez.webp",
+    "category": "celebrities"
+  },
+  {
+    "id": "michael_jordan",
+    "name": "Michael Jordan",
+    "imagePath": "categories/celebrities/michael_jordan.webp",
+    "category": "celebrities"
+  },
+  {
+    "id": "serena_williams",
+    "name": "Serena Williams",
+    "imagePath": "categories/celebrities/serena_williams.webp",
+    "category": "celebrities"
+  },
+  {
+    "id": "ed_sheeran",
+    "name": "Ed Sheeran",
+    "imagePath": "categories/celebrities/ed_sheeran.webp",
+    "category": "celebrities"
+  },
+  {
+    "id": "rihanna",
+    "name": "Rihanna",
+    "imagePath": "categories/celebrities/rihanna.webp",
+    "category": "celebrities"
+  },
+  {
+    "id": "will_smith",
+    "name": "Will Smith",
+    "imagePath": "categories/celebrities/will_smith.webp",
+    "category": "celebrities"
+  },
+  {
+    "id": "angelina_jolie",
+    "name": "Angelina Jolie",
+    "imagePath": "categories/celebrities/angelina_jolie.webp",
     "category": "celebrities"
   }
 ]
