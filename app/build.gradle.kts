@@ -21,8 +21,8 @@ android {
         applicationId = "com.jugador.adivinaquien"
         minSdk = 24
         targetSdk = 34
-        versionCode = 7
-        versionName = "0.7"
+        versionCode = 8
+        versionName = "0.8"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -117,25 +117,38 @@ val descargarImagenes by tasks.registering {
                 paths.zip(urls).forEach { (path, url) ->
                     val target = File(assetsDir, path)
                     if (!target.exists() || target.length() == 0L) {
-                        try {
-                            target.parentFile.mkdirs()
-                            val connection = URI(url).toURL().openConnection()
-                            connection.setRequestProperty(
-                                "User-Agent",
-                                "AdivinaQuien/0.7 (proyecto personal)"
-                            )
-                            connection.setConnectTimeout(15000)
-                            connection.setReadTimeout(30000)
-                            connection.getInputStream().use { input ->
-                                target.outputStream().use { output ->
-                                    input.copyTo(output)
+                        // Varios intentos con pausa, porque el servidor
+                        // de imágenes limita las descargas seguidas.
+                        var downloaded = false
+                        for (attempt in 1..4) {
+                            try {
+                                target.parentFile.mkdirs()
+                                val connection = URI(url).toURL().openConnection()
+                                connection.setRequestProperty(
+                                    "User-Agent",
+                                    "AdivinaQuien/0.8 (proyecto personal)"
+                                )
+                                connection.setConnectTimeout(15000)
+                                connection.setReadTimeout(30000)
+                                connection.getInputStream().use { input ->
+                                    target.outputStream().use { output ->
+                                        input.copyTo(output)
+                                    }
                                 }
+                                downloaded = target.length() > 0L
+                                if (downloaded) break
+                            } catch (e: Exception) {
+                                println("Intento $attempt falló para $path: ${e.message}")
+                                target.delete()
+                                Thread.sleep(3000L * attempt)
                             }
-                            println("Imagen descargada: $path")
-                        } catch (e: Exception) {
-                            println("No se pudo descargar $path: ${e.message}")
-                            target.delete()
                         }
+                        if (downloaded) {
+                            println("Imagen descargada: $path")
+                        } else {
+                            println("No se pudo descargar: $path")
+                        }
+                        Thread.sleep(400)
                     }
                 }
             }
