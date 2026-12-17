@@ -1,0 +1,50 @@
+name: Compilar APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Bajar el proyecto
+        uses: actions/checkout@v4
+
+      - name: Preparar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Preparar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Instalar plataforma Android 34
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Compilar APK de prueba
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Preparar el archivo para descargar
+        run: cp app/build/outputs/apk/debug/app-debug.apk AdivinaQuien.apk
+
+      - name: Guardar el APK en la compilación
+        uses: actions/upload-artifact@v4
+        with:
+          name: AdivinaQuien
+          path: AdivinaQuien.apk
+
+      - name: Publicar el APK para descarga directa
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view apk-de-prueba >/dev/null 2>&1 || gh release create apk-de-prueba --title "APK de prueba" --notes "Versión de prueba de Adivina Quién, compilada automáticamente desde la rama principal."
+          gh release upload apk-de-prueba AdivinaQuien.apk --clobber
+          
