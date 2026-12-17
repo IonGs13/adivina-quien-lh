@@ -21,9 +21,6 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Preparar Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Instalar plataforma Android 34
         run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
 
