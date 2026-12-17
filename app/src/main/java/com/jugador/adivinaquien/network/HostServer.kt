@@ -76,7 +76,7 @@ class HostServer {
                 socket.close()
                 return
             }
-            if (first.version != 18) {
+            if (first.version != 19) {
                 MessageFraming.write(
                     output,
                     Message.ErrorMessage(
@@ -132,13 +132,18 @@ class HostServer {
             return false
         }
         Log.d("AdivinaQuien-Assign", "sendTo $playerId: $message")
-        return try {
-            MessageFraming.write(output, message)
-            true
-        } catch (e: Exception) {
-            Log.e("AdivinaQuien-Assign", "sendTo falló para $playerId", e)
-            false
+        // La escritura va en el hilo de red: Android prohíbe
+        // mandar datos por red desde el hilo principal, que es
+        // desde donde se tocan los botones en pantalla.
+        scope.launch {
+            try {
+                MessageFraming.write(output, message)
+            } catch (e: Exception) {
+                Log.e("AdivinaQuien-Assign",
+                    "sendTo falló para $playerId", e)
+            }
         }
+        return true
     }
 
     // Manda un mensaje a todos los clientes conectados.
@@ -146,11 +151,14 @@ class HostServer {
         val outputs = synchronized(clients) { clients.values.toList() }
         Log.d("AdivinaQuien-Assign",
             "broadcast a ${outputs.size} clientes: $message")
-        outputs.forEach { output ->
-            try {
-                MessageFraming.write(output, message)
-            } catch (e: Exception) {
-                // Ese cliente ya no está; se limpia al desconectarse.
+        // Igual que sendTo: escribir desde el hilo de red.
+        scope.launch {
+            outputs.forEach { output ->
+                try {
+                    MessageFraming.write(output, message)
+                } catch (e: Exception) {
+                    // Ese cliente ya no está; se limpia al desconectarse.
+                }
             }
         }
     }
