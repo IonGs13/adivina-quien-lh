@@ -83,6 +83,7 @@ fun AdivinaQuienApp() {
     var clientConnection by remember { mutableStateOf<ClientConnection?>(null) }
     var pendingRoom by remember { mutableStateOf<DiscoveredRoom?>(null) }
     var hostServer by remember { mutableStateOf<HostServer?>(null) }
+    val nsdHelper = remember { NsdHelper(context) }
     var mpEngine by remember { mutableStateOf<GameEngine?>(null) }
     var mpCategory by remember { mutableStateOf<Category?>(null) }
     var mpCharacters by remember { mutableStateOf<List<Character>>(emptyList()) }
@@ -126,14 +127,21 @@ fun AdivinaQuienApp() {
             playerName = playerName,
             onPlayerNameChange = { playerName = it },
             onPlay = { screen = Screen.CATEGORY },
-            onCreateRoom = { screen = Screen.LOBBY_HOST },
+            onCreateRoom = {
+                val server = HostServer()
+                val hostName = playerName.ifBlank { "Anfitrión" }
+                val port = server.start(hostName)
+                nsdHelper.registerRoom(hostName, port)
+                hostServer = server
+                screen = Screen.LOBBY_HOST
+            },
             onJoinRoom = { screen = Screen.JOIN }
         )
 
         Screen.LOBBY_HOST -> HostLobbyScreen(
             hostName = playerName.ifBlank { "Anfitrión" },
+            server = hostServer,
             onServerReady = { server ->
-                hostServer = server
                 isHostMp = true
                 myPlayerId = "host"
                 server.onClientMessage = { senderId, message ->
@@ -159,6 +167,8 @@ fun AdivinaQuienApp() {
             },
             onStart = { screen = Screen.MP_CATEGORY },
             onExit = {
+                nsdHelper.unregisterRoom()
+                hostServer?.stop()
                 hostServer = null
                 screen = Screen.HOME
             }
@@ -359,6 +369,8 @@ fun AdivinaQuienApp() {
             },
             onHome = {
                 if (isHostMp) {
+                    nsdHelper.unregisterRoom()
+                    hostServer?.stop()
                     hostServer = null
                 } else {
                     clientConnection?.close()
@@ -555,24 +567,16 @@ private fun HomeScreen(
 @Composable
 private fun HostLobbyScreen(
     hostName: String,
+    server: HostServer?,
     onServerReady: (HostServer) -> Unit,
     onStart: () -> Unit,
     onExit: () -> Unit
 ) {
-    val context = LocalContext.current
-    val server = remember { HostServer() }
-    val nsd = remember { NsdHelper(context) }
-    val players by server.players.collectAsState()
-
-    DisposableEffect(Unit) {
-        onServerReady(server)
-        val port = server.start(hostName)
-        nsd.registerRoom(hostName, port)
-        onDispose {
-            nsd.unregisterRoom()
-            server.stop()
-        }
+    LaunchedEffect(server) {
+        if (server != null) onServerReady(server)
     }
+    val players by (server?.players
+        ?: kotlinx.coroutines.flow.MutableStateFlow(emptyList())).collectAsState()
 
     LobbyContent(
         title = "Sala de $hostName",
