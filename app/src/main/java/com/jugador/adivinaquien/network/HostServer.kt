@@ -19,7 +19,7 @@ import java.util.UUID
 
 // Servidor del anfitrión: acepta conexiones de otros teléfonos
 // en la misma WiFi y mantiene la lista de jugadores de la sala.
-class HostServer {
+class HostServer(val maxPlayers: Int = 6) {
 
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
     private var serverSocket: ServerSocket? = null
@@ -76,7 +76,7 @@ class HostServer {
                 socket.close()
                 return
             }
-            if (first.version != 21) {
+            if (first.version != 22) {
                 MessageFraming.write(
                     output,
                     Message.ErrorMessage(
@@ -88,6 +88,17 @@ class HostServer {
                 return
             }
 
+            if (_players.value.size >= maxPlayers) {
+                MessageFraming.write(
+                    output,
+                    Message.ErrorMessage(
+                        "La sala ya está completa " +
+                            "($maxPlayers jugadores)."
+                    )
+                )
+                socket.close()
+                return
+            }
             val id = UUID.randomUUID().toString()
             playerId = id
             synchronized(clients) { clients[id] = output }

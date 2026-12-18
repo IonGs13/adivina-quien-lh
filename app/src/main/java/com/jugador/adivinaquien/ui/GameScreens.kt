@@ -176,7 +176,15 @@ fun AdivinaQuienApp() {
     var category by remember { mutableStateOf<Category?>(null) }
     var characters by remember { mutableStateOf<List<Character>>(emptyList()) }
     var engine by remember { mutableStateOf<GameEngine?>(null) }
-    var playerName by remember { mutableStateOf("") }
+    val prefs = remember {
+        context.getSharedPreferences("adivinaquien", android.content.Context.MODE_PRIVATE)
+    }
+    var playerName by remember {
+        mutableStateOf(prefs.getString("nombre", "") ?: "")
+    }
+    var maxPlayers by remember { mutableStateOf(2) }
+    var lastGameOver by remember { mutableStateOf<Message.GameOver?>(null) }
+    var returnToLobbyPending by remember { mutableStateOf(false) }
     var lobbyPlayers by remember { mutableStateOf<List<Player>>(emptyList()) }
     var clientConnection by remember { mutableStateOf<ClientConnection?>(null) }
     var pendingRoom by remember { mutableStateOf<DiscoveredRoom?>(null) }
@@ -252,13 +260,21 @@ fun AdivinaQuienApp() {
         val players = hostServer?.players?.value ?: emptyList()
         val winner = players.firstOrNull { it.id == winnerId }
         val secrets = players.associate { it.id to (engine.secretFor(it.id) ?: "") }
-        hostServer?.broadcast(
-            Message.GameOver(
-                winnerId = winnerId,
-                winnerName = winner?.name ?: "",
-                secrets = secrets
-            )
+        val over = Message.GameOver(
+            winnerId = winnerId,
+            winnerName = winner?.name ?: "",
+            secrets = secrets
         )
+        lastGameOver = over
+        hostServer?.broadcast(over)
+        // Reenviar el resultado por si a algún teléfono no le llegó.
+        appScope.launch {
+            repeat(15) {
+                kotlinx.coroutines.delay(2000)
+                if (screen != Screen.MP_WINNER) return@launch
+                hostServer?.broadcast(over)
+            }
+        }
         winnerName = winner?.name ?: ""
         revealLines = players.map { player ->
             val secret = mpCharacters
@@ -273,10 +289,15 @@ fun AdivinaQuienApp() {
     when (screen) {
         Screen.HOME -> HomeScreen(
             playerName = playerName,
-            onPlayerNameChange = { playerName = it },
+            onPlayerNameChange = {
+                playerName = it
+                prefs.edit().putString("nombre", it).apply()
+            },
+            maxPlayers = maxPlayers,
+            onMaxPlayersChange = { maxPlayers = it },
             onPlay = { screen = Screen.CATEGORY },
             onCreateRoom = {
-                val server = HostServer()
+                val server = HostServer(maxPlayers = maxPlayers)
                 val hostName = playerName.ifBlank { "Anfitrión" }
                 val port = server.start(hostName)
                 nsdHelper.registerRoom(hostName, port)
@@ -548,8 +569,13 @@ fun AdivinaQuienApp() {
                                             }?.name ?: ""
                                         screen = Screen.MP_WINNER
                                     }
-                                    is Message.ReturnToLobby ->
+                                    is Message.ReturnToLobby -> {
+                                        mpMessage = ""
+                                        assignedCharacterName = ""
+                                        lobbyStatus = "Ya estás en la sala. " +
+                                            "Espera a que el anfitrión empiece."
                                         screen = Screen.LOBBY_CLIENT
+                                    }
                                     else -> {}
                                 }
                             },
@@ -602,6 +628,7 @@ fun AdivinaQuienApp() {
                         selected.id, assignments, targetNames
                     )
                     lastGameStarted = started
+                    returnToLobbyPending = false
                     assignAcked.clear()
                     chosenIds.clear()
                     Log.d("AdivinaQuien-Assign",
@@ -729,8 +756,16 @@ fun AdivinaQuienApp() {
             categoryName = mpCategory?.name ?: "",
             isHost = isHostMp,
             onPlayAgain = {
+                returnToLobbyPending = true
                 hostServer?.broadcast(Message.ReturnToLobby)
                 screen = Screen.LOBBY_HOST
+                appScope.launch {
+                    repeat(10) {
+                        kotlinx.coroutines.delay(2000)
+                        if (!returnToLobbyPending) return@launch
+                        hostServer?.broadcast(Message.ReturnToLobby)
+                    }
+                }
             },
             onHome = {
                 if (isHostMp) {
@@ -1178,6 +1213,8 @@ private fun MpWinnerScreen(
 private fun HomeScreen(
     playerName: String,
     onPlayerNameChange: (String) -> Unit,
+    maxPlayers: Int = 2,
+    onMaxPlayersChange: (Int) -> Unit = {},
     onPlay: () -> Unit,
     onCreateRoom: () -> Unit,
     onJoinRoom: () -> Unit
@@ -1255,8 +1292,34 @@ private fun HomeScreen(
                 shape = RoundedCornerShape(16.dp),
                 modifier = Modifier.fillMaxWidth()
             )
+            Spacer(modifier = Modifier.height(20.dp))
+            Text(
+                "Jugadores en la sala (contándote a ti)",
+                color = TextoSuave,
+                style = MaterialTheme.typography.bodySmall
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                (2..6).forEach { count ->
+                    val selected = maxPlayers == count
+                    Button(
+                        onClick = { onMaxPlayersChange(count) },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = if (selected) Morado else Tarjeta,
+                            contentColor = Color.White
+                        ),
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.weight(1f)
+                    ) { Text("$count", fontWeight = FontWeight.Bold) }
+                }
+            }
             Spacer(modifier = Modifier.weight(1f))
-            BotonPrincipal("Crear sala", enabled = nameOk) { onCreateRoom() }
+            BotonPrincipal("Crear sala para $maxPlayers", enabled = nameOk) {
+                onCreateRoom()
+            }
             Spacer(modifier = Modifier.height(12.dp))
             BotonSecundario("Unirse a una sala", enabled = nameOk) { onJoinRoom() }
             Spacer(modifier = Modifier.height(12.dp))
@@ -1289,15 +1352,16 @@ private fun HostLobbyScreen(
     val players by (server?.players
         ?: kotlinx.coroutines.flow.MutableStateFlow(emptyList())).collectAsState()
 
+    val cupo = server?.maxPlayers ?: 2
     LobbyContent(
         title = "Sala de $hostName",
-        status = if (players.size < 2) {
-            "Esperando jugadores en la misma WiFi…"
+        status = if (players.size < cupo) {
+            "Esperando jugadores: ${players.size} de $cupo en la sala…"
         } else {
-            "Ya pueden empezar la partida."
+            "Sala completa: $cupo de $cupo. Ya pueden empezar."
         },
         players = players,
-        onStart = if (players.size >= 2) onStart else null,
+        onStart = if (players.size >= cupo) onStart else null,
         onExit = onExit
     )
 }
@@ -1824,10 +1888,11 @@ private fun CharacterImage(character: Character) {
         Image(
             bitmap = bitmap.asImageBitmap(),
             contentDescription = character.name,
-            contentScale = ContentScale.Crop,
+            contentScale = ContentScale.Fit,
             modifier = Modifier
                 .fillMaxWidth()
-                .aspectRatio(1f)
+                .aspectRatio(0.85f)
+                .background(Color(0xFF121622), RoundedCornerShape(12.dp))
                 .clip(RoundedCornerShape(12.dp))
         )
     } else {
