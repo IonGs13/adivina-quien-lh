@@ -1,7 +1,6 @@
 package com.jugador.adivinaquien.ui
 
 import android.util.Log
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.getValue
