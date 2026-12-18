@@ -1,3 +1,222 @@
 package com.jugador.adivinaquien.ui.home
 
-// Placeholder: este paquete se implementará en una fase posterior.
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.jugador.adivinaquien.ui.components.BotonPrincipal
+import com.jugador.adivinaquien.ui.components.BotonSecundario
+import com.jugador.adivinaquien.ui.components.Dorado
+import com.jugador.adivinaquien.ui.components.Esmeralda
+import com.jugador.adivinaquien.ui.components.FondoJuego
+import com.jugador.adivinaquien.ui.components.Insignia
+import com.jugador.adivinaquien.ui.components.Morado
+import com.jugador.adivinaquien.ui.components.Tarjeta
+import com.jugador.adivinaquien.ui.components.TextoSuave
+
+// Pantalla de inicio y elección de cuántos van a jugar.
+// Se separaron de GameScreens.kt sin cambiar cómo se ven ni cómo funcionan.
+
+@Composable
+internal fun HomeScreen(
+    playerName: String,
+    onPlayerNameChange: (String) -> Unit,
+    maxPlayers: Int = 2,
+    onMaxPlayersChange: (Int) -> Unit = {},
+    onPlay: () -> Unit,
+    onCreateRoom: () -> Unit,
+    onJoinRoom: () -> Unit
+) {
+    val nameOk = playerName.isNotBlank()
+    FondoJuego {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Spacer(modifier = Modifier.height(28.dp))
+            Box(
+                modifier = Modifier
+                    .size(76.dp)
+                    .clip(CircleShape)
+                    .background(Morado.copy(alpha = 0.2f))
+                    .border(2.dp, Dorado, CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Text("?", style = MaterialTheme.typography.headlineLarge, color = Dorado, fontWeight = FontWeight.Bold)
+            }
+            Spacer(modifier = Modifier.height(18.dp))
+            Text(
+                "Adivina Quién",
+                style = MaterialTheme.typography.headlineLarge,
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                "Deducción social en tu teléfono",
+                color = TextoSuave,
+                textAlign = TextAlign.Center
+            )
+            Spacer(modifier = Modifier.height(24.dp))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(Tarjeta)
+                    .padding(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(13.dp))
+                        .background(Morado)
+                        .padding(vertical = 10.dp),
+                    contentAlignment = Alignment.Center
+                ) { Text("WiFi Local", fontWeight = FontWeight.Bold, color = Color.White) }
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(vertical = 10.dp),
+                    contentAlignment = Alignment.Center
+                ) { Text("Online · Próximamente", color = TextoSuave, maxLines = 1) }
+            }
+            Spacer(modifier = Modifier.height(20.dp))
+            OutlinedTextField(
+                value = playerName,
+                onValueChange = onPlayerNameChange,
+                label = { Text("Tu nombre") },
+                singleLine = true,
+                isError = !nameOk,
+                supportingText = {
+                    if (!nameOk) Text("Escribe tu nombre para jugar en sala")
+                },
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = Dorado,
+                    unfocusedBorderColor = Color(0xFF3A4560)
+                ),
+                shape = RoundedCornerShape(16.dp),
+                modifier = Modifier.fillMaxWidth()
+            )
+            Spacer(modifier = Modifier.weight(1f))
+            BotonPrincipal("Crear sala", enabled = nameOk) {
+                onCreateRoom()
+            }
+            Spacer(modifier = Modifier.height(12.dp))
+            BotonSecundario("Unirse a una sala", enabled = nameOk) { onJoinRoom() }
+            Spacer(modifier = Modifier.height(12.dp))
+            BotonSecundario("Jugar en este teléfono") { onPlay() }
+            Spacer(modifier = Modifier.height(16.dp))
+            Text(
+                "Para jugar con otros teléfonos, todos deben estar " +
+                    "conectados a la misma red WiFi.",
+                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.bodySmall,
+                color = TextoSuave
+            )
+        }
+    }
+}
+
+@Composable
+internal fun PlayerCountScreen(
+    localMode: Boolean,
+    maxPlayers: Int,
+    onMaxPlayersChange: (Int) -> Unit,
+    onContinue: () -> Unit,
+    onBack: () -> Unit
+) {
+    FondoJuego {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(24.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = onBack) { Text("‹ Volver") }
+                Spacer(modifier = Modifier.width(8.dp))
+                Insignia(if (localMode) "En este teléfono" else "WiFi Local")
+            }
+            Spacer(modifier = Modifier.height(28.dp))
+            Text(
+                "¿Cuántos van a jugar?",
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                if (localMode) {
+                    "Contándote a ti. Los demás jugadores serán " +
+                        "simulados en este teléfono."
+                } else {
+                    "Contándote a ti como anfitrión. La sala se " +
+                        "completa con esa cantidad de jugadores."
+                },
+                color = TextoSuave
+            )
+            Spacer(modifier = Modifier.height(28.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                (2..6).forEach { count ->
+                    val selected = maxPlayers == count
+                    Button(
+                        onClick = { onMaxPlayersChange(count) },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = if (selected) Morado else Tarjeta,
+                            contentColor = Color.White
+                        ),
+                        shape = RoundedCornerShape(16.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(64.dp)
+                    ) {
+                        Text(
+                            "$count",
+                            fontWeight = FontWeight.Bold,
+                            style = MaterialTheme.typography.titleLarge
+                        )
+                    }
+                }
+            }
+            Spacer(modifier = Modifier.weight(1f))
+            BotonPrincipal(
+                texto = if (localMode) {
+                    "Jugar con $maxPlayers en este teléfono"
+                } else {
+                    "Crear sala para $maxPlayers"
+                },
+                color = Esmeralda
+            ) { onContinue() }
+            Spacer(modifier = Modifier.height(12.dp))
+            BotonSecundario("Volver") { onBack() }
+        }
+    }
+}
