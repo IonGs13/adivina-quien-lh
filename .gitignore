@@ -12,3 +12,7 @@ app/build/
 
 # Imágenes descargadas al compilar
 app/src/main/assets/categories/*/*.webp
+
+# Claves de firma: nunca se suben al repositorio
+*.keystore
+*.jks
