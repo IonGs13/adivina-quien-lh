@@ -640,6 +640,7 @@ fun AdivinaQuienApp() {
         Screen.MP_BOARD -> MpBoardScreen(
             categoryName = mpCategory?.name ?: "",
             characters = mpCharacters,
+            playerNames = lobbyPlayers.map { it.name },
             message = mpMessage,
             onMessageChange = { mpMessage = it },
             onGuess = { character ->
