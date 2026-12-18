@@ -41,10 +41,12 @@ class GameEngineTest {
     }
 
     @Test
-    fun `un personaje no puede ser secreto de dos jugadores`() {
+    fun `un personaje puede ser secreto de dos jugadores`() {
+        // Permitir repetidos evita que un rechazo revele
+        // el personaje secreto de otro jugador.
         val engine = newEngine()
         assertTrue(engine.chooseSecret("p1", "c1"))
-        assertFalse(engine.chooseSecret("p2", "c1"))
+        assertTrue(engine.chooseSecret("p2", "c1"))
     }
 
     @Test

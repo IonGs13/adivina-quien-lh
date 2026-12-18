@@ -56,8 +56,9 @@ class GameEngine(
         val targetId = assignmentTargets[assignerId] ?: return false
         if (characters.none { it.id == characterId }) return false
         if (secretCharacters.containsKey(targetId)) return false
-        // Un mismo personaje no puede ser el secreto de dos jugadores.
-        if (secretCharacters.containsValue(characterId)) return false
+        // Se permiten personajes repetidos: si se rechazara uno,
+        // quien elige sabría que ese personaje es el secreto de
+        // otro jugador y podría adivinar el suyo sin jugar.
 
         secretCharacters[targetId] = characterId
         if (secretCharacters.size == players.size) {
