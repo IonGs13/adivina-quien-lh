@@ -4,139 +4,159 @@
     "name": "Harry Potter",
     "imagePath": "categories/movies_series/harry_potter.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Daniel_Radcliffe_as_Harry_Potter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Daniel_Radcliffe_as_Harry_Potter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.08
   },
   {
     "id": "hermione_granger",
     "name": "Hermione Granger",
     "imagePath": "categories/movies_series/hermione_granger.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/d3/Hermione_Granger_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/d3/Hermione_Granger_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.2
   },
   {
     "id": "darth_vader",
     "name": "Darth Vader",
     "imagePath": "categories/movies_series/darth_vader.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/0b/Darth_Vader_in_The_Empire_Strikes_Back.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/0b/Darth_Vader_in_The_Empire_Strikes_Back.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.25
   },
   {
     "id": "luke_skywalker",
     "name": "Luke Skywalker",
     "imagePath": "categories/movies_series/luke_skywalker.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Luke_Skywalker_-_Welcome_Banner_%28Cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Luke_Skywalker_-_Welcome_Banner_%28Cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.3
   },
   {
     "id": "jack_sparrow",
     "name": "Jack Sparrow",
     "imagePath": "categories/movies_series/jack_sparrow.webp",
     "category": "movies_series",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Johnny_Depp_as_Captain_Jack_Sparrow_in_Queensland%2C_Australia.jpg/500px-Johnny_Depp_as_Captain_Jack_Sparrow_in_Queensland%2C_Australia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Johnny_Depp_as_Captain_Jack_Sparrow_in_Queensland%2C_Australia.jpg/500px-Johnny_Depp_as_Captain_Jack_Sparrow_in_Queensland%2C_Australia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "focalY": 0.1
   },
   {
     "id": "forrest_gump",
     "name": "Forrest Gump",
     "imagePath": "categories/movies_series/forrest_gump.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/67/Forrest_Gump_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/TomHanksForrestGump94.jpg",
+    "focalY": 0.3
   },
   {
     "id": "john_wick",
     "name": "John Wick",
     "imagePath": "categories/movies_series/john_wick.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/9f/John_Wick_Keanu.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/9f/John_Wick_Keanu.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.3
   },
   {
     "id": "james_bond",
     "name": "James Bond",
     "imagePath": "categories/movies_series/james_bond.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/c/c5/Fleming007impression.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Daniel_Craig_TIFF_2025_Red_Carpet_%28cropped%29.jpg/500px-Daniel_Craig_TIFF_2025_Red_Carpet_%28cropped%29.jpg",
+    "focalY": 0.3
   },
   {
     "id": "sherlock_holmes",
     "name": "Sherlock Holmes",
     "imagePath": "categories/movies_series/sherlock_holmes.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Sherlock_Holmes_Portrait_Paget.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Sherlock_Holmes_Portrait_Paget.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.3
   },
   {
     "id": "walter_white",
     "name": "Walter White",
     "imagePath": "categories/movies_series/walter_white.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/03/Walter_White_S5B.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/03/Walter_White_S5B.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.35
   },
   {
     "id": "eleven",
     "name": "Eleven",
     "imagePath": "categories/movies_series/eleven.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/3f/Eleven_%28Stranger_Things_5%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/3f/Eleven_%28Stranger_Things_5%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.35
   },
   {
     "id": "jon_snow",
     "name": "Jon Snow",
     "imagePath": "categories/movies_series/jon_snow.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/30/Jon_Snow_Season_8.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/30/Jon_Snow_Season_8.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.3
   },
   {
     "id": "daenerys_targaryen",
     "name": "Daenerys Targaryen",
     "imagePath": "categories/movies_series/daenerys_targaryen.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/0d/Daenerys_Targaryen_with_Dragon-Emilia_Clarke.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/0d/Daenerys_Targaryen_with_Dragon-Emilia_Clarke.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.35
   },
   {
     "id": "michael_scott",
     "name": "Michael Scott",
     "imagePath": "categories/movies_series/michael_scott.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/dc/MichaelScott.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/dc/MichaelScott.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.35
   },
   {
     "id": "chandler_bing",
     "name": "Chandler Bing",
     "imagePath": "categories/movies_series/chandler_bing.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/66/Matthew_Perry_as_Chandler_Bing.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/66/Matthew_Perry_as_Chandler_Bing.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.35
   },
   {
     "id": "rachel_green",
     "name": "Rachel Green",
     "imagePath": "categories/movies_series/rachel_green.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ec/Jennifer_Aniston_as_Rachel_Green.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ec/Jennifer_Aniston_as_Rachel_Green.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.25
   },
   {
     "id": "tony_soprano",
     "name": "Tony Soprano",
     "imagePath": "categories/movies_series/tony_soprano.webp",
     "category": "movies_series",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Tony_Soprano_%28The_Sopranos_Family_Tree%29_cropped.jpg/500px-Tony_Soprano_%28The_Sopranos_Family_Tree%29_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Tony_Soprano_%28The_Sopranos_Family_Tree%29_cropped.jpg/500px-Tony_Soprano_%28The_Sopranos_Family_Tree%29_cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "focalY": 0.35
   },
   {
     "id": "dexter_morgan",
     "name": "Dexter Morgan",
     "imagePath": "categories/movies_series/dexter_morgan.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/56/Michael_C._Hall_as_Dexter_Morgan_publicity_photo%2C_2012.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/56/Michael_C._Hall_as_Dexter_Morgan_publicity_photo%2C_2012.webp?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.25
   },
   {
     "id": "rick_grimes",
     "name": "Rick Grimes",
     "imagePath": "categories/movies_series/rick_grimes.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/a9/Rickgrimes.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Andrew_Lincoln_%2842749683025%29_%28cropped%29.jpg/500px-Andrew_Lincoln_%2842749683025%29_%28cropped%29.jpg",
+    "focalY": 0.3
   },
   {
     "id": "wednesday_addams",
     "name": "Wednesday Addams",
     "imagePath": "categories/movies_series/wednesday_addams.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/Wednesday_Addams_1964.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/Wednesday_Addams_1964.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.3
   }
 ]

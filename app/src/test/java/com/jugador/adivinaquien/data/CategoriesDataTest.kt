@@ -75,6 +75,10 @@ class CategoriesDataTest {
                     "Falta la dirección de imagen de ${character.id}",
                     character.imageUrl?.startsWith("https://") == true
                 )
+                assertTrue(
+                    "El punto focal de ${character.id} debe estar entre 0 y 1",
+                    character.focalX in 0f..1f && character.focalY in 0f..1f
+                )
                 allIds.add(character.id)
             }
         }

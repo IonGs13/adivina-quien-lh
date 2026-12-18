@@ -12,7 +12,13 @@ data class Character(
     val imagePath: String,
     val category: String,
     // Dirección de donde se descarga la imagen al compilar.
-    val imageUrl: String? = null
+    val imageUrl: String? = null,
+    // Punto focal de la foto para el recorte de la tarjeta:
+    // 0.0 es arriba/izquierda y 1.0 abajo/derecha. Por defecto
+    // se prioriza el rostro o sujeto principal, nunca un
+    // recorte ciego centrado que corte cabezas.
+    val focalX: Float = 0.5f,
+    val focalY: Float = 0.30f
 )
 
 // Una categoría de personajes, por ejemplo Héroes o Películas.
