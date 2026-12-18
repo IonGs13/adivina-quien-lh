@@ -4,139 +4,159 @@
     "name": "Mickey Mouse",
     "imagePath": "categories/animated/mickey_mouse.webp",
     "category": "animated",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Mickey-Mouse.png/500px-Mickey-Mouse.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Mickey-Mouse.png/500px-Mickey-Mouse.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "focalY": 0.3
   },
   {
     "id": "donald_duck",
     "name": "Donald Duck",
     "imagePath": "categories/animated/donald_duck.webp",
     "category": "animated",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/a5/Donald_Duck_angry_transparent_background.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/a5/Donald_Duck_angry_transparent_background.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.3
   },
   {
     "id": "goofy",
     "name": "Goofy",
     "imagePath": "categories/animated/goofy.webp",
     "category": "animated",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/50/Goofy_Duckipedia.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/50/Goofy_Duckipedia.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.25
   },
   {
     "id": "bob_esponja",
     "name": "Bob Esponja",
     "imagePath": "categories/animated/bob_esponja.webp",
     "category": "animated",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/SpongeBob_character.svg/500px-SpongeBob_character.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/SpongeBob_character.svg/500px-SpongeBob_character.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "focalY": 0.3
   },
   {
     "id": "patricio_estrella",
     "name": "Patricio Estrella",
     "imagePath": "categories/animated/patricio_estrella.webp",
     "category": "animated",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Patrick_Star_character.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Patrick_Star_character.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.35
   },
   {
     "id": "homero_simpson",
     "name": "Homero Simpson",
     "imagePath": "categories/animated/homero_simpson.webp",
     "category": "animated",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/02/Homer_Simpson_2006.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/02/Homer_Simpson_2006.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.08
   },
   {
     "id": "bart_simpson",
     "name": "Bart Simpson",
     "imagePath": "categories/animated/bart_simpson.webp",
     "category": "animated",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/aa/Bart_Simpson_200px.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/aa/Bart_Simpson_200px.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.25
   },
   {
     "id": "lisa_simpson",
     "name": "Lisa Simpson",
     "imagePath": "categories/animated/lisa_simpson.webp",
     "category": "animated",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ec/Lisa_Simpson.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ec/Lisa_Simpson.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.25
   },
   {
     "id": "shrek",
     "name": "Shrek",
     "imagePath": "categories/animated/shrek.webp",
     "category": "animated",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4d/Shrek_%28character%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4d/Shrek_%28character%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.1
   },
   {
     "id": "burro",
     "name": "Burro",
     "imagePath": "categories/animated/burro.webp",
     "category": "animated",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/6c/Donkey_%28Shrek%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/6c/Donkey_%28Shrek%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.3
   },
   {
     "id": "woody",
     "name": "Woody",
     "imagePath": "categories/animated/woody.webp",
     "category": "animated",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Woody_at_Toy_Story_Land%2C_Hong_Kong.jpg/500px-Woody_at_Toy_Story_Land%2C_Hong_Kong.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Woody_at_Toy_Story_Land%2C_Hong_Kong.jpg/500px-Woody_at_Toy_Story_Land%2C_Hong_Kong.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "focalY": 0.1
   },
   {
     "id": "buzz_lightyear",
     "name": "Buzz Lightyear",
     "imagePath": "categories/animated/buzz_lightyear.webp",
     "category": "animated",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Buzz_Lightyear_sculpture_of_Toy_Story_Hotel_Shanghai_%28cropped%29.jpg/500px-Buzz_Lightyear_sculpture_of_Toy_Story_Hotel_Shanghai_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Buzz_Lightyear_sculpture_of_Toy_Story_Hotel_Shanghai_%28cropped%29.jpg/500px-Buzz_Lightyear_sculpture_of_Toy_Story_Hotel_Shanghai_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "focalY": 0.08
   },
   {
     "id": "elsa",
     "name": "Elsa",
     "imagePath": "categories/animated/elsa.webp",
     "category": "animated",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/5e/Elsa_from_Disney%27s_Frozen.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/5e/Elsa_from_Disney%27s_Frozen.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.08
   },
   {
     "id": "anna",
     "name": "Anna",
     "imagePath": "categories/animated/anna.webp",
     "category": "animated",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/8a/Anna_Frozen.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/8a/Anna_Frozen.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "focalY": 0.08
   },
   {
     "id": "simba",
     "name": "Simba",
     "imagePath": "categories/animated/simba.webp",
     "category": "animated",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/94/Simba_%28_Disney_character_-_adult%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/94/Simba_%28_Disney_character_-_adult%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.12
   },
   {
     "id": "nemo",
     "name": "Nemo",
     "imagePath": "categories/animated/nemo.webp",
     "category": "animated",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/29/Finding_Nemo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Amphiprion_ocellaris_%28Clown_anemonefish%29_by_Nick_Hobgood.jpg/500px-Amphiprion_ocellaris_%28Clown_anemonefish%29_by_Nick_Hobgood.jpg",
+    "focalY": 0.55
   },
   {
     "id": "dory",
     "name": "Dory",
     "imagePath": "categories/animated/dory.webp",
     "category": "animated",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/ae/Dory_%28Finding_Nemo%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/ae/Dory_%28Finding_Nemo%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.4
   },
   {
     "id": "scooby_doo",
     "name": "Scooby-Doo",
     "imagePath": "categories/animated/scooby_doo.webp",
     "category": "animated",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/53/Scooby-Doo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/53/Scooby-Doo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.08
   },
   {
     "id": "tom",
     "name": "Tom",
     "imagePath": "categories/animated/tom.webp",
     "category": "animated",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f6/Tom_Tom_and_Jerry.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f6/Tom_Tom_and_Jerry.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.3
   },
   {
     "id": "jerry",
     "name": "Jerry",
     "imagePath": "categories/animated/jerry.webp",
     "category": "animated",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/2f/Jerry_Mouse.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/2f/Jerry_Mouse.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "focalY": 0.3
   }
 ]
