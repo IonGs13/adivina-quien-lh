@@ -2,6 +2,7 @@ package com.jugador.adivinaquien.network
 
 import com.jugador.adivinaquien.network.protocol.Message
 import com.jugador.adivinaquien.network.protocol.MessageFraming
+import com.jugador.adivinaquien.network.protocol.PROTOCOL_VERSION
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -37,7 +38,7 @@ class ClientConnection {
             val out = DataOutputStream(newSocket.getOutputStream())
             output = out
 
-            MessageFraming.write(out, Message.JoinRoom(playerName, version = 23))
+            MessageFraming.write(out, Message.JoinRoom(playerName, version = PROTOCOL_VERSION))
 
             scope.launch {
                 try {

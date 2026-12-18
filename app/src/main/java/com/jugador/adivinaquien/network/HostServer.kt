@@ -4,6 +4,7 @@ import android.util.Log
 import com.jugador.adivinaquien.data.models.Player
 import com.jugador.adivinaquien.network.protocol.Message
 import com.jugador.adivinaquien.network.protocol.MessageFraming
+import com.jugador.adivinaquien.network.protocol.PROTOCOL_VERSION
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -76,11 +77,11 @@ class HostServer(val maxPlayers: Int = 6) {
                 socket.close()
                 return
             }
-            if (first.version != 23) {
+            if (first.version != PROTOCOL_VERSION) {
                 MessageFraming.write(
                     output,
                     Message.ErrorMessage(
-                        "Tu aplicación está en una versión anterior. " +
+                        "Tu aplicación está en una versión distinta. " +
                             "Actualízala para poder jugar."
                     )
                 )
