@@ -43,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.graphics.asImageBitmap
@@ -83,6 +84,7 @@ internal data class RoundEntry(
 internal fun MpBoardScreen(
     categoryName: String,
     characters: List<Character>,
+    playerNames: List<String> = emptyList(),
     message: String,
     onMessageChange: (String) -> Unit,
     onGuess: (Character) -> Unit,
@@ -100,9 +102,6 @@ internal fun MpBoardScreen(
     var clueText by remember { mutableStateOf("") }
     var clueAnswer by remember { mutableStateOf("Sí") }
     val remaining = characters.size - eliminatedIds.size
-    val shownMessage = message.ifBlank {
-        "Toca un personaje para descartarlo. Mantén pulsado para marcar sospechoso."
-    }
 
     FondoJuego {
         Column(
@@ -111,6 +110,14 @@ internal fun MpBoardScreen(
                 .padding(horizontal = 16.dp, vertical = 12.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .size(44.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(Morado),
+                    contentAlignment = Alignment.Center
+                ) { Text("🎭", style = MaterialTheme.typography.titleLarge) }
+                Spacer(modifier = Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         "Adivina Quién",
@@ -119,37 +126,73 @@ internal fun MpBoardScreen(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Insignia("$categoryName · Ronda $roundNumber", TextoSuave)
+                }
+            }
+            Spacer(modifier = Modifier.height(12.dp))
+            Insignia(
+                if (playerNames.isEmpty()) {
+                    "📱 Este teléfono"
+                } else {
+                    "📶 WiFi Local · ${playerNames.size} Jugadores " +
+                        "(${playerNames.joinToString(", ")})"
+                },
+                Esmeralda
+            )
+            Spacer(modifier = Modifier.height(12.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(Tarjeta)
+                        .border(1.dp, Dorado.copy(alpha = 0.35f), RoundedCornerShape(14.dp))
+                        .padding(horizontal = 14.dp, vertical = 10.dp)
+                ) {
                     Text(
-                        "$categoryName · Ronda $roundNumber",
+                        "Quedan:",
+                        color = TextoSuave,
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                    Text(
+                        "🔍 $remaining / ${characters.size}",
+                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                }
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(Tarjeta)
+                        .border(1.dp, Dorado.copy(alpha = 0.35f), RoundedCornerShape(14.dp))
+                        .padding(horizontal = 14.dp, vertical = 10.dp)
+                ) {
+                    Text(
+                        "Mi personaje asignado:",
                         color = TextoSuave,
                         style = MaterialTheme.typography.bodySmall,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
+                    Text(
+                        "👁 Oculto",
+                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.titleMedium
+                    )
                 }
-                Insignia("WiFi Local")
             }
-            Spacer(modifier = Modifier.height(10.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Insignia("Quedan: $remaining / ${characters.size}", Esmeralda)
-                Spacer(modifier = Modifier.width(8.dp))
+            if (message.isNotBlank()) {
+                Spacer(modifier = Modifier.height(10.dp))
                 Text(
-                    "Mi personaje: oculto",
-                    color = TextoSuave,
+                    message,
                     style = MaterialTheme.typography.bodySmall,
-                    maxLines = 1,
+                    color = Dorado,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
             }
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                shownMessage,
-                style = MaterialTheme.typography.bodySmall,
-                color = TextoSuave,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-            )
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(12.dp))
             Box(modifier = Modifier.weight(1f)) {
                 CharacterGrid(
                     characters = characters,
@@ -175,52 +218,88 @@ internal fun MpBoardScreen(
                     }
                 )
             }
-            Spacer(modifier = Modifier.height(10.dp))
-            BotonPrincipal(
-                texto = if (guessMode) {
-                    "Cancelar adivinanza"
-                } else {
-                    "¡Ya sé quién soy! Adivinar"
-                },
-                color = if (guessMode) Tarjeta else Esmeralda
+            Spacer(modifier = Modifier.height(12.dp))
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(Tarjeta)
+                    .border(1.dp, Dorado.copy(alpha = 0.35f), RoundedCornerShape(20.dp))
+                    .padding(14.dp)
             ) {
-                guessMode = !guessMode
-                onMessageChange(
-                    if (guessMode) {
-                        "Toca el personaje que crees que eres tú."
+                BotonPrincipal(
+                    texto = if (guessMode) {
+                        "Cancelar adivinanza"
                     } else {
-                        ""
-                    }
-                )
-            }
-            Spacer(modifier = Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(
-                    onClick = { showClue = true },
-                    shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier.weight(1f)
-                ) { Text("Registrar pista", maxLines = 1) }
-                OutlinedButton(
-                    onClick = {
-                        if (eliminatedIds.isEmpty()) {
-                            // Nada que reiniciar.
-                        } else {
-                            confirmReset = true
-                        }
+                        "🎯 ¡Ya sé quién soy! Adivinar"
                     },
-                    shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier.weight(1f)
-                ) { Text("Reiniciar descartes", maxLines = 1) }
-                OutlinedButton(
-                    onClick = { showHistory = true },
-                    shape = RoundedCornerShape(14.dp),
-                    modifier = Modifier.weight(1f)
-                ) { Text("Historial", maxLines = 1) }
-            }
-            if (onExit != null) {
-                Spacer(modifier = Modifier.height(4.dp))
-                TextButton(onClick = onExit, modifier = Modifier.fillMaxWidth()) {
-                    Text("Salir de la partida", color = TextoSuave)
+                    color = if (guessMode) Color(0xFF3A4560) else Morado
+                ) {
+                    guessMode = !guessMode
+                    onMessageChange(
+                        if (guessMode) {
+                            "Toca el personaje que crees que eres tú."
+                        } else {
+                            ""
+                        }
+                    )
+                }
+                Spacer(modifier = Modifier.height(10.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(
+                        onClick = { showClue = true },
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            "💬 Preguntar en voz alta",
+                            textAlign = TextAlign.Center,
+                            style = MaterialTheme.typography.labelMedium
+                        )
+                    }
+                    OutlinedButton(
+                        onClick = {
+                            if (eliminatedIds.isEmpty()) {
+                                // Nada que reiniciar.
+                            } else {
+                                confirmReset = true
+                            }
+                        },
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            "🔄 Reiniciar descartes",
+                            textAlign = TextAlign.Center,
+                            style = MaterialTheme.typography.labelMedium
+                        )
+                    }
+                    OutlinedButton(
+                        onClick = { showHistory = true },
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            "🕐 Historial / Rondas",
+                            textAlign = TextAlign.Center,
+                            style = MaterialTheme.typography.labelMedium
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(10.dp))
+                Text(
+                    "Toca un personaje para descartar · Mantén pulsado " +
+                        "para marcar sospechoso · Pregunta a tus amigos " +
+                        "para adivinar tu personaje asignado",
+                    color = TextoSuave,
+                    style = MaterialTheme.typography.bodySmall,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                if (onExit != null) {
+                    TextButton(onClick = onExit, modifier = Modifier.fillMaxWidth()) {
+                        Text("Salir de la partida", color = TextoSuave)
+                    }
                 }
             }
         }
@@ -526,7 +605,7 @@ internal fun CharacterGrid(
             val suspect = character.id in suspectIds
             Card(
                 colors = CardDefaults.cardColors(containerColor = Tarjeta),
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(14.dp),
                 modifier = Modifier
                     .combinedClickable(
                         onClick = { onCharacterClick(character) },
@@ -535,49 +614,66 @@ internal fun CharacterGrid(
                     .then(
                         when {
                             character.id == selectedId -> Modifier.border(
-                                3.dp, Dorado, RoundedCornerShape(16.dp)
+                                3.dp, Dorado, RoundedCornerShape(14.dp)
                             )
                             suspect -> Modifier.border(
-                                2.dp, Esmeralda, RoundedCornerShape(16.dp)
+                                2.dp, Esmeralda, RoundedCornerShape(14.dp)
+                            )
+                            eliminated -> Modifier.border(
+                                1.dp,
+                                Color(0xFF4A3A3A),
+                                RoundedCornerShape(14.dp)
                             )
                             else -> Modifier.border(
                                 1.dp,
-                                Color(0xFF3A4560),
-                                RoundedCornerShape(16.dp)
+                                Dorado.copy(alpha = 0.55f),
+                                RoundedCornerShape(14.dp)
                             )
                         }
                     )
             ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(6.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    Box {
-                        Box(modifier = Modifier.alpha(if (eliminated) 0.35f else 1f)) {
-                            CharacterImage(character)
-                        }
-                        if (eliminated) {
-                            Text(
-                                "✕",
-                                color = Color(0xFFFF6B6B),
-                                fontWeight = FontWeight.Bold,
-                                style = MaterialTheme.typography.headlineMedium,
-                                modifier = Modifier.align(Alignment.Center)
-                            )
-                        }
+                Box {
+                    Box(modifier = Modifier.alpha(if (eliminated) 0.35f else 1f)) {
+                        CharacterImage(character)
                     }
-                    Spacer(modifier = Modifier.height(6.dp))
+                    // Degradado oscuro abajo para que el nombre se lea
+                    // encima de cualquier foto.
+                    Box(
+                        modifier = Modifier
+                            .matchParentSize()
+                            .background(
+                                Brush.verticalGradient(
+                                    listOf(
+                                        Color.Transparent,
+                                        Color.Transparent,
+                                        Color.Black.copy(alpha = 0.78f)
+                                    )
+                                )
+                            )
+                    )
                     Text(
                         text = character.name,
                         textAlign = TextAlign.Center,
-                        style = MaterialTheme.typography.bodySmall,
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
                         minLines = 2,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
-                        color = if (eliminated) TextoSuave else Color.White
+                        color = if (eliminated) TextoSuave else Color.White,
+                        modifier = Modifier
+                            .align(Alignment.BottomCenter)
+                            .fillMaxWidth()
+                            .padding(horizontal = 4.dp, vertical = 5.dp)
                     )
+                    if (eliminated) {
+                        Text(
+                            "✕",
+                            color = Color(0xFFFF6B6B),
+                            fontWeight = FontWeight.Bold,
+                            style = MaterialTheme.typography.displayMedium,
+                            modifier = Modifier.align(Alignment.Center)
+                        )
+                    }
                 }
             }
         }
@@ -603,19 +699,18 @@ private fun CharacterImage(character: Character) {
         Image(
             bitmap = bitmap.asImageBitmap(),
             contentDescription = character.name,
-            contentScale = ContentScale.Fit,
+            contentScale = ContentScale.Crop,
             modifier = Modifier
                 .fillMaxWidth()
-                .aspectRatio(0.85f)
-                .background(Color(0xFF121622), RoundedCornerShape(12.dp))
-                .clip(RoundedCornerShape(12.dp))
+                .aspectRatio(0.82f)
+                .clip(RoundedCornerShape(14.dp))
         )
     } else {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .aspectRatio(1f)
-                .clip(RoundedCornerShape(12.dp))
+                .aspectRatio(0.82f)
+                .clip(RoundedCornerShape(14.dp))
                 .background(colorFor(character.id).copy(alpha = 0.35f))
                 .border(1.dp, Dorado.copy(alpha = 0.6f), RoundedCornerShape(12.dp)),
             contentAlignment = Alignment.Center
