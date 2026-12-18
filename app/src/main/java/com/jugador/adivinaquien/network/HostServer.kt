@@ -76,7 +76,7 @@ class HostServer(val maxPlayers: Int = 6) {
                 socket.close()
                 return
             }
-            if (first.version != 22) {
+            if (first.version != 23) {
                 MessageFraming.write(
                     output,
                     Message.ErrorMessage(

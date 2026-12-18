@@ -78,7 +78,7 @@ import kotlinx.coroutines.launch
 
 // Pantallas de la aplicación. Por ahora se cambia de pantalla
 // con estado, sin biblioteca de navegación.
-private enum class Screen { HOME, CATEGORY, PICKER, BOARD, WINNER, LOBBY_HOST, JOIN, LOBBY_CLIENT, MP_CATEGORY, MP_PICKER, MP_WAITING, MP_BOARD, MP_WINNER }
+private enum class Screen { HOME, PLAYER_COUNT, CATEGORY, PICKER, BOARD, WINNER, LOBBY_HOST, JOIN, LOBBY_CLIENT, MP_CATEGORY, MP_PICKER, MP_WAITING, MP_BOARD, MP_WINNER }
 
 // Jugadores de la partida de prueba en un solo teléfono.
 // En la fase de red serán jugadores reales en otros teléfonos.
@@ -183,6 +183,8 @@ fun AdivinaQuienApp() {
         mutableStateOf(prefs.getString("nombre", "") ?: "")
     }
     var maxPlayers by remember { mutableStateOf(2) }
+    var pendingLocalMode by remember { mutableStateOf(false) }
+    var localPlayers by remember { mutableStateOf(testPlayers) }
     var lastGameOver by remember { mutableStateOf<Message.GameOver?>(null) }
     var returnToLobbyPending by remember { mutableStateOf(false) }
     var lobbyPlayers by remember { mutableStateOf<List<Player>>(emptyList()) }
@@ -293,18 +295,39 @@ fun AdivinaQuienApp() {
                 playerName = it
                 prefs.edit().putString("nombre", it).apply()
             },
-            maxPlayers = maxPlayers,
-            onMaxPlayersChange = { maxPlayers = it },
-            onPlay = { screen = Screen.CATEGORY },
+            onPlay = {
+                pendingLocalMode = true
+                screen = Screen.PLAYER_COUNT
+            },
             onCreateRoom = {
-                val server = HostServer(maxPlayers = maxPlayers)
-                val hostName = playerName.ifBlank { "Anfitrión" }
-                val port = server.start(hostName)
-                nsdHelper.registerRoom(hostName, port)
-                hostServer = server
-                screen = Screen.LOBBY_HOST
+                pendingLocalMode = false
+                screen = Screen.PLAYER_COUNT
             },
             onJoinRoom = { screen = Screen.JOIN }
+        )
+
+        Screen.PLAYER_COUNT -> PlayerCountScreen(
+            localMode = pendingLocalMode,
+            maxPlayers = maxPlayers,
+            onMaxPlayersChange = { maxPlayers = it },
+            onContinue = {
+                if (pendingLocalMode) {
+                    localPlayers = listOf(
+                        Player("tu", playerName.ifBlank { "Tú" }, isHost = true)
+                    ) + (2..maxPlayers).map { number ->
+                        Player("bot${number - 1}", "Jugador $number", isHost = false)
+                    }
+                    screen = Screen.CATEGORY
+                } else {
+                    val server = HostServer(maxPlayers = maxPlayers)
+                    val hostName = playerName.ifBlank { "Anfitrión" }
+                    val port = server.start(hostName)
+                    nsdHelper.registerRoom(hostName, port)
+                    hostServer = server
+                    screen = Screen.LOBBY_HOST
+                }
+            },
+            onBack = { screen = Screen.HOME }
         )
 
         Screen.LOBBY_HOST -> HostLobbyScreen(
@@ -380,11 +403,13 @@ fun AdivinaQuienApp() {
             onCategorySelected = { selected ->
                 category = selected
                 characters = repository.loadCharacters(selected)
-                val newEngine = GameEngine(testPlayers, characters)
+                val newEngine = GameEngine(localPlayers, characters)
                 // Los jugadores simulados eligen al azar.
                 val options = characters.shuffled()
-                newEngine.chooseSecret("bot1", options[0].id)
-                newEngine.chooseSecret("bot2", options[1].id)
+                localPlayers.filter { it.id != "tu" }
+                    .forEachIndexed { index, bot ->
+                        newEngine.chooseSecret(bot.id, options[index].id)
+                    }
                 engine = newEngine
                 screen = Screen.PICKER
             },
@@ -395,7 +420,7 @@ fun AdivinaQuienApp() {
             val currentEngine = engine
             val targetId = currentEngine?.targetFor("tu") ?: ""
             PickerScreen(
-                targetName = testPlayers
+                targetName = localPlayers
                     .firstOrNull { it.id == targetId }?.name ?: "",
                 characters = characters,
                 onCharacterSelected = { character ->
@@ -432,8 +457,10 @@ fun AdivinaQuienApp() {
                 if (currentEngine != null) {
                     currentEngine.reset()
                     val options = characters.shuffled()
-                    currentEngine.chooseSecret("bot1", options[0].id)
-                    currentEngine.chooseSecret("bot2", options[1].id)
+                    localPlayers.filter { it.id != "tu" }
+                        .forEachIndexed { index, bot ->
+                            currentEngine.chooseSecret(bot.id, options[index].id)
+                        }
                     screen = Screen.PICKER
                 } else {
                     screen = Screen.CATEGORY
@@ -779,6 +806,81 @@ fun AdivinaQuienApp() {
                 screen = Screen.HOME
             }
         )
+    }
+}
+
+
+@Composable
+private fun PlayerCountScreen(
+    localMode: Boolean,
+    maxPlayers: Int,
+    onMaxPlayersChange: (Int) -> Unit,
+    onContinue: () -> Unit,
+    onBack: () -> Unit
+) {
+    FondoJuego {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(24.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = onBack) { Text("‹ Volver") }
+                Spacer(modifier = Modifier.width(8.dp))
+                Insignia(if (localMode) "En este teléfono" else "WiFi Local")
+            }
+            Spacer(modifier = Modifier.height(28.dp))
+            Text(
+                "¿Cuántos van a jugar?",
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                if (localMode) {
+                    "Contándote a ti. Los demás jugadores serán " +
+                        "simulados en este teléfono."
+                } else {
+                    "Contándote a ti como anfitrión. La sala se " +
+                        "completa con esa cantidad de jugadores."
+                },
+                color = TextoSuave
+            )
+            Spacer(modifier = Modifier.height(28.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                (2..6).forEach { count ->
+                    val selected = maxPlayers == count
+                    Button(
+                        onClick = { onMaxPlayersChange(count) },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = if (selected) Morado else Tarjeta,
+                            contentColor = Color.White
+                        ),
+                        shape = RoundedCornerShape(16.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(64.dp)
+                    ) {
+                        Text(
+                            "$count",
+                            fontWeight = FontWeight.Bold,
+                            style = MaterialTheme.typography.titleLarge
+                        )
+                    }
+                }
+            }
+            Spacer(modifier = Modifier.weight(1f))
+            BotonPrincipal(
+                texto = if (localMode) {
+                    "Jugar con $maxPlayers en este teléfono"
+                } else {
+                    "Crear sala para $maxPlayers"
+                },
+                color = Esmeralda
+            ) { onContinue() }
+            Spacer(modifier = Modifier.height(12.dp))
+            BotonSecundario("Volver") { onBack() }
+        }
     }
 }
 
@@ -1292,32 +1394,8 @@ private fun HomeScreen(
                 shape = RoundedCornerShape(16.dp),
                 modifier = Modifier.fillMaxWidth()
             )
-            Spacer(modifier = Modifier.height(20.dp))
-            Text(
-                "Jugadores en la sala (contándote a ti)",
-                color = TextoSuave,
-                style = MaterialTheme.typography.bodySmall
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                (2..6).forEach { count ->
-                    val selected = maxPlayers == count
-                    Button(
-                        onClick = { onMaxPlayersChange(count) },
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = if (selected) Morado else Tarjeta,
-                            contentColor = Color.White
-                        ),
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier.weight(1f)
-                    ) { Text("$count", fontWeight = FontWeight.Bold) }
-                }
-            }
             Spacer(modifier = Modifier.weight(1f))
-            BotonPrincipal("Crear sala para $maxPlayers", enabled = nameOk) {
+            BotonPrincipal("Crear sala", enabled = nameOk) {
                 onCreateRoom()
             }
             Spacer(modifier = Modifier.height(12.dp))
