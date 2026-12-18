@@ -40,11 +40,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -52,6 +59,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.jugador.adivinaquien.data.models.Character
 import com.jugador.adivinaquien.game.GameEngine
 import com.jugador.adivinaquien.game.GuessResult
@@ -643,10 +651,10 @@ internal fun CharacterGrid(
                             .matchParentSize()
                             .background(
                                 Brush.verticalGradient(
-                                    listOf(
-                                        Color.Transparent,
-                                        Color.Transparent,
-                                        Color.Black.copy(alpha = 0.78f)
+                                    colorStops = arrayOf(
+                                        0.45f to Color.Transparent,
+                                        0.72f to Color.Black.copy(alpha = 0.45f),
+                                        1f to Color.Black.copy(alpha = 0.88f)
                                     )
                                 )
                             )
@@ -654,7 +662,21 @@ internal fun CharacterGrid(
                     Text(
                         text = character.name,
                         textAlign = TextAlign.Center,
-                        style = MaterialTheme.typography.labelSmall,
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            // Nombres largos un poco más chicos para
+                            // que quepan en dos líneas sin cortarse.
+                            fontSize = if (character.name.length > 16) {
+                                10.sp
+                            } else {
+                                11.sp
+                            },
+                            lineHeight = 12.sp,
+                            shadow = Shadow(
+                                color = Color.Black.copy(alpha = 0.9f),
+                                offset = Offset(0f, 1f),
+                                blurRadius = 3f
+                            )
+                        ),
                         fontWeight = FontWeight.Bold,
                         minLines = 2,
                         maxLines = 2,
@@ -700,36 +722,69 @@ private fun CharacterImage(character: Character) {
             bitmap = bitmap.asImageBitmap(),
             contentDescription = character.name,
             contentScale = ContentScale.Crop,
+            // Recorte focal: la ventana se mueve hacia el rostro
+            // o sujeto principal guardado en el catálogo.
+            alignment = BiasAlignment(
+                horizontalBias = character.focalX * 2f - 1f,
+                verticalBias = character.focalY * 2f - 1f
+            ),
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(0.82f)
                 .clip(RoundedCornerShape(14.dp))
         )
     } else {
+        // Respaldo sin imagen: mismo tamaño y radio que la foto,
+        // borde punteado dorado e icono de la categoría. El
+        // nombre lo sigue mostrando la tarjeta encima, abajo.
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(0.82f)
                 .clip(RoundedCornerShape(14.dp))
-                .background(colorFor(character.id).copy(alpha = 0.35f))
-                .border(1.dp, Dorado.copy(alpha = 0.6f), RoundedCornerShape(12.dp)),
+                .background(colorFor(character.id).copy(alpha = 0.30f))
+                .drawBehind {
+                    drawRoundRect(
+                        color = Dorado.copy(alpha = 0.65f),
+                        cornerRadius = CornerRadius(14.dp.toPx()),
+                        style = Stroke(
+                            width = 1.5.dp.toPx(),
+                            pathEffect = PathEffect.dashPathEffect(
+                                floatArrayOf(10f, 8f)
+                            )
+                        )
+                    )
+                },
             contentAlignment = Alignment.Center
         ) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
-                    text = character.name.take(1),
-                    color = Color.White,
-                    fontWeight = FontWeight.Bold,
+                    text = iconoCategoria(character.category),
                     style = MaterialTheme.typography.headlineMedium
                 )
+                Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     "Sin imagen",
                     color = TextoSuave,
                     style = MaterialTheme.typography.labelSmall
                 )
+                // Aire abajo para que el nombre de la tarjeta
+                // no tape el icono.
+                Spacer(modifier = Modifier.height(22.dp))
             }
         }
     }
+}
+
+// Icono de cada categoría para la tarjeta de respaldo.
+private fun iconoCategoria(category: String): String = when (category) {
+    "celebrities" -> "⭐"
+    "heroes" -> "🦸"
+    "anime" -> "🌸"
+    "movies_series" -> "🎬"
+    "food" -> "🍽️"
+    "animated" -> "🧸"
+    else -> "🎭"
 }
 
 // Un color fijo para cada personaje, según su identificador.
