@@ -188,7 +188,7 @@ private fun Avatar(name: String) {
 }
 
 @Composable
-private fun LobbyContent(
+internal fun LobbyContent(
     title: String,
     status: String,
     players: List<Player>,
