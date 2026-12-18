@@ -1,3 +1,4 @@
+// Recompilar tras el límite de descargas de Maven.
 import java.net.URI
 
 plugins {
