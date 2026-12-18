@@ -1,1 +1,71 @@
-# adivina-quien-lh
+# Adivina Quién
+
+Juego de deducción para Android: cada jugador recibe un personaje secreto
+elegido por otro jugador y tiene que adivinar quién es haciendo preguntas
+y descartando personajes de su tablero.
+
+## Modos de juego
+
+- **En este teléfono**: de 2 a 6 jugadores, los demás son simulados.
+- **WiFi local**: de 2 a 6 teléfonos en la misma red WiFi. Un jugador crea
+  la sala como anfitrión y los demás la encuentran automáticamente, sin
+  escribir direcciones IP. Todos los teléfonos deben tener la misma
+  versión de la aplicación.
+
+Categorías actuales: celebridades, personajes de cómics, anime, películas
+y series, comida y personajes animados (20 personajes por categoría).
+
+## Tecnología
+
+- Kotlin con Jetpack Compose (Material 3), tema oscuro.
+- Multijugador local: descubrimiento de salas con NSD/mDNS y mensajes
+  JSON por TCP entre el anfitrión y los clientes.
+- Los personajes viven en `app/src/main/assets/categories/` como archivos
+  JSON; sus imágenes se descargan al compilar desde las direcciones
+  guardadas en cada `characters.json`, por lo que no se guardan archivos
+  binarios de imágenes en el repositorio.
+- `minSdk` 24, `targetSdk` 34, Java 17.
+
+## Compilar
+
+Con Android Studio, o desde la terminal:
+
+```bash
+./gradlew testDebugUnitTest assembleDebug
+```
+
+El APK queda en `app/build/outputs/apk/debug/app-debug.apk`.
+
+La firma con la clave privada solo se usa cuando la clave y sus
+contraseñas están presentes en los secretos de GitHub; en compilaciones
+locales se usa la firma temporal de prueba. La clave privada nunca se
+sube al repositorio (está cubierta por `.gitignore`).
+
+## Publicación automática
+
+El workflow `.github/workflows/compilar-apk.yml`:
+
+- En cada **pull request** compila la app y corre las pruebas unitarias,
+  para revisar el cambio antes de aceptarlo.
+- Al subir a **`main`** (o al lanzarlo a mano) además publica el APK en
+  la release de prueba `apk-de-prueba` para descarga directa.
+
+## Cómo colaborar
+
+1. Crea una rama desde `main` con un nombre claro, por ejemplo
+   `tu-usuario/descripcion-corta`.
+2. Haz cambios chicos y enfocados; evita mezclar temas distintos en un
+   mismo pull request.
+3. Abre un pull request hacia `main` explicando qué cambia y cómo se
+   probó. No subas cambios directos a `main`.
+4. Espera a que la compilación automática pase y a que otro colaborador
+   revise antes de fusionar.
+
+### Al publicar una versión nueva
+
+Sube `versionCode` y `versionName` en `app/build.gradle.kts` y actualiza
+`PROTOCOL_VERSION` en
+`app/src/main/java/com/jugador/adivinaquien/network/protocol/Protocol.kt`
+con el mismo número que `versionCode`. Esa constante es la que los
+teléfonos comparan al entrar a una sala para asegurarse de que todos
+tienen la misma versión.
