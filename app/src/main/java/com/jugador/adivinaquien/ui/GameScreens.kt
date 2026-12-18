@@ -29,6 +29,7 @@ import com.jugador.adivinaquien.ui.home.HomeScreen
 import com.jugador.adivinaquien.ui.home.PlayerCountScreen
 import com.jugador.adivinaquien.ui.lobby.HostLobbyScreen
 import com.jugador.adivinaquien.ui.lobby.JoinScreen
+import com.jugador.adivinaquien.ui.lobby.LobbyContent
 import com.jugador.adivinaquien.ui.lobby.WaitingScreen
 import com.jugador.adivinaquien.ui.picker.CategoryScreen
 import com.jugador.adivinaquien.ui.picker.PickerScreen
