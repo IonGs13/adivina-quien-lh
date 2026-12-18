@@ -53,7 +53,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.style.TextOverflow
@@ -74,6 +73,15 @@ import com.jugador.adivinaquien.network.DiscoveredRoom
 import com.jugador.adivinaquien.network.HostServer
 import com.jugador.adivinaquien.network.NsdHelper
 import com.jugador.adivinaquien.network.protocol.Message
+import com.jugador.adivinaquien.ui.components.BotonPrincipal
+import com.jugador.adivinaquien.ui.components.BotonSecundario
+import com.jugador.adivinaquien.ui.components.Dorado
+import com.jugador.adivinaquien.ui.components.Esmeralda
+import com.jugador.adivinaquien.ui.components.FondoJuego
+import com.jugador.adivinaquien.ui.components.Insignia
+import com.jugador.adivinaquien.ui.components.Morado
+import com.jugador.adivinaquien.ui.components.Tarjeta
+import com.jugador.adivinaquien.ui.components.TextoSuave
 import kotlinx.coroutines.launch
 
 // Pantallas de la aplicación. Por ahora se cambia de pantalla
@@ -89,82 +97,12 @@ private val testPlayers = listOf(
 )
 
 
-// Paleta del diseño: carbón azulado, dorado sutil, morado y esmeralda.
-private val FondoA = Color(0xFF121622)
-private val FondoB = Color(0xFF181E2E)
-private val Tarjeta = Color(0xFF1E2638)
-private val Dorado = Color(0xFFF5C451)
-private val Morado = Color(0xFF8B5CF6)
-private val Esmeralda = Color(0xFF10B981)
-private val TextoSuave = Color(0xFFAEB8CC)
-
 private data class RoundEntry(
     val round: Int,
     val question: String,
     val answer: String,
     val remainingCount: Int
 )
-
-@Composable
-private fun FondoJuego(content: @Composable () -> Unit) {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(FondoA, FondoB)))
-    ) { content() }
-}
-
-@Composable
-private fun Insignia(texto: String, color: Color = Dorado) {
-    Box(
-        modifier = Modifier
-            .clip(RoundedCornerShape(50))
-            .background(color.copy(alpha = 0.16f))
-            .border(1.dp, color.copy(alpha = 0.55f), RoundedCornerShape(50))
-            .padding(horizontal = 10.dp, vertical = 4.dp)
-    ) {
-        Text(texto, color = color, style = MaterialTheme.typography.labelMedium)
-    }
-}
-
-@Composable
-private fun BotonPrincipal(
-    texto: String,
-    enabled: Boolean = true,
-    color: Color = Morado,
-    onClick: () -> Unit
-) {
-    Button(
-        onClick = onClick,
-        enabled = enabled,
-        colors = ButtonDefaults.buttonColors(
-            containerColor = color,
-            contentColor = Color.White,
-            disabledContainerColor = Tarjeta,
-            disabledContentColor = TextoSuave
-        ),
-        shape = RoundedCornerShape(16.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(54.dp)
-    ) { Text(texto, fontWeight = FontWeight.Bold) }
-}
-
-@Composable
-private fun BotonSecundario(
-    texto: String,
-    enabled: Boolean = true,
-    onClick: () -> Unit
-) {
-    OutlinedButton(
-        onClick = onClick,
-        enabled = enabled,
-        shape = RoundedCornerShape(16.dp),
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(52.dp)
-    ) { Text(texto) }
-}
 
 @Composable
 fun AdivinaQuienApp() {
