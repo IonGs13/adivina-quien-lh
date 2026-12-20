@@ -186,17 +186,3 @@ tasks.named("preBuild") {
 
 
 
-gradle.buildFinished {
-    failure?.let { error ->
-        var causa: Throwable? = error
-        while (causa != null) {
-            println("::error::FALLO " + causa.javaClass.simpleName + ": " + causa.message)
-            causa = causa.cause
-        }
-    }
-}
-
-logging.addStandardErrorListener { texto ->
-    texto.lineSequence().filter { it.contains("e: ") || it.contains("error:") }
-        .forEach { println("::error::KOTLIN " + it.take(400)) }
-}

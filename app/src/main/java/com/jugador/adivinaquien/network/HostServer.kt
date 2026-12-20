@@ -58,7 +58,7 @@ class HostServer(val maxPlayers: Int = 6) {
     private val _players = MutableStateFlow<List<Player>>(emptyList())
     val players: StateFlow<List<Player>> = _players
 
-    fun setRoomOpen(open: Boolean) {
+    fun updateRoomOpen(open: Boolean) {
         synchronized(clients) { roomOpen = open }
     }
 

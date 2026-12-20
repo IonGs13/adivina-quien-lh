@@ -186,7 +186,7 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
             winnerName = winner?.name ?: "",
             secrets = secrets
         )
-        hostServer?.setRoomOpen(true)
+        hostServer?.updateRoomOpen(true)
         hostServer?.broadcast(over)
         winnerName = winner?.name ?: ""
         revealLines = players.map { player ->
@@ -240,7 +240,7 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
         if (notifyClients) {
             hostServer?.broadcast(Message.GameEnded(text))
         }
-        hostServer?.setRoomOpen(true)
+        hostServer?.updateRoomOpen(true)
         endedMessage = text
         screen = Screen.MP_MESSAGE
     }
@@ -730,7 +730,7 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
                     mpCategory = selected
                     mpCharacters = repository.loadCharacters(selected)
                     mpEngine = GameEngine(players, mpCharacters)
-                    server.setRoomOpen(false)
+                    server.updateRoomOpen(false)
                     mpMessage = ""
                     sendAssignments(selected)
                 }
@@ -830,7 +830,7 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
                 // Revancha con los que sigan en la sala.
                 mpEngine = null
                 mpMessage = ""
-                hostServer?.setRoomOpen(true)
+                hostServer?.updateRoomOpen(true)
                 hostServer?.broadcast(Message.ReturnToLobby)
                 lobbyPlayers = hostServer?.players?.value ?: emptyList()
                 screen = Screen.LOBBY_HOST
