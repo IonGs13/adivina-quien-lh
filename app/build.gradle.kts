@@ -185,3 +185,13 @@ tasks.named("preBuild") {
 
 
 
+
+gradle.buildFinished {
+    failure?.let { error ->
+        var causa: Throwable? = error
+        while (causa != null) {
+            println("::error::FALLO " + causa.javaClass.simpleName + ": " + causa.message)
+            causa = causa.cause
+        }
+    }
+}
