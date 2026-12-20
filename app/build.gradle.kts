@@ -288,3 +288,28 @@ val descargarImagenes by tasks.registering {
 tasks.named("preBuild") {
     dependsOn(descargarImagenes)
 }
+
+// Diagnóstico: deja el error exacto como anotación visible
+// en GitHub Actions si la compilación o las pruebas fallan.
+tasks.withType<Test>().configureEach {
+    testLogging {
+        events("failed", "skipped")
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+        showStackTraces = true
+        showCauses = true
+    }
+    afterTest { desc, result ->
+        if (result.resultType == org.gradle.api.tasks.testing.TestResult.ResultType.FAILURE) {
+            println("::error::Prueba fallida: ${desc.className}.${desc.name} -> ${result.exception}")
+        }
+    }
+}
+gradle.buildFinished {
+    failure?.let { error ->
+        var causa: Throwable? = error
+        while (causa != null) {
+            println("::error::Fallo de compilación: ${causa.javaClass.simpleName}: ${causa.message}")
+            causa = causa.cause
+        }
+    }
+}
