@@ -4,33 +4,36 @@
     "name": "Goku",
     "imagePath": "categories/anime/goku.webp",
     "category": "anime",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4c/GokumangaToriyama.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.2,
-    "focalX": 0.3
+    "imageUrl": "https://r2.fluxpro.art/cm06tpxbw0skxg6whmpb90gwo/1.webp",
+    "focalY": 0.15,
+    "focalX": 0.5
   },
   {
     "id": "vegeta",
     "name": "Vegeta",
     "imagePath": "categories/anime/vegeta.webp",
     "category": "anime",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/88/Vegeta_Dragon_Ball.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.35
+    "imageUrl": "https://cdn.fondecranvip.com/2025/02/zntNso86-fond-decran-Vegeta-80.webp",
+    "focalY": 0.25,
+    "focalX": 0.72
   },
   {
     "id": "naruto",
     "name": "Naruto",
     "imagePath": "categories/anime/naruto.webp",
     "category": "anime",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/9a/NarutoUzumaki.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.25
+    "imageUrl": "https://www.wallsnapy.com/img_gallery/naruto-uzumaki-anime-illustration-style-4k-wallpaper-54586.jpg",
+    "focalY": 0,
+    "focalX": 0.5
   },
   {
     "id": "sasuke",
     "name": "Sasuke",
     "imagePath": "categories/anime/sasuke.webp",
     "category": "anime",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/42/SasukeKishimoto.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.2
+    "imageUrl": "https://avatarfiles.alphacoders.com/375/thumb-1920-375870.png",
+    "focalY": 0.1,
+    "focalX": 0.5
   },
   {
     "id": "luffy",
@@ -53,8 +56,9 @@
     "name": "Ichigo",
     "imagePath": "categories/anime/ichigo.webp",
     "category": "anime",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1e/IchigoKurosakiBleach.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.2
+    "imageUrl": "https://wallpapercrafter.com/th8008/1904286-look-guy-Bleach-dissatisfaction-Kurosaki-Ichigo.jpg",
+    "focalY": 0.15,
+    "focalX": 0.5
   },
   {
     "id": "light_yagami",
@@ -69,24 +73,27 @@
     "name": "L",
     "imagePath": "categories/anime/l.webp",
     "category": "anime",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/6c/L_from_Death_Note.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.35
+    "imageUrl": "https://wallpapers.com/images/hd/death-note-l-smiling-1aoyvqnzepk29z06.jpg",
+    "focalY": 0.2,
+    "focalX": 0.65
   },
   {
     "id": "edward_elric",
     "name": "Edward Elric",
     "imagePath": "categories/anime/edward_elric.webp",
     "category": "anime",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/b/b5/Edward85as.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.3
+    "imageUrl": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/a71f18be-4f66-43d5-b9ba-aec96d662e6d/original=true/47056151.jpeg",
+    "focalY": 0,
+    "focalX": 0.5
   },
   {
     "id": "alphonse_elric",
     "name": "Alphonse Elric",
     "imagePath": "categories/anime/alphonse_elric.webp",
     "category": "anime",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/7/7c/AlphonseElricArakawa.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.35
+    "imageUrl": "https://image.civitai.com/xG1nkqKTMzGDvpLrqFT7WA/0eb5f99f-55f4-45bc-8c8d-e5affb630a9a/original=true/90122206.jpeg",
+    "focalY": 0.05,
+    "focalX": 0.5
   },
   {
     "id": "saitama",
@@ -101,8 +108,9 @@
     "name": "Tanjiro",
     "imagePath": "categories/anime/tanjiro.webp",
     "category": "anime",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ea/Tanjirou_manga.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.3
+    "imageUrl": "https://i.pinimg.com/736x/4c/5e/12/4c5e1203fe4af62dd5a686f6b724aefa.jpg",
+    "focalY": 0,
+    "focalX": 0.5
   },
   {
     "id": "nezuko",
@@ -117,24 +125,27 @@
     "name": "Eren Jaeger",
     "imagePath": "categories/anime/eren_jaeger.webp",
     "category": "anime",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f0/ErenYeagerIsayama.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "focalY": 0.08
+    "imageUrl": "https://i.pinimg.com/736x/e6/e4/43/e6e44301c6da073a7cd82f1405556ad7.jpg",
+    "focalY": 0.05,
+    "focalX": 0.5
   },
   {
     "id": "mikasa_ackerman",
     "name": "Mikasa Ackerman",
     "imagePath": "categories/anime/mikasa_ackerman.webp",
     "category": "anime",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/14/MikasaAkerman.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.25
+    "imageUrl": "https://images-ng.pixai.art/gi/orig/f005d0d0-9367-4d68-bef3-40311a6aba0c",
+    "focalY": 0,
+    "focalX": 0.5
   },
   {
     "id": "levi_ackerman",
     "name": "Levi Ackerman",
     "imagePath": "categories/anime/levi_ackerman.webp",
     "category": "anime",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4b/Leviackerman.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "focalY": 0.08
+    "imageUrl": "https://i.pinimg.com/originals/65/20/35/65203587f7796ba4abaac5f6e899bfa4.jpg",
+    "focalY": 0,
+    "focalX": 0.5
   },
   {
     "id": "ash_ketchum",
@@ -142,7 +153,8 @@
     "imagePath": "categories/anime/ash_ketchum.webp",
     "category": "anime",
     "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e4/Ash_Ketchum_Journeys.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.12
+    "focalY": 0.12,
+    "focalX": 0.5
   },
   {
     "id": "pikachu",

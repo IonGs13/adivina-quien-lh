@@ -12,24 +12,27 @@
     "name": "Iron Man",
     "imagePath": "categories/heroes/iron_man.webp",
     "category": "heroes",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/47/Iron_Man_%28circa_2018%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.3
+    "imageUrl": "https://images.fineartamerica.com/images/artworkimages/medium/3/11-iron-man-tim-hill.jpg",
+    "focalY": 0.35,
+    "focalX": 0.5
   },
   {
     "id": "capitan_america",
     "name": "Capitán América",
     "imagePath": "categories/heroes/capitan_america.webp",
     "category": "heroes",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f4/Captain_America.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "focalY": 0.05
+    "imageUrl": "https://i.pinimg.com/736x/8a/70/8c/8a708c7c119761d38d123cc368f75d7a.jpg",
+    "focalY": 0.25,
+    "focalX": 0.5
   },
   {
     "id": "thor",
     "name": "Thor",
     "imagePath": "categories/heroes/thor.webp",
     "category": "heroes",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/1/1a/Thor_%28Marvel_Comics%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.1
+    "imageUrl": "https://assets.mycast.io/actor_images/actor-thor-marvel-1071615_large.jpg",
+    "focalY": 0.35,
+    "focalX": 0.5
   },
   {
     "id": "hulk",
@@ -52,25 +55,27 @@
     "name": "Doctor Strange",
     "imagePath": "categories/heroes/doctor_strange.webp",
     "category": "heroes",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/4f/Doctor_Strange_Vol_4_2_Ross_Variant_Textless.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.35
+    "imageUrl": "https://img00.deviantart.net/88a6/i/2016/362/8/f/doctor_strange___fan_art_by_andromedadualitas-dat3ogz.png",
+    "focalY": 0.3,
+    "focalX": 0.5
   },
   {
     "id": "black_panther",
     "name": "Black Panther",
     "imagePath": "categories/heroes/black_panther.webp",
     "category": "heroes",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Chadwick_Boseman_%2828017825484%29_%28cropped_2%29.jpg/500px-Chadwick_Boseman_%2828017825484%29_%28cropped_2%29.jpg",
-    "focalY": 0.25
+    "imageUrl": "https://i.pinimg.com/originals/8e/0b/cc/8e0bcc6a719d5f7f68554da7a43b35de.jpg",
+    "focalY": 0.25,
+    "focalX": 0.5
   },
   {
     "id": "capitana_marvel",
     "name": "Capitana Marvel",
     "imagePath": "categories/heroes/capitana_marvel.webp",
     "category": "heroes",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Cosplay_of_Captain_Marvel_at_Brussels_Comic_Con_2019_%2846577271384%29.jpg/500px-Cosplay_of_Captain_Marvel_at_Brussels_Comic_Con_2019_%2846577271384%29.jpg",
-    "focalY": 0.05,
-    "focalX": 0.62
+    "imageUrl": "https://mastodon.electric-goat.net/media_proxy/110624009285425373/original",
+    "focalY": 0.25,
+    "focalX": 0.5
   },
   {
     "id": "deadpool",
@@ -85,32 +90,36 @@
     "name": "Wolverine",
     "imagePath": "categories/heroes/wolverine.webp",
     "category": "heroes",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/d3/Wolverine_%28circa_2024%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.1
+    "imageUrl": "https://cdn.prompthero.com/31r4hdinhhpg2o2l7ygzjio67v4t",
+    "focalY": 0.3,
+    "focalX": 0.5
   },
   {
     "id": "batman",
     "name": "Batman",
     "imagePath": "categories/heroes/batman.webp",
     "category": "heroes",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/c/c7/Batman_Infobox.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.35
+    "imageUrl": "https://i.pinimg.com/originals/62/8d/ae/628daee97f14cf346bb29ed289db2354.jpg",
+    "focalY": 0.3,
+    "focalX": 0.5
   },
   {
     "id": "superman",
     "name": "Superman",
     "imagePath": "categories/heroes/superman.webp",
     "category": "heroes",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/35/Supermanflying.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.0
+    "imageUrl": "https://artfiles.alphacoders.com/151/151155.jpg",
+    "focalY": 0.3,
+    "focalX": 0.5
   },
   {
     "id": "wonder_woman",
     "name": "Wonder Woman",
     "imagePath": "categories/heroes/wonder_woman.webp",
     "category": "heroes",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/2d/Wonder_Woman_%28circa_2022%29.png",
-    "focalY": 0.15
+    "imageUrl": "https://images-ng.pixai.art/gi/orig/f420bdfd-fc2c-4825-b413-654e272f6157",
+    "focalY": 0.25,
+    "focalX": 0.5
   },
   {
     "id": "flash",
@@ -125,16 +134,18 @@
     "name": "Aquaman",
     "imagePath": "categories/heroes/aquaman.webp",
     "category": "heroes",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/9d/Aquaman_Rebirth_1.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.2
+    "imageUrl": "https://i.pinimg.com/originals/59/f7/21/59f721ac735ae17d1c93dc6bd56f7bde.jpg",
+    "focalY": 0.35,
+    "focalX": 0.55
   },
   {
     "id": "linterna_verde",
     "name": "Linterna Verde",
     "imagePath": "categories/heroes/linterna_verde.webp",
     "category": "heroes",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/90/Green_Lantern_%28Hal_Jordan%29.png",
-    "focalY": 0.25
+    "imageUrl": "https://image-cdn.flowgpt.com/generated_images/6d19c987-f746-43f8-9980-961cbae21f8f.png",
+    "focalY": 0.3,
+    "focalX": 0.45
   },
   {
     "id": "joker",
@@ -157,7 +168,8 @@
     "name": "Catwoman",
     "imagePath": "categories/heroes/catwoman.webp",
     "category": "heroes",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/7/71/Adam_Hughe%27s_Catwoman.jpg",
-    "focalY": 0.2
+    "imageUrl": "https://i.pinimg.com/originals/06/c5/46/06c546380101f6b0a6f8fe3af5284cf4.jpg",
+    "focalY": 0.25,
+    "focalX": 0.5
   }
 ]

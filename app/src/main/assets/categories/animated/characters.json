@@ -12,16 +12,18 @@
     "name": "Donald Duck",
     "imagePath": "categories/animated/donald_duck.webp",
     "category": "animated",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/a5/Donald_Duck_angry_transparent_background.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.3
+    "imageUrl": "https://avatars.mds.yandex.net/get-shedevrum/12161431/img_38c3d393eb9211eebc1e0649721133ab/orig",
+    "focalY": 0.3,
+    "focalX": 0.5
   },
   {
     "id": "goofy",
     "name": "Goofy",
     "imagePath": "categories/animated/goofy.webp",
     "category": "animated",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/50/Goofy_Duckipedia.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.25
+    "imageUrl": "https://i.pinimg.com/originals/9d/6e/cd/9d6ecd26db03b46416304d665bad981e.png",
+    "focalY": 0.3,
+    "focalX": 0.55
   },
   {
     "id": "bob_esponja",
@@ -61,7 +63,8 @@
     "imagePath": "categories/animated/lisa_simpson.webp",
     "category": "animated",
     "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ec/Lisa_Simpson.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.25
+    "focalY": 0.12,
+    "focalX": 0.5
   },
   {
     "id": "shrek",
@@ -76,8 +79,9 @@
     "name": "Burro",
     "imagePath": "categories/animated/burro.webp",
     "category": "animated",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/6c/Donkey_%28Shrek%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.3
+    "imageUrl": "https://imagestore1.blogger.hu/25_13265_179213_f20259f5117eae98c763d9ab4952b6c8_edf6a9_301.jpg",
+    "focalY": 0.3,
+    "focalX": 0.5
   },
   {
     "id": "woody",
@@ -92,24 +96,27 @@
     "name": "Buzz Lightyear",
     "imagePath": "categories/animated/buzz_lightyear.webp",
     "category": "animated",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Buzz_Lightyear_sculpture_of_Toy_Story_Hotel_Shanghai_%28cropped%29.jpg/500px-Buzz_Lightyear_sculpture_of_Toy_Story_Hotel_Shanghai_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "focalY": 0.08
+    "imageUrl": "https://cdn.quotesgram.com/img/7/93/1681550682-5__2BBuzz_2BLightyear.png",
+    "focalY": 0.35,
+    "focalX": 0.55
   },
   {
     "id": "elsa",
     "name": "Elsa",
     "imagePath": "categories/animated/elsa.webp",
     "category": "animated",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/5e/Elsa_from_Disney%27s_Frozen.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.08
+    "imageUrl": "https://files.brainfall.com/wp-content/uploads/2024/02/Princess-Elsa.png",
+    "focalY": 0.4,
+    "focalX": 0.62
   },
   {
     "id": "anna",
     "name": "Anna",
     "imagePath": "categories/animated/anna.webp",
     "category": "animated",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/8/8a/Anna_Frozen.png?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "focalY": 0.08
+    "imageUrl": "https://i.pinimg.com/originals/d3/08/b8/d308b8c0e15df0de662c0290fc680c1a.jpg",
+    "focalY": 0.35,
+    "focalX": 0.5
   },
   {
     "id": "simba",
@@ -124,16 +131,18 @@
     "name": "Nemo",
     "imagePath": "categories/animated/nemo.webp",
     "category": "animated",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Amphiprion_ocellaris_%28Clown_anemonefish%29_by_Nick_Hobgood.jpg/500px-Amphiprion_ocellaris_%28Clown_anemonefish%29_by_Nick_Hobgood.jpg",
-    "focalY": 0.55
+    "imageUrl": "https://awsimages.detik.net.id/community/media/visual/2026/06/01/finding-nemo-1780250991557_43.webp?w=700&q=90",
+    "focalY": 0.45,
+    "focalX": 0.55
   },
   {
     "id": "dory",
     "name": "Dory",
     "imagePath": "categories/animated/dory.webp",
     "category": "animated",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/ae/Dory_%28Finding_Nemo%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.4
+    "imageUrl": "https://flxt.tmsimg.com/assets/p12329215_k_v13_ab.jpg",
+    "focalY": 0.4,
+    "focalX": 0.5
   },
   {
     "id": "scooby_doo",

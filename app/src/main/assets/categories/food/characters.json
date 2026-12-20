@@ -52,16 +52,18 @@
     "name": "Sopa de tomate",
     "imagePath": "categories/food/sopa_de_tomate.webp",
     "category": "food",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Tomato_soup%2C_plant-based_%2844040252791%29.jpg/500px-Tomato_soup%2C_plant-based_%2844040252791%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "focalY": 0.5
+    "imageUrl": "https://itsonly.recipes/images/recipeimages/tomato-basil-soup.webp",
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "pollo_frito",
     "name": "Pollo frito",
     "imagePath": "categories/food/pollo_frito.webp",
     "category": "food",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Fried-Chicken-Set.jpg/500px-Fried-Chicken-Set.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "focalY": 0.5
+    "imageUrl": "https://mrsclay.com/wp-content/uploads/2025/12/chicken-600x400.png",
+    "focalY": 0.45,
+    "focalX": 0.62
   },
   {
     "id": "papas_fritas",
@@ -76,8 +78,9 @@
     "name": "Helado",
     "imagePath": "categories/food/helado.webp",
     "category": "food",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Vanilla_Ice_Cream_Cone_at_Camp_Manitoulin.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.35
+    "imageUrl": "https://www.cf.edu/wp-content/uploads/2023/08/ice-cream-cone.jpg",
+    "focalY": 0.42,
+    "focalX": 0.5
   },
   {
     "id": "pastel_de_chocolate",
@@ -108,32 +111,36 @@
     "name": "Paella",
     "imagePath": "categories/food/paella.webp",
     "category": "food",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/01_Paella_Valenciana_original.jpg/500px-01_Paella_Valenciana_original.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "focalY": 0.5
+    "imageUrl": "https://www.topgastronomico.es/wp-content/uploads/2020/10/AdobeStock_123158273-768x534.jpeg",
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "ceviche",
     "name": "Ceviche",
     "imagePath": "categories/food/ceviche.webp",
     "category": "food",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Cebiche_de_corvina.JPG/500px-Cebiche_de_corvina.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "focalY": 0.5
+    "imageUrl": "https://www.civitatis.com/blog/wp-content/uploads/2022/12/ceviche-peruano.jpg",
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "empanadas",
     "name": "Empanadas",
     "imagePath": "categories/food/empanadas.webp",
     "category": "food",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Tapa_de_empanadillitas.JPG/500px-Tapa_de_empanadillitas.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "focalY": 0.5
+    "imageUrl": "https://vivirenelpoblado.com/wp-content/uploads/2020/07/empanadas-argentinas.jpg",
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "hot_dog",
     "name": "Hot dog",
     "imagePath": "categories/food/hot_dog.webp",
     "category": "food",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Hot_dog_with_mustard.png/500px-Hot_dog_with_mustard.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "focalY": 0.5
+    "imageUrl": "https://133760925.cdn6.editmysite.com/uploads/1/3/3/7/133760925/LUQMBUQPRBI2HDNRBLKGAHHD.png?width=640&optimize=medium",
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "sandwich",
@@ -148,15 +155,17 @@
     "name": "Quesadillas",
     "imagePath": "categories/food/quesadillas.webp",
     "category": "food",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Empanada_flor_de_Calabaza.jpg/500px-Empanada_flor_de_Calabaza.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "focalY": 0.5
+    "imageUrl": "https://www.pequerecetas.com/wp-content/uploads/2023/11/quesadillas-receta-mexicana.jpg",
+    "focalY": 0.45,
+    "focalX": 0.42
   },
   {
     "id": "donas",
     "name": "Donas",
     "imagePath": "categories/food/donas.webp",
     "category": "food",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Glazed-Donut.jpg/500px-Glazed-Donut.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "focalY": 0.5
+    "imageUrl": "https://thebakeryexpress.ae/wp-content/uploads/2026/01/24-1.jpg",
+    "focalY": 0.5,
+    "focalX": 0.5
   }
 ]

@@ -4,40 +4,45 @@
     "name": "Harry Potter",
     "imagePath": "categories/movies_series/harry_potter.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/99/Daniel_Radcliffe_as_Harry_Potter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.08
+    "imageUrl": "https://media.harrypotterfanzone.com/harry-potter-half-blood-prince-portrait-6.jpg",
+    "focalY": 0.25,
+    "focalX": 0.5
   },
   {
     "id": "hermione_granger",
     "name": "Hermione Granger",
     "imagePath": "categories/movies_series/hermione_granger.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/d3/Hermione_Granger_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.2
+    "imageUrl": "https://i.pinimg.com/originals/63/f1/b9/63f1b9b0bf038c0a50369a69dcc6bfd6.png",
+    "focalY": 0.25,
+    "focalX": 0.5
   },
   {
     "id": "darth_vader",
     "name": "Darth Vader",
     "imagePath": "categories/movies_series/darth_vader.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/0b/Darth_Vader_in_The_Empire_Strikes_Back.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.25
+    "imageUrl": "https://image.cdn2.seaart.me/2023-07-14/44832325091397/46c74e829422ccbe9ede537f536b9566464290d0_high.webp",
+    "focalY": 0.3,
+    "focalX": 0.5
   },
   {
     "id": "luke_skywalker",
     "name": "Luke Skywalker",
     "imagePath": "categories/movies_series/luke_skywalker.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Luke_Skywalker_-_Welcome_Banner_%28Cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.3
+    "imageUrl": "https://wallpapers.com/images/hd/return-of-the-jedi-960-x-1434-wallpaper-un7a2pulp7w5rrke.jpg",
+    "focalY": 0.2,
+    "focalX": 0.5
   },
   {
     "id": "jack_sparrow",
     "name": "Jack Sparrow",
     "imagePath": "categories/movies_series/jack_sparrow.webp",
     "category": "movies_series",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Johnny_Depp_as_Captain_Jack_Sparrow_in_Queensland%2C_Australia.jpg/500px-Johnny_Depp_as_Captain_Jack_Sparrow_in_Queensland%2C_Australia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "focalY": 0.1
+    "imageUrl": "https://cdn.displate.com/artwork/857x1200/2025-09-15/5850d4cc74ff28a7509245b36278041c_0af2ffdd8f39cc7fa00c919b4517a9be.jpg",
+    "focalY": 0.2,
+    "focalX": 0.5
   },
   {
     "id": "forrest_gump",
@@ -60,16 +65,18 @@
     "name": "James Bond",
     "imagePath": "categories/movies_series/james_bond.webp",
     "category": "movies_series",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Daniel_Craig_TIFF_2025_Red_Carpet_%28cropped%29.jpg/500px-Daniel_Craig_TIFF_2025_Red_Carpet_%28cropped%29.jpg",
-    "focalY": 0.3
+    "imageUrl": "https://images.bauerhosting.com/legacy/empire-images/articles/5c67dda5133d503e3a46d2ca/daniel-craig-james-bond.jpg?ar=16%3A9&fit=crop&crop=top&auto=format&w=1440&q=80",
+    "focalY": 0.25,
+    "focalX": 0.35
   },
   {
     "id": "sherlock_holmes",
     "name": "Sherlock Holmes",
     "imagePath": "categories/movies_series/sherlock_holmes.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Sherlock_Holmes_Portrait_Paget.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.3
+    "imageUrl": "https://img.goodfon.com/original/1200x1600/9/51/sherlock-serial-sherlock-bbc-sherlock-holmes-sherlock-bene-3.jpg",
+    "focalY": 0.22,
+    "focalX": 0.5
   },
   {
     "id": "walter_white",
@@ -84,8 +91,9 @@
     "name": "Eleven",
     "imagePath": "categories/movies_series/eleven.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/3/3f/Eleven_%28Stranger_Things_5%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.35
+    "imageUrl": "https://images.hdqwalls.com/download/millie-bobby-brown-as-eleven-in-stranger-things-season-5-rg-2048x2048.jpg",
+    "focalY": 0.3,
+    "focalX": 0.5
   },
   {
     "id": "jon_snow",
@@ -100,8 +108,9 @@
     "name": "Daenerys Targaryen",
     "imagePath": "categories/movies_series/daenerys_targaryen.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/0/0d/Daenerys_Targaryen_with_Dragon-Emilia_Clarke.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.35
+    "imageUrl": "https://img.allw.mn/thumbs/hv/h5/p1ogs5tk5a70d757dcc9b157370625_1080x1080.jpg",
+    "focalY": 0.25,
+    "focalX": 0.5
   },
   {
     "id": "michael_scott",
@@ -116,16 +125,18 @@
     "name": "Chandler Bing",
     "imagePath": "categories/movies_series/chandler_bing.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/66/Matthew_Perry_as_Chandler_Bing.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.35
+    "imageUrl": "https://wallpaperaccess.com/full/10987003.jpg",
+    "focalY": 0,
+    "focalX": 0.5
   },
   {
     "id": "rachel_green",
     "name": "Rachel Green",
     "imagePath": "categories/movies_series/rachel_green.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/ec/Jennifer_Aniston_as_Rachel_Green.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.25
+    "imageUrl": "https://pixfeast.com/wp-content/uploads/2022/12/pricheska-dzhennifer-eniston-2021-9.webp",
+    "focalY": 0.05,
+    "focalX": 0.5
   },
   {
     "id": "tony_soprano",
@@ -156,7 +167,8 @@
     "name": "Wednesday Addams",
     "imagePath": "categories/movies_series/wednesday_addams.webp",
     "category": "movies_series",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/Wednesday_Addams_1964.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.3
+    "imageUrl": "https://img.netpop.app/cover/20220927/1664249334076_fc8be2afa580e82c309088122e8e3050l56gka4kw2R4K7M4hSJRt12M6R6.jpg",
+    "focalY": 0.3,
+    "focalX": 0.5
   }
 ]

@@ -44,8 +44,9 @@
     "name": "Beyoncé",
     "imagePath": "categories/celebrities/beyonce.webp",
     "category": "celebrities",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Beyonc%C3%A9_-_Tottenham_Hotspur_Stadium_-_1st_June_2023_%2810_of_118%29_%2852946364598%29_%28best_crop%29.jpg/500px-Beyonc%C3%A9_-_Tottenham_Hotspur_Stadium_-_1st_June_2023_%2810_of_118%29_%2852946364598%29_%28best_crop%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "focalY": 0.2
+    "imageUrl": "https://i.pinimg.com/736x/b8/55/90/b85590966e032639e18d87cde852f4c5.jpg",
+    "focalY": 0.3,
+    "focalX": 0.5
   },
   {
     "id": "tom_cruise",
@@ -84,16 +85,18 @@
     "name": "Justin Bieber",
     "imagePath": "categories/celebrities/justin_bieber.webp",
     "category": "celebrities",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Justin_Bieber_in_2015.jpg/500px-Justin_Bieber_in_2015.jpg",
-    "focalY": 0.2
+    "imageUrl": "https://wallpaperaccess.com/full/44061542.jpg",
+    "focalY": 0.3,
+    "focalX": 0.5
   },
   {
     "id": "ariana_grande",
     "name": "Ariana Grande",
     "imagePath": "categories/celebrities/ariana_grande.webp",
     "category": "celebrities",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Ariana_Grande_promoting_Wicked_%282024%29.jpg/500px-Ariana_Grande_promoting_Wicked_%282024%29.jpg",
-    "focalY": 0.25
+    "imageUrl": "https://i.pinimg.com/originals/5e/c4/bb/5ec4bbb527c01c8188626096a9782c55.jpg",
+    "focalY": 0.3,
+    "focalX": 0.42
   },
   {
     "id": "leonardo_dicaprio",
@@ -108,8 +111,9 @@
     "name": "Jennifer Lopez",
     "imagePath": "categories/celebrities/jennifer_lopez.webp",
     "category": "celebrities",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Jennifer_Lopez_at_the_2025_Sundance_Film_Festival_%28cropped_3%29.jpg/500px-Jennifer_Lopez_at_the_2025_Sundance_Film_Festival_%28cropped_3%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "focalY": 0.35
+    "imageUrl": "https://theplace-2.com/cache/storage/photos/jennifer_lopez/img/00259999-gthumb-gpdatah400.jpg",
+    "focalY": 0.3,
+    "focalX": 0.5
   },
   {
     "id": "michael_jordan",
@@ -132,8 +136,9 @@
     "name": "Ed Sheeran",
     "imagePath": "categories/celebrities/ed_sheeran.webp",
     "category": "celebrities",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Ed_Sheeran_2022_%283x4_crop%29.jpg/500px-Ed_Sheeran_2022_%283x4_crop%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "focalY": 0.35
+    "imageUrl": "https://www.icmp.ac.uk/sites/default/files/styles/news_details/public/ed_sheeran_pub1_credit_ben_watts_0.jpg?itok=UxSBHTvK",
+    "focalY": 0.3,
+    "focalX": 0.5
   },
   {
     "id": "rihanna",
