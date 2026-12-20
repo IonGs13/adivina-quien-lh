@@ -78,10 +78,14 @@ sealed class Message {
     @SerialName("status_update")
     data class StatusUpdate(val statuses: Map<String, String>) : Message()
 
-    // Todos eligieron: empieza el juego.
+    // Todos eligieron: empieza el juego. Trae de quién es el
+    // primer turno (al azar) y el orden de los turnos.
     @Serializable
     @SerialName("gameplay_started")
-    data object GameplayStarted : Message()
+    data class GameplayStarted(
+        val currentTurnPlayerId: String = "",
+        val turnOrder: List<String> = emptyList()
+    ) : Message()
 
     // Un cliente intenta adivinar su personaje.
     @Serializable
@@ -89,9 +93,53 @@ sealed class Message {
     data class GuessCharacter(val characterId: String) : Message()
 
     // Resultado de un intento fallido, solo para quien adivinó.
+    // Como fallar pasa el turno, trae de quién es el turno ahora.
     @Serializable
     @SerialName("guess_wrong")
-    data class GuessWrong(val characterId: String) : Message()
+    data class GuessWrong(
+        val characterId: String,
+        val currentTurnPlayerId: String = ""
+    ) : Message()
+
+    // Un cliente termina su turno sin adivinar. El anfitrión
+    // solo lo acepta si de verdad es su turno.
+    @Serializable
+    @SerialName("pass_turn")
+    data object PassTurn : Message()
+
+    // Un cliente avisa que se sale de la sala o de la partida.
+    @Serializable
+    @SerialName("leave_room")
+    data object LeaveRoom : Message()
+
+    // El turno cambió: el anfitrión avisa a todos de quién
+    // es el turno ahora, el orden de turnos y quiénes siguen
+    // en la partida.
+    @Serializable
+    @SerialName("turn_update")
+    data class TurnUpdate(
+        val currentTurnPlayerId: String,
+        val turnOrder: List<String>,
+        val players: List<Player>
+    ) : Message()
+
+    // Un jugador se salió. Trae quién era, quiénes quedan y
+    // un texto listo para mostrar, por ejemplo "Luis se salió,
+    // la partida sigue con los demás".
+    @Serializable
+    @SerialName("player_left")
+    data class PlayerLeft(
+        val playerId: String,
+        val playerName: String,
+        val players: List<Player>,
+        val text: String
+    ) : Message()
+
+    // La partida se acabó sin ganador, por ejemplo porque
+    // quedaron menos de 2 jugadores. Trae el texto a mostrar.
+    @Serializable
+    @SerialName("game_ended")
+    data class GameEnded(val text: String) : Message()
 
     // Alguien ganó. Recién aquí se revelan los secretos.
     @Serializable

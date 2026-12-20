@@ -48,15 +48,3 @@ enum class GamePhase {
     GAMEPLAY,
     GAME_OVER
 }
-
-// El estado general de la partida, tal como lo conoce el anfitrión.
-// No guarda los personajes secretos: esos viven aparte y nunca
-// se le envía a un jugador su propio personaje secreto.
-@Serializable
-data class GameState(
-    val phase: GamePhase = GamePhase.LOBBY,
-    val category: Category? = null,
-    val players: List<Player> = emptyList(),
-    val currentTurnPlayerId: String? = null,
-    val winnerId: String? = null
-)
