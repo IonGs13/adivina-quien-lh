@@ -69,6 +69,7 @@ import com.jugador.adivinaquien.ui.components.TextoSuave
 // los jugadores que van entrando.
 @Composable
 internal fun HostLobbyScreen(
+    onlineMode: Boolean = false,
     hostName: String,
     server: HostServer?,
     port: Int = 0,
@@ -97,8 +98,13 @@ internal fun HostLobbyScreen(
             append("\n")
         }
         if (isEmpty()) {
-            append("La sala se descubre sola en la WiFi. ")
-            append("Activa tu VPN para ver tu IP y entrar desde otra red.")
+            if (onlineMode) {
+                append("No se ve tu IP de VPN. Activa la VPN ")
+                append("(por ejemplo Tailscale) y vuelve a crear la sala.")
+            } else {
+                append("La sala se descubre sola en la WiFi. ")
+                append("Activa tu VPN para ver tu IP y entrar desde otra red.")
+            }
         } else {
             append(
                 "Comparte tu IP y el puerto para que entren " +
@@ -121,6 +127,7 @@ internal fun HostLobbyScreen(
             else -> "Sala completa: $cupo de $cupo. Ya pueden empezar."
         },
         players = players,
+        badgeLabel = if (onlineMode) "Online" else "WiFi Local",
         connectionInfo = connectionInfo,
         onStart = if (players.size >= 2) onStart else null,
         onExit = onExit
@@ -130,6 +137,7 @@ internal fun HostLobbyScreen(
 // Busca salas en la WiFi y deja elegir una.
 @Composable
 internal fun JoinScreen(
+    onlineMode: Boolean = false,
     onRoomSelected: (DiscoveredRoom, String) -> Unit,
     onBack: () -> Unit
 ) {
@@ -142,8 +150,9 @@ internal fun JoinScreen(
     var roomPassword by remember { mutableStateOf("") }
     var manualError by remember { mutableStateOf("") }
 
-    DisposableEffect(Unit) {
-        nsd.discoverRooms(
+    DisposableEffect(onlineMode) {
+        // En Online no se buscan salas WiFi: se entra por IP.
+        if (!onlineMode) nsd.discoverRooms(
             onRoomFound = { room ->
                 rooms = (rooms.filter {
                     it.serviceName != room.serviceName
@@ -167,9 +176,10 @@ internal fun JoinScreen(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TextButton(onClick = onBack) { Text("‹ Volver") }
                 Spacer(modifier = Modifier.width(8.dp))
-                Insignia("WiFi Local")
+                Insignia(if (onlineMode) "Online" else "WiFi Local")
             }
             Spacer(modifier = Modifier.height(16.dp))
+            if (!onlineMode) {
             Text(
                 "Salas en tu WiFi",
                 style = MaterialTheme.typography.headlineMedium,
@@ -223,16 +233,26 @@ internal fun JoinScreen(
                 }
             }
             Spacer(modifier = Modifier.height(28.dp))
+            }
             Text(
                 "Entrar por IP",
-                style = MaterialTheme.typography.titleLarge,
+                style = if (onlineMode) {
+                    MaterialTheme.typography.headlineMedium
+                } else {
+                    MaterialTheme.typography.titleLarge
+                },
                 fontWeight = FontWeight.Bold
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                "Para jugar desde otra red con VPN (por ejemplo " +
-                    "Tailscale): escribe la IP que muestra la sala " +
-                    "del anfitrión.",
+                if (onlineMode) {
+                    "Activa la misma VPN que el anfitrión (por ejemplo " +
+                        "Tailscale) y escribe su IP de VPN y el puerto."
+                } else {
+                    "Para jugar desde otra red con VPN (por ejemplo " +
+                        "Tailscale): escribe la IP que muestra la sala " +
+                        "del anfitrión."
+                },
                 color = TextoSuave
             )
             Spacer(modifier = Modifier.height(16.dp))
@@ -335,6 +355,7 @@ internal fun LobbyContent(
     title: String,
     status: String,
     players: List<Player>,
+    badgeLabel: String = "WiFi Local",
     connectionInfo: String = "",
     onStart: (() -> Unit)? = null,
     onExit: () -> Unit
@@ -354,7 +375,7 @@ internal fun LobbyContent(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
                 )
-                Insignia("WiFi Local")
+                Insignia(badgeLabel)
             }
             Spacer(modifier = Modifier.height(16.dp))
             Column(

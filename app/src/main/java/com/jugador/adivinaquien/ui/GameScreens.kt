@@ -87,6 +87,7 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
     var roomPassword by vm.roomPassword
     var hostPort by vm.hostPort
     var pendingLocalMode by vm.pendingLocalMode
+    var onlineMode by vm.onlineMode
     var localPlayers by vm.localPlayers
     var lobbyPlayers by vm.lobbyPlayers
     var clientConnection by vm.clientConnection
@@ -365,6 +366,8 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
                 playerName = it
                 prefs.edit().putString("nombre", it).apply()
             },
+            onlineMode = onlineMode,
+            onOnlineModeChange = { onlineMode = it },
             onPlay = {
                 pendingLocalMode = true
                 screen = Screen.PLAYER_COUNT
@@ -378,6 +381,7 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
 
         Screen.PLAYER_COUNT -> PlayerCountScreen(
             localMode = pendingLocalMode,
+            onlineMode = onlineMode,
             maxPlayers = maxPlayers,
             onMaxPlayersChange = { maxPlayers = it },
             roomPassword = roomPassword,
@@ -478,6 +482,7 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
         )
 
         Screen.LOBBY_HOST -> HostLobbyScreen(
+            onlineMode = onlineMode,
             hostName = playerName.ifBlank { "Anfitrión" },
             server = hostServer,
             port = hostPort,
@@ -560,6 +565,7 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
         )
 
         Screen.JOIN -> JoinScreen(
+            onlineMode = onlineMode,
             onRoomSelected = { room, password ->
                 val connection = ClientConnection()
                 clientConnection = connection
@@ -729,6 +735,7 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
             title = "Sala de ${pendingRoom?.hostName ?: ""}",
             status = lobbyStatus,
             players = lobbyPlayers,
+            badgeLabel = if (onlineMode) "Online" else "WiFi Local",
             onExit = { exitToHome() }
         )
 
@@ -796,6 +803,7 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
                 playerNames = players.map { it.name },
                 message = mpMessage,
                 onMessageChange = { mpMessage = it },
+                onlineMode = onlineMode,
                 turnPlayerName = turnName,
                 isMyTurn = currentTurnPlayerId == myPlayerId,
                 onPassTurn = {
@@ -853,6 +861,7 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
             title = "Partida terminada",
             status = endedMessage,
             players = currentPlayers(),
+            badgeLabel = if (onlineMode) "Online" else "WiFi Local",
             onExit = { exitToHome() }
         )
     }

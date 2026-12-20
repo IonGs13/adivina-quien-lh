@@ -1,6 +1,7 @@
 package com.jugador.adivinaquien.ui.home
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -50,6 +51,8 @@ internal fun HomeScreen(
     onPlayerNameChange: (String) -> Unit,
     maxPlayers: Int = 2,
     onMaxPlayersChange: (Int) -> Unit = {},
+    onlineMode: Boolean = false,
+    onOnlineModeChange: (Boolean) -> Unit = {},
     onPlay: () -> Unit,
     onCreateRoom: () -> Unit,
     onJoinRoom: () -> Unit
@@ -99,16 +102,34 @@ internal fun HomeScreen(
                     modifier = Modifier
                         .weight(1f)
                         .clip(RoundedCornerShape(13.dp))
-                        .background(Morado)
+                        .background(if (!onlineMode) Morado else Color.Transparent)
+                        .clickable { onOnlineModeChange(false) }
                         .padding(vertical = 10.dp),
                     contentAlignment = Alignment.Center
-                ) { Text("WiFi Local", fontWeight = FontWeight.Bold, color = Color.White) }
+                ) {
+                    Text(
+                        "WiFi Local",
+                        fontWeight = if (!onlineMode) FontWeight.Bold else FontWeight.Normal,
+                        color = if (!onlineMode) Color.White else TextoSuave,
+                        maxLines = 1
+                    )
+                }
                 Box(
                     modifier = Modifier
                         .weight(1f)
+                        .clip(RoundedCornerShape(13.dp))
+                        .background(if (onlineMode) Morado else Color.Transparent)
+                        .clickable { onOnlineModeChange(true) }
                         .padding(vertical = 10.dp),
                     contentAlignment = Alignment.Center
-                ) { Text("Online · Próximamente", color = TextoSuave, maxLines = 1) }
+                ) {
+                    Text(
+                        "Online",
+                        fontWeight = if (onlineMode) FontWeight.Bold else FontWeight.Normal,
+                        color = if (onlineMode) Color.White else TextoSuave,
+                        maxLines = 1
+                    )
+                }
             }
             Spacer(modifier = Modifier.height(20.dp))
             OutlinedTextField(
@@ -137,8 +158,13 @@ internal fun HomeScreen(
             BotonSecundario("Jugar en este teléfono") { onPlay() }
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                "Para jugar con otros teléfonos, todos deben estar " +
-                    "conectados a la misma red WiFi.",
+                if (onlineMode) {
+                    "Para jugar de lejos, todos deben tener la misma " +
+                        "VPN activada (por ejemplo Tailscale)."
+                } else {
+                    "Para jugar con otros teléfonos, todos deben estar " +
+                        "conectados a la misma red WiFi."
+                },
                 textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.bodySmall,
                 color = TextoSuave
@@ -150,6 +176,7 @@ internal fun HomeScreen(
 @Composable
 internal fun PlayerCountScreen(
     localMode: Boolean,
+    onlineMode: Boolean = false,
     maxPlayers: Int,
     onMaxPlayersChange: (Int) -> Unit,
     roomPassword: String = "",
@@ -166,7 +193,13 @@ internal fun PlayerCountScreen(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 TextButton(onClick = onBack) { Text("‹ Volver") }
                 Spacer(modifier = Modifier.width(8.dp))
-                Insignia(if (localMode) "En este teléfono" else "WiFi Local")
+                Insignia(
+                    when {
+                        localMode -> "En este teléfono"
+                        onlineMode -> "Online"
+                        else -> "WiFi Local"
+                    }
+                )
             }
             Spacer(modifier = Modifier.height(28.dp))
             Text(
@@ -179,6 +212,9 @@ internal fun PlayerCountScreen(
                 if (localMode) {
                     "Contándote a ti. Los demás jugadores serán " +
                         "simulados en este teléfono."
+                } else if (onlineMode) {
+                    "Contándote a ti como anfitrión. Al crear la sala " +
+                        "verás tu IP de VPN y el puerto para compartirlos."
                 } else {
                     "Contándote a ti como anfitrión. La sala se " +
                         "completa con esa cantidad de jugadores."

@@ -103,6 +103,7 @@ internal fun MpBoardScreen(
     onExit: (() -> Unit)? = null,
     // Turnos (multijugador). Con los valores por defecto el
     // tablero se comporta como siempre, para el modo local.
+    onlineMode: Boolean = false,
     turnPlayerName: String = "",
     isMyTurn: Boolean = true,
     onPassTurn: (() -> Unit)? = null
@@ -160,8 +161,13 @@ internal fun MpBoardScreen(
                 if (playerNames.isEmpty()) {
                     "📱 Este teléfono"
                 } else {
-                    "📶 WiFi Local · ${playerNames.size} Jugadores " +
-                        "(${playerNames.joinToString(", ")})"
+                    if (onlineMode) {
+                        "🌐 Online · ${playerNames.size} Jugadores " +
+                            "(${playerNames.joinToString(", ")})"
+                    } else {
+                        "📶 WiFi Local · ${playerNames.size} Jugadores " +
+                            "(${playerNames.joinToString(", ")})"
+                    }
                 },
                 Esmeralda
             )
