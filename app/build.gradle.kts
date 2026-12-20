@@ -182,3 +182,5 @@ tasks.named("preBuild") {
     dependsOn(descargarImagenes)
 }
 
+
+println("::error::DIAGNOSTICO script compilado")
