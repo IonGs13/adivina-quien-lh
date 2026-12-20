@@ -1,6 +1,9 @@
 package com.jugador.adivinaquien.ui.board
 
+import android.content.Context
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.util.LruCache
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -35,6 +38,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -96,7 +100,12 @@ internal fun MpBoardScreen(
     message: String,
     onMessageChange: (String) -> Unit,
     onGuess: (Character) -> Unit,
-    onExit: (() -> Unit)? = null
+    onExit: (() -> Unit)? = null,
+    // Turnos (multijugador). Con los valores por defecto el
+    // tablero se comporta como siempre, para el modo local.
+    turnPlayerName: String = "",
+    isMyTurn: Boolean = true,
+    onPassTurn: (() -> Unit)? = null
 ) {
     var eliminatedIds by remember { mutableStateOf<Set<String>>(emptySet()) }
     var suspectIds by remember { mutableStateOf<Set<String>>(emptySet()) }
@@ -107,9 +116,17 @@ internal fun MpBoardScreen(
     var showClue by remember { mutableStateOf(false) }
     var showHistory by remember { mutableStateOf(false) }
     var confirmReset by remember { mutableStateOf(false) }
+    var confirmExit by remember { mutableStateOf(false) }
     var clueText by remember { mutableStateOf("") }
     var clueAnswer by remember { mutableStateOf("Sí") }
     val remaining = characters.size - eliminatedIds.size
+
+    LaunchedEffect(isMyTurn) {
+        if (!isMyTurn) {
+            guessMode = false
+            guessCandidate = null
+        }
+    }
 
     FondoJuego {
         Column(
@@ -148,6 +165,13 @@ internal fun MpBoardScreen(
                 },
                 Esmeralda
             )
+            if (turnPlayerName.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(8.dp))
+                Insignia(
+                    if (isMyTurn) "¡Tu turno!" else "Turno de $turnPlayerName",
+                    if (isMyTurn) Esmeralda else Dorado
+                )
+            }
             Spacer(modifier = Modifier.height(12.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Column(
@@ -207,7 +231,11 @@ internal fun MpBoardScreen(
                     eliminatedIds = eliminatedIds,
                     suspectIds = suspectIds,
                     onCharacterClick = { character ->
-                        if (guessMode) {
+                        // Sin turno, tocar no descarta ni adivina;
+                        // solo la pulsación larga (sospechoso) vale.
+                        if (!isMyTurn) {
+                            // Nada: hay que esperar el turno.
+                        } else if (guessMode) {
                             guessCandidate = character
                         } else {
                             eliminatedIds = if (character.id in eliminatedIds) {
@@ -241,6 +269,7 @@ internal fun MpBoardScreen(
                     } else {
                         "🎯 ¡Ya sé quién soy! Adivinar"
                     },
+                    enabled = isMyTurn,
                     color = if (guessMode) Color(0xFF3A4560) else Morado
                 ) {
                     guessMode = !guessMode
@@ -251,6 +280,28 @@ internal fun MpBoardScreen(
                             ""
                         }
                     )
+                }
+                if (!isMyTurn) {
+                    Spacer(modifier = Modifier.height(10.dp))
+                    Text(
+                        "Espera tu turno: por ahora solo puedes marcar " +
+                            "sospechosos manteniendo pulsado un personaje. " +
+                            "Podrás descartar y adivinar cuando te toque.",
+                        color = TextoSuave,
+                        style = MaterialTheme.typography.bodySmall,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+                if (isMyTurn && onPassTurn != null) {
+                    Spacer(modifier = Modifier.height(10.dp))
+                    BotonPrincipal(
+                        texto = "Ya pregunté · Pasar turno",
+                        color = Esmeralda
+                    ) {
+                        guessMode = false
+                        onPassTurn?.invoke()
+                    }
                 }
                 Spacer(modifier = Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -296,16 +347,24 @@ internal fun MpBoardScreen(
                 }
                 Spacer(modifier = Modifier.height(10.dp))
                 Text(
-                    "Toca un personaje para descartar · Mantén pulsado " +
-                        "para marcar sospechoso · Pregunta a tus amigos " +
-                        "para adivinar tu personaje asignado",
+                    if (isMyTurn) {
+                        "Toca un personaje para descartar · Mantén pulsado " +
+                            "para marcar sospechoso · Pregunta a tus amigos " +
+                            "para adivinar tu personaje asignado"
+                    } else {
+                        "Mantén pulsado un personaje para marcarlo " +
+                            "sospechoso mientras esperas tu turno"
+                    },
                     color = TextoSuave,
                     style = MaterialTheme.typography.bodySmall,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
                 )
                 if (onExit != null) {
-                    TextButton(onClick = onExit, modifier = Modifier.fillMaxWidth()) {
+                    TextButton(
+                        onClick = { confirmExit = true },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
                         Text("Salir de la partida", color = TextoSuave)
                     }
                 }
@@ -418,15 +477,45 @@ internal fun MpBoardScreen(
         )
     }
 
+    if (confirmExit && onExit != null) {
+        AlertDialog(
+            onDismissRequest = { confirmExit = false },
+            title = { Text("¿Salir de la partida?") },
+            text = {
+                Text(
+                    "Si sales, dejas esta partida. Tu tablero y tus " +
+                        "descartes se pierden."
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmExit = false
+                    onExit?.invoke()
+                }) { Text("Salir") }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmExit = false }) {
+                    Text("Seguir jugando")
+                }
+            }
+        )
+    }
+
     guessCandidate?.let { candidate ->
         AlertDialog(
             onDismissRequest = { guessCandidate = null },
             title = { Text("¿Eres ${candidate.name}?") },
             text = {
                 Text(
-                    "Si aciertas, ganas la partida. Si fallas, no pasa " +
-                        "nada: ese personaje queda descartado y puedes " +
-                        "seguir intentando."
+                    if (turnPlayerName.isNotEmpty()) {
+                        "Si aciertas, ganas la partida. Si fallas, ese " +
+                            "personaje queda descartado y el turno pasa " +
+                            "al siguiente jugador."
+                    } else {
+                        "Si aciertas, ganas la partida. Si fallas, no pasa " +
+                            "nada: ese personaje queda descartado y puedes " +
+                            "seguir intentando."
+                    }
                 )
             },
             confirmButton = {
@@ -547,12 +636,17 @@ internal fun BoardScreen(
                     message = "No es ${character.name}. " +
                         "No pasa nada, sigue intentando."
                 }
-                GuessResult.NOT_PLAYING -> {
+                GuessResult.NOT_PLAYING,
+                GuessResult.NOT_YOUR_TURN -> {
                     message = "La partida no está en juego."
                 }
             }
         },
-        onExit = onExit
+        onExit = onExit,
+        // Modo local, un solo teléfono: siempre es tu turno y
+        // no hay botón de pasar turno.
+        isMyTurn = true,
+        onPassTurn = null
     )
 }
 
@@ -702,19 +796,68 @@ internal fun CharacterGrid(
     }
 }
 
+// Caché de imágenes compartida por todas las tarjetas: cada
+// personaje se decodifica una sola vez, reducido a unos 240 px,
+// en vez de decodificar la imagen completa en cada tarjeta.
+private object CacheImagenesPersonaje {
+    // Un octavo de la memoria disponible, en KB.
+    private val cache = object : LruCache<String, Bitmap>(
+        (Runtime.getRuntime().maxMemory() / 1024 / 8).toInt()
+    ) {
+        override fun sizeOf(key: String, value: Bitmap): Int =
+            value.byteCount / 1024
+    }
+
+    fun obtener(context: Context, imagePath: String): Bitmap? {
+        cache.get(imagePath)?.let { return it }
+        val bitmap = decodificarReducida(context, imagePath) ?: return null
+        cache.put(imagePath, bitmap)
+        return bitmap
+    }
+
+    // Decodifica reducido hacia ~240 px: primero solo se leen las
+    // medidas (inJustDecodeBounds) y luego se decodifica con
+    // inSampleSize, sin cargar nunca la imagen completa.
+    private fun decodificarReducida(
+        context: Context,
+        imagePath: String
+    ): Bitmap? {
+        val assets = context.applicationContext.assets
+        return try {
+            val medidas = BitmapFactory.Options().apply {
+                inJustDecodeBounds = true
+            }
+            assets.open(imagePath).use { input ->
+                BitmapFactory.decodeStream(input, null, medidas)
+            }
+            if (medidas.outWidth <= 0 || medidas.outHeight <= 0) {
+                return null
+            }
+            var inSampleSize = 1
+            while (medidas.outWidth / (inSampleSize * 2) >= 240 &&
+                medidas.outHeight / (inSampleSize * 2) >= 240
+            ) {
+                inSampleSize *= 2
+            }
+            val opciones = BitmapFactory.Options().apply {
+                this.inSampleSize = inSampleSize
+            }
+            assets.open(imagePath).use { input ->
+                BitmapFactory.decodeStream(input, null, opciones)
+            }
+        } catch (e: Exception) {
+            null
+        }
+    }
+}
+
 // Imagen del personaje desde assets. Si falta, tarjeta de
 // respaldo con la inicial y el nombre centrado.
 @Composable
 private fun CharacterImage(character: Character) {
     val context = LocalContext.current
     val bitmap = remember(character.imagePath) {
-        try {
-            context.assets.open(character.imagePath).use { input ->
-                BitmapFactory.decodeStream(input)
-            }
-        } catch (e: Exception) {
-            null
-        }
+        CacheImagenesPersonaje.obtener(context, character.imagePath)
     }
 
     if (bitmap != null) {

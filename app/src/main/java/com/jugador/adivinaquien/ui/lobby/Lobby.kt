@@ -75,13 +75,17 @@ internal fun HostLobbyScreen(
     val cupo = server?.maxPlayers ?: 2
     LobbyContent(
         title = "Sala de $hostName",
-        status = if (players.size < cupo) {
-            "Esperando jugadores: ${players.size} de $cupo en la sala…"
-        } else {
-            "Sala completa: $cupo de $cupo. Ya pueden empezar."
+        status = when {
+            players.size < 2 ->
+                "Esperando jugadores: ${players.size} en la sala " +
+                    "(máximo $cupo). Con 2 ya pueden empezar."
+            players.size < cupo ->
+                "${players.size} jugadores en la sala (máximo $cupo). " +
+                    "Ya pueden empezar con los que están."
+            else -> "Sala completa: $cupo de $cupo. Ya pueden empezar."
         },
         players = players,
-        onStart = if (players.size >= cupo) onStart else null,
+        onStart = if (players.size >= 2) onStart else null,
         onExit = onExit
     )
 }
@@ -95,11 +99,20 @@ internal fun JoinScreen(
     val context = LocalContext.current
     val nsd = remember { NsdHelper(context) }
     var rooms by remember { mutableStateOf<List<DiscoveredRoom>>(emptyList()) }
+    var nsdError by remember { mutableStateOf("") }
 
     DisposableEffect(Unit) {
-        nsd.discoverRooms { room ->
-            rooms = (rooms.filter { it.serviceName != room.serviceName } + room)
-        }
+        nsd.discoverRooms(
+            onRoomFound = { room ->
+                rooms = (rooms.filter {
+                    it.serviceName != room.serviceName
+                } + room)
+            },
+            onRoomLost = { serviceName ->
+                rooms = rooms.filter { it.serviceName != serviceName }
+            },
+            onError = { error -> nsdError = error }
+        )
         onDispose { nsd.stopDiscovery() }
     }
 
@@ -126,6 +139,10 @@ internal fun JoinScreen(
                 color = TextoSuave
             )
             Spacer(modifier = Modifier.height(20.dp))
+            if (nsdError.isNotEmpty()) {
+                Text(nsdError, color = Dorado)
+                Spacer(modifier = Modifier.height(12.dp))
+            }
             if (rooms.isEmpty()) {
                 Text(
                     "Buscando salas… Asegúrate de que el anfitrión " +
@@ -281,16 +298,8 @@ internal fun LobbyContent(
 internal fun WaitingScreen(
     text: String,
     assignedSecret: String = "",
-    assignedFor: String = "",
-    onResend: (() -> Unit)? = null
+    assignedFor: String = ""
 ) {
-    LaunchedEffect(onResend) {
-        val resend = onResend
-        while (resend != null) {
-            kotlinx.coroutines.delay(3000)
-            resend()
-        }
-    }
     var peek by remember { mutableStateOf(false) }
     FondoJuego {
         Column(
