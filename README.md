@@ -11,8 +11,9 @@ y descartando personajes de su tablero.
   la sala como anfitrión y los demás la encuentran automáticamente, sin
   escribir direcciones IP. Todos los teléfonos deben tener la misma
   versión de la aplicación.
-- **Online** (prototipo VPN + IP): para jugar desde redes distintas, todos
-  se conectan a la misma VPN (por ejemplo Tailscale). El anfitrión crea la
+- **Online** (prototipo VPN + IP): en la pestaña Online de la pantalla
+  principal, para jugar desde redes distintas. Todos se conectan a la
+  misma VPN (por ejemplo Tailscale). El anfitrión crea la
   sala y su pantalla muestra su IP de VPN y el puerto; los demás entran
   con "Entrar por IP" escribiendo esa IP. La sala puede llevar contraseña
   opcional: si el anfitrión pone una, quien entre debe escribirla.
