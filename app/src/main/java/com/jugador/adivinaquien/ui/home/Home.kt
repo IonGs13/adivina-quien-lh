@@ -152,6 +152,8 @@ internal fun PlayerCountScreen(
     localMode: Boolean,
     maxPlayers: Int,
     onMaxPlayersChange: (Int) -> Unit,
+    roomPassword: String = "",
+    onRoomPasswordChange: (String) -> Unit = {},
     onContinue: () -> Unit,
     onBack: () -> Unit
 ) {
@@ -205,6 +207,27 @@ internal fun PlayerCountScreen(
                         )
                     }
                 }
+            }
+            if (!localMode) {
+                Spacer(modifier = Modifier.height(24.dp))
+                OutlinedTextField(
+                    value = roomPassword,
+                    onValueChange = onRoomPasswordChange,
+                    label = { Text("Contraseña de la sala (opcional)") },
+                    singleLine = true,
+                    supportingText = {
+                        Text(
+                            "Si pones una, quien entre debe escribirla. " +
+                                "Déjala vacía para entrar sin contraseña."
+                        )
+                    },
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = Dorado,
+                        unfocusedBorderColor = Color(0xFF3A4560)
+                    ),
+                    shape = RoundedCornerShape(16.dp),
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
             Spacer(modifier = Modifier.weight(1f))
             BotonPrincipal(

@@ -84,6 +84,8 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
     var engine by vm.engine
     var playerName by vm.playerName
     var maxPlayers by vm.maxPlayers
+    var roomPassword by vm.roomPassword
+    var hostPort by vm.hostPort
     var pendingLocalMode by vm.pendingLocalMode
     var localPlayers by vm.localPlayers
     var lobbyPlayers by vm.lobbyPlayers
@@ -378,6 +380,8 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
             localMode = pendingLocalMode,
             maxPlayers = maxPlayers,
             onMaxPlayersChange = { maxPlayers = it },
+            roomPassword = roomPassword,
+            onRoomPasswordChange = { roomPassword = it },
             onContinue = {
                 if (pendingLocalMode) {
                     localPlayers = listOf(
@@ -387,9 +391,13 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
                     }
                     screen = Screen.CATEGORY
                 } else {
-                    val server = HostServer(maxPlayers = maxPlayers)
+                    val server = HostServer(
+                        maxPlayers = maxPlayers,
+                        roomPassword = roomPassword.trim()
+                    )
                     val hostName = playerName.ifBlank { "Anfitrión" }
                     val port = server.start(hostName)
+                    hostPort = port
                     nsdHelper.registerRoom(hostName, port) { error ->
                         lobbyStatus = error
                     }
@@ -472,6 +480,8 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
         Screen.LOBBY_HOST -> HostLobbyScreen(
             hostName = playerName.ifBlank { "Anfitrión" },
             server = hostServer,
+            port = hostPort,
+            passwordSet = roomPassword.isNotBlank(),
             onServerReady = { },
             onStart = { screen = Screen.MP_CATEGORY },
             onExit = { exitToHome() }
@@ -550,7 +560,7 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
         )
 
         Screen.JOIN -> JoinScreen(
-            onRoomSelected = { room ->
+            onRoomSelected = { room, password ->
                 val connection = ClientConnection()
                 clientConnection = connection
                 pendingRoom = room
@@ -562,6 +572,7 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
                             host = room.host,
                             port = room.port,
                             playerName = playerName.ifBlank { "Jugador" },
+                            password = password,
                             onMessage = { message ->
                                 when (message) {
                                     is Message.RoomJoined -> {

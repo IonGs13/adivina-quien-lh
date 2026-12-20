@@ -6,6 +6,8 @@ import com.jugador.adivinaquien.network.protocol.MessageFraming
 import com.jugador.adivinaquien.network.protocol.PROTOCOL_VERSION
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import com.jugador.adivinaquien.network.protocol.roomPasswordMatches
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.ByteArrayInputStream
@@ -91,8 +93,44 @@ class ProtocolTest {
     }
 
     @Test
-    fun `la version del protocolo es la 24`() {
-        assertEquals(24, PROTOCOL_VERSION)
+    fun `la version del protocolo es la 25`() {
+        assertEquals(25, PROTOCOL_VERSION)
+    }
+
+    @Test
+    fun `sin contrasena en la sala entra cualquiera`() {
+        assertTrue(roomPasswordMatches("", ""))
+        assertTrue(roomPasswordMatches("", "lo que sea"))
+    }
+
+    @Test
+    fun `con contrasena solo entra quien la escribe bien`() {
+        assertTrue(roomPasswordMatches("secreta", "secreta"))
+        assertFalse(roomPasswordMatches("secreta", "otra"))
+        assertFalse(roomPasswordMatches("secreta", ""))
+        assertFalse(roomPasswordMatches("secreta", "Secreta"))
+    }
+
+    @Test
+    fun `join room lleva la contrasena por el JSON`() {
+        val received = roundTrip(
+            Message.JoinRoom(
+                "Luis",
+                version = PROTOCOL_VERSION,
+                password = "secreta"
+            )
+        ) as Message.JoinRoom
+        assertEquals("secreta", received.password)
+    }
+
+    @Test
+    fun `la ip de tailscale se reconoce como vpn`() {
+        assertTrue(isVpnAddress("100.64.0.1"))
+        assertTrue(isVpnAddress("100.127.255.254"))
+        assertFalse(isVpnAddress("100.63.0.1"))
+        assertFalse(isVpnAddress("100.128.0.1"))
+        assertFalse(isVpnAddress("192.168.1.20"))
+        assertFalse(isVpnAddress("no-es-ip"))
     }
 
     @Test

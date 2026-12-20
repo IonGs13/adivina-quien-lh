@@ -42,6 +42,10 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     val engine = mutableStateOf<GameEngine?>(null)
     val playerName = mutableStateOf(prefs.getString("nombre", "") ?: "")
     val maxPlayers = mutableStateOf(2)
+    // Contraseña opcional al crear la sala (vacía = sin contraseña)
+    // y puerto que quedó abierto, para mostrarlo en la sala.
+    val roomPassword = mutableStateOf("")
+    val hostPort = mutableStateOf(0)
     val pendingLocalMode = mutableStateOf(false)
     val localPlayers = mutableStateOf<List<Player>>(emptyList())
     val lobbyPlayers = mutableStateOf<List<Player>>(emptyList())

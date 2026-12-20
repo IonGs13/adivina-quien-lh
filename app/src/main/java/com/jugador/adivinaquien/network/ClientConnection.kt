@@ -41,6 +41,7 @@ class ClientConnection {
         host: String,
         port: Int,
         playerName: String,
+        password: String = "",
         onMessage: (Message) -> Unit,
         onDisconnected: () -> Unit
     ) {
@@ -57,7 +58,11 @@ class ClientConnection {
                 // mensaje que recibe el anfitrión.
                 MessageFraming.write(
                     output,
-                    Message.JoinRoom(playerName, version = PROTOCOL_VERSION)
+                    Message.JoinRoom(
+                        playerName,
+                        version = PROTOCOL_VERSION,
+                        password = password
+                    )
                 )
 
                 // La escritora: manda en orden lo que se encole.

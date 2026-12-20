@@ -1,6 +1,13 @@
 package com.jugador.adivinaquien.ui.lobby
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -43,6 +50,8 @@ import com.jugador.adivinaquien.data.models.Player
 import com.jugador.adivinaquien.network.DiscoveredRoom
 import com.jugador.adivinaquien.network.HostServer
 import com.jugador.adivinaquien.network.NsdHelper
+import com.jugador.adivinaquien.network.roomAddresses
+import com.jugador.adivinaquien.network.protocol.ROOM_PORT
 import com.jugador.adivinaquien.ui.components.BotonPrincipal
 import com.jugador.adivinaquien.ui.components.BotonSecundario
 import com.jugador.adivinaquien.ui.components.Dorado
@@ -62,6 +71,8 @@ import com.jugador.adivinaquien.ui.components.TextoSuave
 internal fun HostLobbyScreen(
     hostName: String,
     server: HostServer?,
+    port: Int = 0,
+    passwordSet: Boolean = false,
     onServerReady: (HostServer) -> Unit,
     onStart: () -> Unit,
     onExit: () -> Unit
@@ -73,6 +84,31 @@ internal fun HostLobbyScreen(
         ?: kotlinx.coroutines.flow.MutableStateFlow(emptyList())).collectAsState()
 
     val cupo = server?.maxPlayers ?: 2
+    val addresses = remember { roomAddresses() }
+    val connectionInfo = buildString {
+        if (addresses.vpnAddress != null) {
+            append("Por VPN (otra red): ${addresses.vpnAddress}")
+            if (port > 0) append("  ·  Puerto $port")
+            append("\n")
+        }
+        if (addresses.wifiAddress != null) {
+            append("Por WiFi (misma red): ${addresses.wifiAddress}")
+            if (port > 0) append("  ·  Puerto $port")
+            append("\n")
+        }
+        if (isEmpty()) {
+            append("La sala se descubre sola en la WiFi. ")
+            append("Activa tu VPN para ver tu IP y entrar desde otra red.")
+        } else {
+            append(
+                "Comparte tu IP y el puerto para que entren " +
+                    "con \"Entrar por IP\"."
+            )
+        }
+        if (passwordSet) {
+            append("\nLa sala tiene contraseña: compártela solo con tu grupo.")
+        }
+    }
     LobbyContent(
         title = "Sala de $hostName",
         status = when {
@@ -85,6 +121,7 @@ internal fun HostLobbyScreen(
             else -> "Sala completa: $cupo de $cupo. Ya pueden empezar."
         },
         players = players,
+        connectionInfo = connectionInfo,
         onStart = if (players.size >= 2) onStart else null,
         onExit = onExit
     )
@@ -93,13 +130,17 @@ internal fun HostLobbyScreen(
 // Busca salas en la WiFi y deja elegir una.
 @Composable
 internal fun JoinScreen(
-    onRoomSelected: (DiscoveredRoom) -> Unit,
+    onRoomSelected: (DiscoveredRoom, String) -> Unit,
     onBack: () -> Unit
 ) {
     val context = LocalContext.current
     val nsd = remember { NsdHelper(context) }
     var rooms by remember { mutableStateOf<List<DiscoveredRoom>>(emptyList()) }
     var nsdError by remember { mutableStateOf("") }
+    var manualIp by remember { mutableStateOf("") }
+    var manualPort by remember { mutableStateOf(ROOM_PORT.toString()) }
+    var roomPassword by remember { mutableStateOf("") }
+    var manualError by remember { mutableStateOf("") }
 
     DisposableEffect(Unit) {
         nsd.discoverRooms(
@@ -120,6 +161,7 @@ internal fun JoinScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .verticalScroll(rememberScrollState())
                 .padding(24.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -152,7 +194,7 @@ internal fun JoinScreen(
             } else {
                 rooms.forEach { room ->
                     Card(
-                        onClick = { onRoomSelected(room) },
+                        onClick = { onRoomSelected(room, roomPassword.trim()) },
                         colors = CardDefaults.cardColors(containerColor = Tarjeta),
                         shape = RoundedCornerShape(18.dp),
                         modifier = Modifier
@@ -180,7 +222,91 @@ internal fun JoinScreen(
                     Spacer(modifier = Modifier.height(12.dp))
                 }
             }
-            Spacer(modifier = Modifier.weight(1f))
+            Spacer(modifier = Modifier.height(28.dp))
+            Text(
+                "Entrar por IP",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                "Para jugar desde otra red con VPN (por ejemplo " +
+                    "Tailscale): escribe la IP que muestra la sala " +
+                    "del anfitrión.",
+                color = TextoSuave
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+            OutlinedTextField(
+                value = manualIp,
+                onValueChange = { manualIp = it; manualError = "" },
+                label = { Text("IP del anfitrión") },
+                placeholder = { Text("100.x.x.x") },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Number
+                ),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = Dorado,
+                    unfocusedBorderColor = Color(0xFF3A4560)
+                ),
+                shape = RoundedCornerShape(16.dp),
+                modifier = Modifier.fillMaxWidth()
+            )
+            Spacer(modifier = Modifier.height(12.dp))
+            OutlinedTextField(
+                value = manualPort,
+                onValueChange = { manualPort = it; manualError = "" },
+                label = { Text("Puerto") },
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Number
+                ),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = Dorado,
+                    unfocusedBorderColor = Color(0xFF3A4560)
+                ),
+                shape = RoundedCornerShape(16.dp),
+                modifier = Modifier.fillMaxWidth()
+            )
+            Spacer(modifier = Modifier.height(12.dp))
+            OutlinedTextField(
+                value = roomPassword,
+                onValueChange = { roomPassword = it },
+                label = { Text("Contraseña de la sala (si puso una)") },
+                singleLine = true,
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = Dorado,
+                    unfocusedBorderColor = Color(0xFF3A4560)
+                ),
+                shape = RoundedCornerShape(16.dp),
+                modifier = Modifier.fillMaxWidth()
+            )
+            if (manualError.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(manualError, color = Dorado)
+            }
+            Spacer(modifier = Modifier.height(16.dp))
+            BotonPrincipal("Entrar por IP", color = Esmeralda) {
+                val ip = manualIp.trim()
+                val port = manualPort.trim().toIntOrNull()
+                when {
+                    ip.isEmpty() ->
+                        manualError = "Escribe la IP del anfitrión."
+                    port == null || port !in 1..65535 ->
+                        manualError = "El puerto debe ser un número " +
+                            "entre 1 y 65535."
+                    else -> onRoomSelected(
+                        DiscoveredRoom(
+                            serviceName = "ip-manual",
+                            hostName = "por IP",
+                            host = ip,
+                            port = port
+                        ),
+                        roomPassword.trim()
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.height(12.dp))
             BotonSecundario("Volver") { onBack() }
         }
     }
@@ -209,6 +335,7 @@ internal fun LobbyContent(
     title: String,
     status: String,
     players: List<Player>,
+    connectionInfo: String = "",
     onStart: (() -> Unit)? = null,
     onExit: () -> Unit
 ) {
@@ -238,11 +365,21 @@ internal fun LobbyContent(
                     .border(1.dp, Esmeralda.copy(alpha = 0.45f), RoundedCornerShape(18.dp))
                     .padding(16.dp)
             ) {
-                Text("Red local compartida", fontWeight = FontWeight.Bold, color = Esmeralda)
+                Text(
+                    if (connectionInfo.isEmpty()) {
+                        "Red local compartida"
+                    } else {
+                        "Cómo entrar a esta sala"
+                    },
+                    fontWeight = FontWeight.Bold,
+                    color = Esmeralda
+                )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    "La sala se descubre sola en la WiFi, sin IP manual. " +
-                        "Comparte el nombre de la sala con tus amigos.",
+                    connectionInfo.ifEmpty {
+                        "La sala se descubre sola en la WiFi, sin IP manual. " +
+                            "Comparte el nombre de la sala con tus amigos."
+                    },
                     color = TextoSuave,
                     style = MaterialTheme.typography.bodySmall
                 )

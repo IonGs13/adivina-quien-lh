@@ -16,7 +16,11 @@ sealed class Message {
     // Un cliente pide entrar a la sala.
     @Serializable
     @SerialName("join_room")
-    data class JoinRoom(val playerName: String, val version: Int = 0) : Message()
+    data class JoinRoom(
+        val playerName: String,
+        val version: Int = 0,
+        val password: String = ""
+    ) : Message()
 
     // El anfitrión confirma la entrada y manda la lista de jugadores.
     @Serializable

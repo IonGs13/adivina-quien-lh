@@ -5,6 +5,8 @@ import com.jugador.adivinaquien.data.models.Player
 import com.jugador.adivinaquien.network.protocol.Message
 import com.jugador.adivinaquien.network.protocol.MessageFraming
 import com.jugador.adivinaquien.network.protocol.PROTOCOL_VERSION
+import com.jugador.adivinaquien.network.protocol.ROOM_PORT
+import com.jugador.adivinaquien.network.protocol.roomPasswordMatches
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -21,7 +23,11 @@ import java.util.UUID
 
 // Servidor del anfitrión: acepta conexiones de otros teléfonos
 // en la misma WiFi y mantiene la lista de jugadores de la sala.
-class HostServer(val maxPlayers: Int = 6) {
+class HostServer(
+    val maxPlayers: Int = 6,
+    // Contraseña opcional de la sala. Vacía = sin contraseña.
+    val roomPassword: String = ""
+) {
 
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
     private var serverSocket: ServerSocket? = null
@@ -65,7 +71,14 @@ class HostServer(val maxPlayers: Int = 6) {
     // Arranca el servidor y devuelve el puerto que quedó abierto.
     // El anfitrión se agrega como primer jugador.
     fun start(hostName: String): Int {
-        val socket = ServerSocket(0)
+        // Puerto fijo para poder entrar solo con la IP; si está
+        // ocupado, se usa uno libre y la pantalla del anfitrión
+        // muestra el puerto que quedó.
+        val socket = try {
+            ServerSocket(ROOM_PORT)
+        } catch (e: Exception) {
+            ServerSocket(0)
+        }
         serverSocket = socket
         _players.value = listOf(
             Player(id = "host", name = hostName, isHost = true)
@@ -135,6 +148,18 @@ class HostServer(val maxPlayers: Int = 6) {
                     Message.ErrorMessage(
                         "Tu aplicación está en una versión distinta. " +
                             "Actualízala para poder jugar."
+                    )
+                )
+                socket.close()
+                return
+            }
+
+            if (!roomPasswordMatches(roomPassword, first.password)) {
+                MessageFraming.write(
+                    output,
+                    Message.ErrorMessage(
+                        "Contraseña incorrecta. Revisa la contraseña " +
+                            "de la sala e inténtalo otra vez."
                     )
                 )
                 socket.close()
