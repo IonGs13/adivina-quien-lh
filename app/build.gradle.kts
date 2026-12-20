@@ -90,6 +90,7 @@ dependencies {
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.3")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.3")
+    implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.3")
     implementation("androidx.activity:activity-compose:1.9.1")
     implementation(platform("androidx.compose:compose-bom:2024.06.00"))
     implementation("androidx.compose.material3:material3")
@@ -117,7 +118,7 @@ val descargarImagenes by tasks.registering {
         val urlRegex = Regex(""""imageUrl"\s*:\s*"([^"]+)"""")
 
         // ¿Está instalada una herramienta externa (convert/cwebp)?
-        fun herramientaDisponible(nombre: String): Boolean {
+        val herramientaDisponible: (String) -> Boolean = { nombre ->
             return try {
                 val proceso = ProcessBuilder("which", nombre)
                     .redirectErrorStream(true)
@@ -138,7 +139,7 @@ val descargarImagenes by tasks.registering {
         }
 
         // Ejecuta un comando y dice si terminó bien y dejó salida.
-        fun ejecutar(comando: List<String>, salida: File): Boolean {
+        val ejecutar: (List<String>, File) -> Boolean = { comando, salida ->
             return try {
                 val proceso = ProcessBuilder(comando)
                     .redirectErrorStream(true)
@@ -158,7 +159,7 @@ val descargarImagenes by tasks.registering {
 
         // Convierte el temporal a webp de máximo 480x480 en destino.
         // Si ninguna herramienta puede, copia los bytes tal cual.
-        fun convertirAWebp(temporal: File, destino: File): Boolean {
+        val convertirAWebp: (File, File) -> Boolean = { temporal, destino ->
             if (hayConvert) {
                 // [0] = solo el primer cuadro (gifs, multipágina).
                 // El ">" hace que solo se encoja, nunca se agrande.
@@ -232,7 +233,7 @@ val descargarImagenes by tasks.registering {
                         // Varios intentos con pausa, porque el servidor
                         // de imágenes limita las descargas seguidas.
                         var downloaded = false
-                        for (attempt in 1..4) {
+                        for (attempt in 1..2) {
                             var temporal: File? = null
                             try {
                                 target.parentFile.mkdirs()
@@ -277,7 +278,7 @@ val descargarImagenes by tasks.registering {
                         } else {
                             println("No se pudo descargar: $path")
                         }
-                        Thread.sleep(400)
+                        Thread.sleep(100)
                     }
                 }
             }
