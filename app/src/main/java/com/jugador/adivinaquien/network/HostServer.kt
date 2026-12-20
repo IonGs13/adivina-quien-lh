@@ -9,6 +9,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -25,14 +26,41 @@ class HostServer(val maxPlayers: Int = 6) {
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
     private var serverSocket: ServerSocket? = null
 
+    // Conexión de un cliente: su socket y su cola de envío.
+    // Cada cliente tiene una sola corrutina escritora que saca
+    // los mensajes de la cola y los escribe en orden, así dos
+    // mensajes nunca se cruzan ni llegan al revés.
+    private class ClientSession(
+        val socket: Socket,
+        val output: DataOutputStream
+    ) {
+        val queue = Channel<Message>(Channel.UNLIMITED)
+    }
+
     // Conexiones abiertas, por identificador de jugador.
-    private val clients = mutableMapOf<String, DataOutputStream>()
+    private val clients = mutableMapOf<String, ClientSession>()
 
     // Se llama cuando un cliente manda un mensaje del juego.
     var onClientMessage: ((playerId: String, message: Message) -> Unit)? = null
 
+    // Se llama cuando un cliente ya registrado se desconecta
+    // (se salió, se le cayó la red o se le cerró la conexión).
+    var onPlayerDisconnected: ((playerId: String, playerName: String) -> Unit)? = null
+
+    // Con la sala cerrada ya no entra nadie más: quien intente
+    // unirse recibe un aviso y se le cierra la conexión.
+    @Volatile
+    var roomOpen: Boolean = true
+
+    @Volatile
+    private var stopped = false
+
     private val _players = MutableStateFlow<List<Player>>(emptyList())
     val players: StateFlow<List<Player>> = _players
+
+    fun setRoomOpen(open: Boolean) {
+        synchronized(clients) { roomOpen = open }
+    }
 
     // Arranca el servidor y devuelve el puerto que quedó abierto.
     // El anfitrión se agrega como primer jugador.
@@ -56,18 +84,42 @@ class HostServer(val maxPlayers: Int = 6) {
     }
 
     fun stop() {
+        stopped = true
         try {
             serverSocket?.close()
         } catch (e: Exception) {
             // Ya estaba cerrado.
         }
+        // Cerrar los sockets de los clientes para que sus
+        // corrutinas lectoras y escritoras terminen.
+        val sessions = synchronized(clients) { clients.values.toList() }
+        sessions.forEach { session ->
+            session.queue.close()
+            try {
+                session.socket.close()
+            } catch (e: Exception) {
+                // Ya estaba cerrado.
+            }
+        }
         scope.cancel()
+    }
+
+    // Cierra la conexión de un cliente. Su limpieza y el aviso
+    // de onPlayerDisconnected corren solos al cerrarse el socket.
+    fun disconnectClient(playerId: String) {
+        val session = synchronized(clients) { clients[playerId] } ?: return
+        try {
+            session.socket.close()
+        } catch (e: Exception) {
+            // Ya estaba cerrado.
+        }
     }
 
     // Atiende a un cliente: espera su JoinRoom, lo agrega a la
     // sala y avisa a todos de la lista actualizada.
     private fun handleClient(socket: Socket) {
         var playerId: String? = null
+        var playerName: String? = null
         try {
             val input = DataInputStream(socket.getInputStream())
             val output = DataOutputStream(socket.getOutputStream())
@@ -89,27 +141,60 @@ class HostServer(val maxPlayers: Int = 6) {
                 return
             }
 
-            if (_players.value.size >= maxPlayers) {
-                MessageFraming.write(
-                    output,
-                    Message.ErrorMessage(
-                        "La sala ya está completa " +
-                            "($maxPlayers jugadores)."
-                    )
-                )
+            // Registrar al cliente: revisar sala abierta y cupo,
+            // distinguir el nombre si se repite y guardar la
+            // sesión, todo junto para que dos entradas al mismo
+            // tiempo no se pisen.
+            val session = ClientSession(socket, output)
+            var rejection: String? = null
+            synchronized(clients) {
+                when {
+                    !roomOpen -> rejection =
+                        "La partida ya empezó. Espera a que vuelvan a la sala."
+                    _players.value.size >= maxPlayers -> rejection =
+                        "La sala ya está completa ($maxPlayers jugadores)."
+                    else -> {
+                        val id = UUID.randomUUID().toString()
+                        val name = uniqueName(first.playerName)
+                        playerId = id
+                        playerName = name
+                        clients[id] = session
+                        _players.value = _players.value +
+                            Player(id = id, name = name, isHost = false)
+                    }
+                }
+            }
+            val reason = rejection
+            if (reason != null) {
+                MessageFraming.write(output, Message.ErrorMessage(reason))
                 socket.close()
                 return
             }
-            val id = UUID.randomUUID().toString()
-            playerId = id
-            synchronized(clients) { clients[id] = output }
-            Log.d("AdivinaQuien-Assign", "Sesión guardada para $id; " +
-                "sesiones: ${synchronized(clients) { clients.size }}")
-            val player = Player(id = id, name = first.playerName, isHost = false)
-            _players.value = _players.value + player
+            val id = playerId ?: return
 
-            MessageFraming.write(
-                output,
+            // La escritora de este cliente: escribe en orden
+            // todo lo que se encole para él.
+            scope.launch {
+                for (message in session.queue) {
+                    try {
+                        MessageFraming.write(session.output, message)
+                    } catch (e: Exception) {
+                        Log.e("AdivinaQuien", "No se pudo enviar a $id", e)
+                        break
+                    }
+                }
+                // Si la escritura falló, cerrar el socket para que
+                // corra la limpieza y el aviso de desconexión.
+                try {
+                    socket.close()
+                } catch (e: Exception) {
+                    // Ya estaba cerrado.
+                }
+            }
+
+            // RoomJoined va primero en su cola y PlayersUpdate
+            // después: el orden se conserva.
+            session.queue.trySend(
                 Message.RoomJoined(playerId = id, players = _players.value)
             )
             broadcast(Message.PlayersUpdate(_players.value))
@@ -122,56 +207,62 @@ class HostServer(val maxPlayers: Int = 6) {
         } catch (e: Exception) {
             // El cliente se desconectó o hubo un error de red.
         } finally {
-            playerId?.let { id ->
-                synchronized(clients) { clients.remove(id) }
-                _players.value = _players.value.filter { it.id != id }
-                broadcast(Message.PlayersUpdate(_players.value))
-            }
-            try {
-                socket.close()
-            } catch (e: Exception) {
-                // Ya estaba cerrado.
-            }
-        }
-    }
-
-    // Manda un mensaje a un solo cliente.
-    fun sendTo(playerId: String, message: Message): Boolean {
-        val output = synchronized(clients) { clients[playerId] }
-        if (output == null) {
-            Log.e("AdivinaQuien-Assign",
-                "sendTo sin sesión para $playerId: $message")
-            return false
-        }
-        Log.d("AdivinaQuien-Assign", "sendTo $playerId: $message")
-        // La escritura va en el hilo de red: Android prohíbe
-        // mandar datos por red desde el hilo principal, que es
-        // desde donde se tocan los botones en pantalla.
-        scope.launch {
-            try {
-                MessageFraming.write(output, message)
-            } catch (e: Exception) {
-                Log.e("AdivinaQuien-Assign",
-                    "sendTo falló para $playerId", e)
-            }
-        }
-        return true
-    }
-
-    // Manda un mensaje a todos los clientes conectados.
-    fun broadcast(message: Message) {
-        val outputs = synchronized(clients) { clients.values.toList() }
-        Log.d("AdivinaQuien-Assign",
-            "broadcast a ${outputs.size} clientes: $message")
-        // Igual que sendTo: escribir desde el hilo de red.
-        scope.launch {
-            outputs.forEach { output ->
+            val id = playerId
+            if (id != null) {
+                val name = playerName ?: ""
+                synchronized(clients) {
+                    clients.remove(id)?.queue?.close()
+                    _players.value = _players.value.filter { it.id != id }
+                }
                 try {
-                    MessageFraming.write(output, message)
+                    socket.close()
                 } catch (e: Exception) {
-                    // Ese cliente ya no está; se limpia al desconectarse.
+                    // Ya estaba cerrado.
+                }
+                // Si el servidor se está apagando no se avisa:
+                // la sala entera se cerró, no salió un jugador.
+                if (!stopped) {
+                    broadcast(Message.PlayersUpdate(_players.value))
+                    try {
+                        onPlayerDisconnected?.invoke(id, name)
+                    } catch (e: Exception) {
+                        Log.e("AdivinaQuien", "Error al avisar desconexión", e)
+                    }
+                }
+            } else {
+                try {
+                    socket.close()
+                } catch (e: Exception) {
+                    // Ya estaba cerrado.
                 }
             }
         }
+    }
+
+    // Si el nombre ya está en la sala, lo distingue con un
+    // número: "Erick", "Erick 2", "Erick 3"...
+    // Se llama con el candado de clients puesto.
+    private fun uniqueName(name: String): String {
+        val taken = _players.value.map { it.name }.toSet()
+        if (name !in taken) return name
+        var number = 2
+        while ("$name $number" in taken) number++
+        return "$name $number"
+    }
+
+    // Manda un mensaje a un solo cliente: solo lo encola y su
+    // escritora lo manda en orden. Devuelve false si ese
+    // jugador ya no está conectado.
+    fun sendTo(playerId: String, message: Message): Boolean {
+        val session = synchronized(clients) { clients[playerId] }
+            ?: return false
+        return session.queue.trySend(message).isSuccess
+    }
+
+    // Manda un mensaje a todos los clientes conectados,
+    // encolándolo en la cola de cada uno.
+    fun broadcast(message: Message) {
+        val sessions = synchronized(clients) { clients.values.toList() }
+        sessions.forEach { it.queue.trySend(message) }
     }
 }

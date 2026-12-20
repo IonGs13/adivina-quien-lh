@@ -29,7 +29,13 @@ class NsdHelper(context: Context) {
     }
 
     // El anfitrión anuncia su sala en la red.
-    fun registerRoom(hostName: String, port: Int) {
+    // Si no se puede anunciar, onError recibe un texto simple
+    // para mostrar en pantalla.
+    fun registerRoom(
+        hostName: String,
+        port: Int,
+        onError: (String) -> Unit = {}
+    ) {
         val serviceInfo = NsdServiceInfo().apply {
             serviceName = NAME_PREFIX + hostName
             serviceType = SERVICE_TYPE
@@ -37,16 +43,30 @@ class NsdHelper(context: Context) {
         }
         val listener = object : NsdManager.RegistrationListener {
             override fun onServiceRegistered(info: NsdServiceInfo) {}
-            override fun onRegistrationFailed(info: NsdServiceInfo, errorCode: Int) {}
+            override fun onRegistrationFailed(info: NsdServiceInfo, errorCode: Int) {
+                onError(
+                    "No se pudo anunciar la sala en la WiFi. " +
+                        "Revisa que estés conectado a una red WiFi " +
+                        "e inténtalo otra vez."
+                )
+            }
             override fun onServiceUnregistered(info: NsdServiceInfo) {}
             override fun onUnregistrationFailed(info: NsdServiceInfo, errorCode: Int) {}
         }
         registrationListener = listener
-        nsdManager.registerService(
-            serviceInfo,
-            NsdManager.PROTOCOL_DNS_SD,
-            listener
-        )
+        try {
+            nsdManager.registerService(
+                serviceInfo,
+                NsdManager.PROTOCOL_DNS_SD,
+                listener
+            )
+        } catch (e: Exception) {
+            onError(
+                "No se pudo anunciar la sala en la WiFi. " +
+                    "Revisa que estés conectado a una red WiFi " +
+                    "e inténtalo otra vez."
+            )
+        }
     }
 
     fun unregisterRoom() {
@@ -62,51 +82,89 @@ class NsdHelper(context: Context) {
 
     // Busca salas anunciadas y avisa cada una que encuentra,
     // ya con su dirección y puerto listos para conectar.
-    fun discoverRooms(onRoomFound: (DiscoveredRoom) -> Unit) {
+    // onRoomLost recibe el serviceName de la sala que dejó de
+    // anunciarse, para quitarla de la lista. onError recibe un
+    // texto simple si la búsqueda falla.
+    fun discoverRooms(
+        onRoomFound: (DiscoveredRoom) -> Unit,
+        onRoomLost: (String) -> Unit = {},
+        onError: (String) -> Unit = {}
+    ) {
         val listener = object : NsdManager.DiscoveryListener {
             override fun onDiscoveryStarted(serviceType: String) {}
             override fun onDiscoveryStopped(serviceType: String) {}
-            override fun onStartDiscoveryFailed(serviceType: String, errorCode: Int) {}
+            override fun onStartDiscoveryFailed(serviceType: String, errorCode: Int) {
+                onError(
+                    "No se pudieron buscar salas en la WiFi. " +
+                        "Revisa que estés conectado a la misma red " +
+                        "que el anfitrión e inténtalo otra vez."
+                )
+            }
             override fun onStopDiscoveryFailed(serviceType: String, errorCode: Int) {}
 
             override fun onServiceFound(serviceInfo: NsdServiceInfo) {
                 if (serviceInfo.serviceType.contains(SERVICE_TYPE)) {
-                    resolve(serviceInfo, onRoomFound)
+                    resolve(serviceInfo, onRoomFound, onError)
                 }
             }
 
-            override fun onServiceLost(serviceInfo: NsdServiceInfo) {}
+            override fun onServiceLost(serviceInfo: NsdServiceInfo) {
+                onRoomLost(serviceInfo.serviceName)
+            }
         }
         discoveryListener = listener
-        nsdManager.discoverServices(
-            SERVICE_TYPE,
-            NsdManager.PROTOCOL_DNS_SD,
-            listener
-        )
+        try {
+            nsdManager.discoverServices(
+                SERVICE_TYPE,
+                NsdManager.PROTOCOL_DNS_SD,
+                listener
+            )
+        } catch (e: Exception) {
+            onError(
+                "No se pudieron buscar salas en la WiFi. " +
+                    "Revisa que estés conectado a la misma red " +
+                    "que el anfitrión e inténtalo otra vez."
+            )
+        }
     }
 
     private fun resolve(
         serviceInfo: NsdServiceInfo,
-        onRoomFound: (DiscoveredRoom) -> Unit
+        onRoomFound: (DiscoveredRoom) -> Unit,
+        onError: (String) -> Unit
     ) {
-        nsdManager.resolveService(
-            serviceInfo,
-            object : NsdManager.ResolveListener {
-                override fun onResolveFailed(info: NsdServiceInfo, errorCode: Int) {}
-
-                override fun onServiceResolved(info: NsdServiceInfo) {
-                    val host = info.host?.hostAddress ?: return
-                    onRoomFound(
-                        DiscoveredRoom(
-                            serviceName = info.serviceName,
-                            hostName = info.serviceName.removePrefix(NAME_PREFIX),
-                            host = host,
-                            port = info.port
+        try {
+            nsdManager.resolveService(
+                serviceInfo,
+                object : NsdManager.ResolveListener {
+                    override fun onResolveFailed(info: NsdServiceInfo, errorCode: Int) {
+                        onError(
+                            "Se encontró una sala, pero no se pudo " +
+                                "obtener su dirección. Espera un momento " +
+                                "e inténtalo otra vez."
                         )
-                    )
+                    }
+
+                    override fun onServiceResolved(info: NsdServiceInfo) {
+                        val host = info.host?.hostAddress ?: return
+                        onRoomFound(
+                            DiscoveredRoom(
+                                serviceName = info.serviceName,
+                                hostName = info.serviceName.removePrefix(NAME_PREFIX),
+                                host = host,
+                                port = info.port
+                            )
+                        )
+                    }
                 }
-            }
-        )
+            )
+        } catch (e: Exception) {
+            onError(
+                "Se encontró una sala, pero no se pudo " +
+                    "obtener su dirección. Espera un momento " +
+                    "e inténtalo otra vez."
+            )
+        }
     }
 
     fun stopDiscovery() {
