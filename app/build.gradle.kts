@@ -184,19 +184,7 @@ tasks.named("preBuild") {
 
 
 
-gradle.buildFinished {
-    failure?.let { error ->
-        var causa: Throwable? = error
-        while (causa != null) {
-            println("::error::FALLO " + causa.javaClass.simpleName + ": " + causa.message)
-            causa = causa.cause
-        }
-    }
-}
-tasks.withType<Test>().configureEach {
-    afterTest { desc: org.gradle.api.tasks.testing.TestDescriptor, result: org.gradle.api.tasks.testing.TestResult ->
-        if (result.resultType == org.gradle.api.tasks.testing.TestResult.ResultType.FAILURE) {
-            println("::error::PRUEBA " + desc.className + "." + desc.name + " -> " + result.exception)
-        }
-    }
+
+tasks.configureEach {
+    doFirst { println("::error::TAREA " + name) }
 }
