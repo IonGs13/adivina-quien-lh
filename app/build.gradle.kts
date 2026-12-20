@@ -185,6 +185,3 @@ tasks.named("preBuild") {
 
 
 
-tasks.configureEach {
-    doFirst { println("::error::TAREA " + name) }
-}
