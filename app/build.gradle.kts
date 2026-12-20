@@ -195,3 +195,8 @@ gradle.buildFinished {
         }
     }
 }
+
+logging.addStandardErrorListener { texto ->
+    texto.lineSequence().filter { it.contains("e: ") || it.contains("error:") }
+        .forEach { println("::error::KOTLIN " + it.take(400)) }
+}
