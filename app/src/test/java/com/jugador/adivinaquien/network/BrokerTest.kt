@@ -60,7 +60,7 @@ class BrokerTest {
 
     @Test
     fun `el mensaje del juego va y vuelve por el sobre del broker`() {
-        val message = Message.JoinRoom("Luis", version = 27, password = "x")
+        val message = Message.JoinRoom("Luis", version = 28, password = "x")
         val envelope = brokerEnvelope("host", MessageFraming.encode(message))
         // Así lo reenvía el broker al anfitrión.
         val forwarded = envelope.replaceFirst("\"to\"", "\"from\"")

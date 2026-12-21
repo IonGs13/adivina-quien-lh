@@ -93,8 +93,8 @@ class ProtocolTest {
     }
 
     @Test
-    fun `la version del protocolo es la 27`() {
-        assertEquals(27, PROTOCOL_VERSION)
+    fun `la version del protocolo es la 28`() {
+        assertEquals(28, PROTOCOL_VERSION)
     }
 
     @Test

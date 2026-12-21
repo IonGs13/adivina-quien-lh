@@ -23,7 +23,7 @@ import javax.net.ssl.SSLSocketFactory
 // por ejemplo "wss://adivina-quien-broker.jony.workers.dev".
 // ============================================================
 const val BROKER_URL =
-    "wss://adivina-quien-broker.TU-CUENTA.workers.dev"
+    "wss://adivina-quien-broker.jony-lh.workers.dev"
 
 // Código de sala nuevo, por ejemplo "LH-4821".
 fun newRoomCode(): String {
