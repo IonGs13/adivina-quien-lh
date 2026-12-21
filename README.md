@@ -77,3 +77,4 @@ Sube `versionCode` y `versionName` en `app/build.gradle.kts` y actualiza
 con el mismo número que `versionCode`. Esa constante es la que los
 teléfonos comparan al entrar a una sala para asegurarse de que todos
 tienen la misma versión.
+
