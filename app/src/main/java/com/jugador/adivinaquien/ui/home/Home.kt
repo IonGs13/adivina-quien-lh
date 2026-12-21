@@ -159,8 +159,8 @@ internal fun HomeScreen(
             Spacer(modifier = Modifier.height(16.dp))
             Text(
                 if (onlineMode) {
-                    "Para jugar de lejos, todos deben tener la misma " +
-                        "VPN activada (por ejemplo Tailscale)."
+                    "Para jugar de lejos con código de sala, " +
+                        "desde cualquier WiFi. Sin VPN."
                 } else {
                     "Para jugar con otros teléfonos, todos deben estar " +
                         "conectados a la misma red WiFi."
@@ -214,7 +214,7 @@ internal fun PlayerCountScreen(
                         "simulados en este teléfono."
                 } else if (onlineMode) {
                     "Contándote a ti como anfitrión. Al crear la sala " +
-                        "verás tu IP de VPN y el puerto para compartirlos."
+                        "verás un código para compartir con tu grupo."
                 } else {
                     "Contándote a ti como anfitrión. La sala se " +
                         "completa con esa cantidad de jugadores."

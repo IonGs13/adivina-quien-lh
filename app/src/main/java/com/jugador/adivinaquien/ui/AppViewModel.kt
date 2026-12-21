@@ -48,7 +48,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
     val hostPort = mutableStateOf(0)
     val pendingLocalMode = mutableStateOf(false)
     // Modo elegido en la pestaña principal: false = WiFi Local,
-    // true = Online (VPN + IP). Se conserva en sala y partida
+    // true = Online (broker con código de sala). Se conserva en sala y partida
     // para que las etiquetas digan el modo correcto.
     val onlineMode = mutableStateOf(false)
     val localPlayers = mutableStateOf<List<Player>>(emptyList())

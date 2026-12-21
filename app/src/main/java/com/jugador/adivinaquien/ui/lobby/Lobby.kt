@@ -50,6 +50,7 @@ import com.jugador.adivinaquien.data.models.Player
 import com.jugador.adivinaquien.network.DiscoveredRoom
 import com.jugador.adivinaquien.network.HostServer
 import com.jugador.adivinaquien.network.NsdHelper
+import com.jugador.adivinaquien.network.normalizeRoomCode
 import com.jugador.adivinaquien.network.roomAddresses
 import com.jugador.adivinaquien.network.protocol.ROOM_PORT
 import com.jugador.adivinaquien.ui.components.BotonPrincipal
@@ -86,7 +87,29 @@ internal fun HostLobbyScreen(
 
     val cupo = server?.maxPlayers ?: 2
     val addresses = remember { roomAddresses() }
+    val roomCode by (server?.roomCode
+        ?: kotlinx.coroutines.flow.MutableStateFlow("")).collectAsState()
+    val brokerError by (server?.brokerError
+        ?: kotlinx.coroutines.flow.MutableStateFlow("")).collectAsState()
     val connectionInfo = buildString {
+        if (onlineMode) {
+            when {
+                brokerError.isNotEmpty() -> append(brokerError)
+                roomCode.isNotEmpty() -> {
+                    append("Código de la sala: $roomCode\n")
+                    append(
+                        "Pásaselo a tu grupo por mensaje. Entran " +
+                            "escribiendo el código, estén en la " +
+                            "WiFi que estén."
+                    )
+                }
+                else -> append("Creando tu código de sala…")
+            }
+            if (passwordSet) {
+                append("\nLa sala tiene contraseña: compártela solo con tu grupo.")
+            }
+            return@buildString
+        }
         if (addresses.vpnAddress != null) {
             append("Por VPN (otra red): ${addresses.vpnAddress}")
             if (port > 0) append("  ·  Puerto $port")
@@ -146,6 +169,7 @@ internal fun JoinScreen(
     var rooms by remember { mutableStateOf<List<DiscoveredRoom>>(emptyList()) }
     var nsdError by remember { mutableStateOf("") }
     var manualIp by remember { mutableStateOf("") }
+    var roomCode by remember { mutableStateOf("") }
     var manualPort by remember { mutableStateOf(ROOM_PORT.toString()) }
     var roomPassword by remember { mutableStateOf("") }
     var manualError by remember { mutableStateOf("") }
@@ -235,7 +259,7 @@ internal fun JoinScreen(
             Spacer(modifier = Modifier.height(28.dp))
             }
             Text(
-                "Entrar por IP",
+                if (onlineMode) "Entrar con código" else "Entrar por IP",
                 style = if (onlineMode) {
                     MaterialTheme.typography.headlineMedium
                 } else {
@@ -246,8 +270,9 @@ internal fun JoinScreen(
             Spacer(modifier = Modifier.height(8.dp))
             Text(
                 if (onlineMode) {
-                    "Activa la misma VPN que el anfitrión (por ejemplo " +
-                        "Tailscale) y escribe su IP de VPN y el puerto."
+                    "Escribe el código que te pasó el anfitrión, " +
+                        "por ejemplo LH-4821. Funciona desde " +
+                        "cualquier WiFi, sin VPN."
                 } else {
                     "Para jugar desde otra red con VPN (por ejemplo " +
                         "Tailscale): escribe la IP que muestra la sala " +
@@ -256,6 +281,22 @@ internal fun JoinScreen(
                 color = TextoSuave
             )
             Spacer(modifier = Modifier.height(16.dp))
+            if (onlineMode) {
+                OutlinedTextField(
+                    value = roomCode,
+                    onValueChange = { roomCode = it; manualError = "" },
+                    label = { Text("Código de la sala") },
+                    placeholder = { Text("LH-4821") },
+                    singleLine = true,
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = Dorado,
+                        unfocusedBorderColor = Color(0xFF3A4560)
+                    ),
+                    shape = RoundedCornerShape(16.dp),
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+            } else {
             OutlinedTextField(
                 value = manualIp,
                 onValueChange = { manualIp = it; manualError = "" },
@@ -289,6 +330,7 @@ internal fun JoinScreen(
                 modifier = Modifier.fillMaxWidth()
             )
             Spacer(modifier = Modifier.height(12.dp))
+            }
             OutlinedTextField(
                 value = roomPassword,
                 onValueChange = { roomPassword = it },
@@ -306,24 +348,46 @@ internal fun JoinScreen(
                 Text(manualError, color = Dorado)
             }
             Spacer(modifier = Modifier.height(16.dp))
-            BotonPrincipal("Entrar por IP", color = Esmeralda) {
-                val ip = manualIp.trim()
-                val port = manualPort.trim().toIntOrNull()
-                when {
-                    ip.isEmpty() ->
-                        manualError = "Escribe la IP del anfitrión."
-                    port == null || port !in 1..65535 ->
-                        manualError = "El puerto debe ser un número " +
-                            "entre 1 y 65535."
-                    else -> onRoomSelected(
-                        DiscoveredRoom(
-                            serviceName = "ip-manual",
-                            hostName = "por IP",
-                            host = ip,
-                            port = port
-                        ),
-                        roomPassword.trim()
-                    )
+            BotonPrincipal(
+                if (onlineMode) "Entrar con código" else "Entrar por IP",
+                color = Esmeralda
+            ) {
+                if (onlineMode) {
+                    val code = normalizeRoomCode(roomCode)
+                    if (code == null) {
+                        manualError =
+                            "Escribe el código completo, por " +
+                                "ejemplo LH-4821."
+                    } else {
+                        onRoomSelected(
+                            DiscoveredRoom(
+                                serviceName = "broker",
+                                hostName = code,
+                                host = code,
+                                port = 0
+                            ),
+                            roomPassword.trim()
+                        )
+                    }
+                } else {
+                    val ip = manualIp.trim()
+                    val port = manualPort.trim().toIntOrNull()
+                    when {
+                        ip.isEmpty() ->
+                            manualError = "Escribe la IP del anfitrión."
+                        port == null || port !in 1..65535 ->
+                            manualError = "El puerto debe ser un número " +
+                                "entre 1 y 65535."
+                        else -> onRoomSelected(
+                            DiscoveredRoom(
+                                serviceName = "ip-manual",
+                                hostName = "por IP",
+                                host = ip,
+                                port = port
+                            ),
+                            roomPassword.trim()
+                        )
+                    }
                 }
             }
             Spacer(modifier = Modifier.height(12.dp))

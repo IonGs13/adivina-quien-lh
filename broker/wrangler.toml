@@ -1,0 +1,20 @@
+# Configuración del broker de Adivina Quién LH para Cloudflare.
+# Sin secretos ni tokens aquí: el acceso a la cuenta lo maneja
+# `wrangler login` en la compu (o la conexión del repo en Cloudflare).
+
+name = "adivina-quien-broker"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Una sala = un Durable Object de la clase SalaBroker.
+# El código lo pide como env.ROOMS.
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "SalaBroker"
+
+# new_sqlite_classes es la forma que entra en el plan gratis.
+# Aunque la sala no guarda datos, Cloudflare pide declarar la clase así.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SalaBroker"]

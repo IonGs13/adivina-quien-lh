@@ -397,13 +397,16 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
                 } else {
                     val server = HostServer(
                         maxPlayers = maxPlayers,
-                        roomPassword = roomPassword.trim()
+                        roomPassword = roomPassword.trim(),
+                        brokerMode = onlineMode
                     )
                     val hostName = playerName.ifBlank { "Anfitrión" }
                     val port = server.start(hostName)
                     hostPort = port
-                    nsdHelper.registerRoom(hostName, port) { error ->
-                        lobbyStatus = error
+                    if (!onlineMode) {
+                        nsdHelper.registerRoom(hostName, port) { error ->
+                            lobbyStatus = error
+                        }
                     }
                     hostServer = server
                     isHostMp = true
@@ -579,6 +582,7 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
                             port = room.port,
                             playerName = playerName.ifBlank { "Jugador" },
                             password = password,
+                            brokerCode = if (onlineMode) room.host else "",
                             onMessage = { message ->
                                 when (message) {
                                     is Message.RoomJoined -> {

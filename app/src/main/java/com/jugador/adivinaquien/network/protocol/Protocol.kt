@@ -4,7 +4,7 @@ package com.jugador.adivinaquien.network.protocol
 // asegurarse de que todos tienen la misma versión de la aplicación.
 // Debe coincidir con versionCode en app/build.gradle.kts: al publicar
 // una versión nueva se actualizan los dos números a la vez.
-const val PROTOCOL_VERSION = 26
+const val PROTOCOL_VERSION = 27
 
 // Puerto fijo de la sala: así, para entrar por IP (por ejemplo
 // con una VPN como Tailscale), basta escribir la IP del

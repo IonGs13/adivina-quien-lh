@@ -22,6 +22,10 @@ class ClientConnection {
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
     private var socket: Socket? = null
 
+    // En modo broker (Online con código): la conexión
+    // WebSocket con el servidor que pasa los mensajes.
+    private var brokerSocket: BrokerSocket? = null
+
     // Cola de envío: una sola corrutina escritora saca los
     // mensajes y los escribe en orden, así dos mensajes nunca
     // se cruzan ni llegan al revés.
@@ -42,9 +46,16 @@ class ClientConnection {
         port: Int,
         playerName: String,
         password: String = "",
+        // Si trae código (LH-4821), la sala es Online por
+        // broker y host/port se ignoran.
+        brokerCode: String = "",
         onMessage: (Message) -> Unit,
         onDisconnected: () -> Unit
     ) {
+        if (brokerCode.isNotEmpty()) {
+            connectBroker(brokerCode, playerName, password, onMessage, onDisconnected)
+            return
+        }
         withContext(Dispatchers.IO) {
             val newSocket = Socket()
             try {
@@ -116,9 +127,113 @@ class ClientConnection {
         queue.trySend(message)
     }
 
+    // Entrar a una sala Online con código, por el broker.
+    // El juego es el mismo: solo cambia el transporte.
+    private suspend fun connectBroker(
+        code: String,
+        playerName: String,
+        password: String,
+        onMessage: (Message) -> Unit,
+        onDisconnected: () -> Unit
+    ) {
+        val broker = BrokerSocket("$BROKER_URL/room/$code?role=guest")
+        brokerSocket = broker
+        var welcomed = false
+        // La escritora: manda en orden lo que se encole.
+        scope.launch {
+            for (message in queue) {
+                val sent = broker.sendText(
+                    brokerEnvelope("host", MessageFraming.encode(message))
+                )
+                if (!sent) break
+            }
+            broker.close()
+        }
+        scope.launch {
+            try {
+                broker.connect(
+                    onText = { text ->
+                        when (val event = parseBrokerEvent(text)) {
+                            is BrokerEvent.Welcome -> {
+                                welcomed = true
+                                // El JoinRoom va primero, directo,
+                                // antes que cualquier otro mensaje.
+                                broker.sendText(
+                                    brokerEnvelope(
+                                        "host",
+                                        MessageFraming.encode(
+                                            Message.JoinRoom(
+                                                playerName,
+                                                version = PROTOCOL_VERSION,
+                                                password = password
+                                            )
+                                        )
+                                    )
+                                )
+                            }
+                            is BrokerEvent.GameData -> scope.launch {
+                                withContext(Dispatchers.Main) {
+                                    onMessage(
+                                        MessageFraming.decode(event.data)
+                                    )
+                                }
+                            }
+                            is BrokerEvent.BrokerError -> scope.launch {
+                                withContext(Dispatchers.Main) {
+                                    onMessage(
+                                        Message.ErrorMessage(event.text)
+                                    )
+                                }
+                            }
+                            is BrokerEvent.HostLeft -> broker.close()
+                            else -> {}
+                        }
+                    },
+                    onClosed = {
+                        if (!closedByUser &&
+                            disconnectedNotified.compareAndSet(false, true)
+                        ) {
+                            scope.launch {
+                                withContext(Dispatchers.Main) {
+                                    if (!welcomed) {
+                                        onMessage(
+                                            Message.ErrorMessage(
+                                                "No se pudo conectar al " +
+                                                    "servidor online. " +
+                                                    "Revisa tu internet " +
+                                                    "y el código."
+                                            )
+                                        )
+                                    }
+                                    onDisconnected()
+                                }
+                            }
+                        }
+                    }
+                )
+            } catch (e: Exception) {
+                if (!closedByUser &&
+                    disconnectedNotified.compareAndSet(false, true)
+                ) {
+                    withContext(Dispatchers.Main) {
+                        onMessage(
+                            Message.ErrorMessage(
+                                "No se pudo conectar al servidor " +
+                                    "online. Revisa tu internet y " +
+                                    "el código."
+                            )
+                        )
+                        onDisconnected()
+                    }
+                }
+            }
+        }
+    }
+
     fun close() {
         closedByUser = true
         queue.close()
+        brokerSocket?.close()
         try {
             socket?.close()
         } catch (e: Exception) {

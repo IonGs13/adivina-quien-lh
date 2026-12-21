@@ -174,9 +174,22 @@ object MessageFraming {
         ignoreUnknownKeys = true
     }
 
+    // Mensaje a texto JSON y de vuelta, para el broker online
+    // (por WebSocket van textos, sin tamaño por delante).
+    fun encode(message: Message): String =
+        json.encodeToString(Message.serializer(), message)
+
+    fun decode(text: String): Message = try {
+        json.decodeFromString(Message.serializer(), text)
+    } catch (e: Exception) {
+        Message.ErrorMessage(
+            "Hay una versión distinta de la aplicación en la sala. " +
+                "Actualicen todos a la misma versión."
+        )
+    }
+
     fun write(output: DataOutputStream, message: Message) {
-        val bytes = json.encodeToString(Message.serializer(), message)
-            .toByteArray(Charsets.UTF_8)
+        val bytes = encode(message).toByteArray(Charsets.UTF_8)
         synchronized(output) {
             output.writeInt(bytes.size)
             output.write(bytes)
@@ -194,17 +207,6 @@ object MessageFraming {
         if (size <= 0 || size > 1_000_000) return null
         val bytes = ByteArray(size)
         input.readFully(bytes)
-        return try {
-            json.decodeFromString(
-                Message.serializer(),
-                String(bytes, Charsets.UTF_8)
-            )
-        } catch (e: Exception) {
-            // Mensaje de una versión distinta de la aplicación.
-            Message.ErrorMessage(
-                "Hay una versión distinta de la aplicación en la sala. " +
-                    "Actualicen todos a la misma versión."
-            )
-        }
+        return decode(String(bytes, Charsets.UTF_8))
     }
 }

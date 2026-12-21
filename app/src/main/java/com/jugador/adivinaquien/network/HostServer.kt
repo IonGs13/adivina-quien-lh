@@ -26,22 +26,38 @@ import java.util.UUID
 class HostServer(
     val maxPlayers: Int = 6,
     // Contraseña opcional de la sala. Vacía = sin contraseña.
-    val roomPassword: String = ""
+    val roomPassword: String = "",
+    // true = sala Online por broker con código (sin WiFi ni
+    // VPN). false = sala WiFi Local de siempre.
+    val brokerMode: Boolean = false
 ) {
 
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
     private var serverSocket: ServerSocket? = null
 
-    // Conexión de un cliente: su socket y su cola de envío.
-    // Cada cliente tiene una sola corrutina escritora que saca
-    // los mensajes de la cola y los escribe en orden, así dos
-    // mensajes nunca se cruzan ni llegan al revés.
+    // Conexión de un cliente: cómo mandarle mensajes, cómo
+    // cerrarla y su cola de envío. Cada cliente tiene una sola
+    // corrutina escritora que saca los mensajes de la cola y
+    // los manda en orden, así dos mensajes nunca se cruzan ni
+    // llegan al revés. Sirve igual por WiFi (socket) que por
+    // broker (WebSocket): solo cambia el transporte.
     private class ClientSession(
-        val socket: Socket,
-        val output: DataOutputStream
+        val sendRaw: (Message) -> Boolean,
+        val closeRaw: () -> Unit
     ) {
         val queue = Channel<Message>(Channel.UNLIMITED)
     }
+
+    // En modo broker: la conexión con el servidor y el código
+    // de la sala que se muestra para compartir.
+    private var brokerSocket: BrokerSocket? = null
+    private val _roomCode = MutableStateFlow("")
+    val roomCode: StateFlow<String> = _roomCode
+    private val _brokerError = MutableStateFlow("")
+    val brokerError: StateFlow<String> = _brokerError
+    // Id de conexión del broker -> id de jugador ya registrado.
+    private val brokerPeers = mutableMapOf<String, String>()
+    private var brokerAttempts = 0
 
     // Conexiones abiertas, por identificador de jugador.
     private val clients = mutableMapOf<String, ClientSession>()
@@ -71,6 +87,13 @@ class HostServer(
     // Arranca el servidor y devuelve el puerto que quedó abierto.
     // El anfitrión se agrega como primer jugador.
     fun start(hostName: String): Int {
+        if (brokerMode) {
+            _players.value = listOf(
+                Player(id = "host", name = hostName, isHost = true)
+            )
+            connectBroker()
+            return 0
+        }
         // Puerto fijo para poder entrar solo con la IP; si está
         // ocupado, se usa uno libre y la pantalla del anfitrión
         // muestra el puerto que quedó.
@@ -108,12 +131,9 @@ class HostServer(
         val sessions = synchronized(clients) { clients.values.toList() }
         sessions.forEach { session ->
             session.queue.close()
-            try {
-                session.socket.close()
-            } catch (e: Exception) {
-                // Ya estaba cerrado.
-            }
+            session.closeRaw()
         }
+        brokerSocket?.close()
         scope.cancel()
     }
 
@@ -121,146 +141,255 @@ class HostServer(
     // de onPlayerDisconnected corren solos al cerrarse el socket.
     fun disconnectClient(playerId: String) {
         val session = synchronized(clients) { clients[playerId] } ?: return
-        try {
-            session.socket.close()
-        } catch (e: Exception) {
-            // Ya estaba cerrado.
-        }
+        session.closeRaw()
     }
 
-    // Atiende a un cliente: espera su JoinRoom, lo agrega a la
-    // sala y avisa a todos de la lista actualizada.
+    // Atiende a un cliente WiFi: espera su JoinRoom, lo
+    // registra y queda escuchando sus mensajes del juego.
     private fun handleClient(socket: Socket) {
         var playerId: String? = null
-        var playerName: String? = null
         try {
             val input = DataInputStream(socket.getInputStream())
             val output = DataOutputStream(socket.getOutputStream())
-
             val first = MessageFraming.read(input)
             if (first !is Message.JoinRoom) {
                 socket.close()
                 return
             }
-            if (first.version != PROTOCOL_VERSION) {
-                MessageFraming.write(
-                    output,
-                    Message.ErrorMessage(
-                        "Tu aplicación está en una versión distinta. " +
-                            "Actualízala para poder jugar."
-                    )
-                )
-                socket.close()
-                return
-            }
-
-            if (!roomPasswordMatches(roomPassword, first.password)) {
-                MessageFraming.write(
-                    output,
-                    Message.ErrorMessage(
-                        "Contraseña incorrecta. Revisa la contraseña " +
-                            "de la sala e inténtalo otra vez."
-                    )
-                )
-                socket.close()
-                return
-            }
-
-            // Registrar al cliente: revisar sala abierta y cupo,
-            // distinguir el nombre si se repite y guardar la
-            // sesión, todo junto para que dos entradas al mismo
-            // tiempo no se pisen.
-            val session = ClientSession(socket, output)
-            var rejection: String? = null
-            synchronized(clients) {
-                when {
-                    !roomOpen -> rejection =
-                        "La partida ya empezó. Espera a que vuelvan a la sala."
-                    _players.value.size >= maxPlayers -> rejection =
-                        "La sala ya está completa ($maxPlayers jugadores)."
-                    else -> {
-                        val id = UUID.randomUUID().toString()
-                        val name = uniqueName(first.playerName)
-                        playerId = id
-                        playerName = name
-                        clients[id] = session
-                        _players.value = _players.value +
-                            Player(id = id, name = name, isHost = false)
-                    }
-                }
-            }
-            val reason = rejection
-            if (reason != null) {
-                MessageFraming.write(output, Message.ErrorMessage(reason))
-                socket.close()
-                return
-            }
-            val id = playerId ?: return
-
-            // La escritora de este cliente: escribe en orden
-            // todo lo que se encole para él.
-            scope.launch {
-                for (message in session.queue) {
+            playerId = registerClient(
+                first,
+                sendRaw = { message ->
                     try {
-                        MessageFraming.write(session.output, message)
+                        MessageFraming.write(output, message)
+                        true
                     } catch (e: Exception) {
-                        Log.e("AdivinaQuien", "No se pudo enviar a $id", e)
-                        break
+                        false
+                    }
+                },
+                closeRaw = {
+                    try {
+                        socket.close()
+                    } catch (e: Exception) {
+                        // Ya estaba cerrado.
                     }
                 }
-                // Si la escritura falló, cerrar el socket para que
-                // corra la limpieza y el aviso de desconexión.
-                try {
-                    socket.close()
-                } catch (e: Exception) {
-                    // Ya estaba cerrado.
-                }
-            }
-
-            // RoomJoined va primero en su cola y PlayersUpdate
-            // después: el orden se conserva.
-            session.queue.trySend(
-                Message.RoomJoined(playerId = id, players = _players.value)
             )
-            broadcast(Message.PlayersUpdate(_players.value))
-
-            // Queda escuchando los mensajes del juego de este cliente.
+            if (playerId == null) {
+                socket.close()
+                return
+            }
             while (true) {
                 val message = MessageFraming.read(input) ?: break
-                onClientMessage?.invoke(id, message)
+                onClientMessage?.invoke(playerId, message)
             }
         } catch (e: Exception) {
             // El cliente se desconectó o hubo un error de red.
         } finally {
-            val id = playerId
-            if (id != null) {
-                val name = playerName ?: ""
-                synchronized(clients) {
-                    clients.remove(id)?.queue?.close()
-                    _players.value = _players.value.filter { it.id != id }
-                }
-                try {
-                    socket.close()
-                } catch (e: Exception) {
-                    // Ya estaba cerrado.
-                }
-                // Si el servidor se está apagando no se avisa:
-                // la sala entera se cerró, no salió un jugador.
-                if (!stopped) {
-                    broadcast(Message.PlayersUpdate(_players.value))
-                    try {
-                        onPlayerDisconnected?.invoke(id, name)
-                    } catch (e: Exception) {
-                        Log.e("AdivinaQuien", "Error al avisar desconexión", e)
-                    }
-                }
-            } else {
-                try {
-                    socket.close()
-                } catch (e: Exception) {
-                    // Ya estaba cerrado.
+            playerId?.let { unregisterClient(it) }
+            try {
+                socket.close()
+            } catch (e: Exception) {
+                // Ya estaba cerrado.
+            }
+        }
+    }
+
+    // Registra a un cliente que pidió entrar, venga por WiFi
+    // o por broker: revisa versión, contraseña, sala abierta
+    // y cupo; si todo bien lo agrega, le manda RoomJoined y
+    // avisa a todos. Devuelve su id, o null si fue rechazado
+    // (ya se le mandó el motivo).
+    private fun registerClient(
+        first: Message.JoinRoom,
+        sendRaw: (Message) -> Boolean,
+        closeRaw: () -> Unit
+    ): String? {
+        if (first.version != PROTOCOL_VERSION) {
+            sendRaw(
+                Message.ErrorMessage(
+                    "Tu aplicación está en una versión distinta. " +
+                        "Actualízala para poder jugar."
+                )
+            )
+            return null
+        }
+        if (!roomPasswordMatches(roomPassword, first.password)) {
+            sendRaw(
+                Message.ErrorMessage(
+                    "Contraseña incorrecta. Revisa la contraseña " +
+                        "de la sala e inténtalo otra vez."
+                )
+            )
+            return null
+        }
+        val session = ClientSession(sendRaw, closeRaw)
+        var playerId: String? = null
+        var rejection: String? = null
+        synchronized(clients) {
+            when {
+                !roomOpen -> rejection =
+                    "La partida ya empezó. Espera a que vuelvan a la sala."
+                _players.value.size >= maxPlayers -> rejection =
+                    "La sala ya está completa ($maxPlayers jugadores)."
+                else -> {
+                    val id = UUID.randomUUID().toString()
+                    val name = uniqueName(first.playerName)
+                    playerId = id
+                    clients[id] = session
+                    _players.value = _players.value +
+                        Player(id = id, name = name, isHost = false)
                 }
             }
+        }
+        val reason = rejection
+        if (reason != null) {
+            sendRaw(Message.ErrorMessage(reason))
+            return null
+        }
+        val id = playerId ?: return null
+
+        // La escritora de este cliente: manda en orden todo
+        // lo que se encole para él.
+        scope.launch {
+            for (message in session.queue) {
+                if (!session.sendRaw(message)) {
+                    Log.e("AdivinaQuien", "No se pudo enviar a $id")
+                    break
+                }
+            }
+            // Si el envío falló, cerrar para que corra la
+            // limpieza y el aviso de desconexión.
+            session.closeRaw()
+        }
+
+        // RoomJoined va primero en su cola y PlayersUpdate
+        // después: el orden se conserva.
+        session.queue.trySend(
+            Message.RoomJoined(playerId = id, players = _players.value)
+        )
+        broadcast(Message.PlayersUpdate(_players.value))
+        return id
+    }
+
+    // Quita a un jugador de la sala y avisa a los demás.
+    private fun unregisterClient(playerId: String) {
+        val name = synchronized(clients) {
+            val player = _players.value.firstOrNull { it.id == playerId }
+            clients.remove(playerId)?.queue?.close()
+            _players.value = _players.value.filter { it.id != playerId }
+            player?.name
+        } ?: return
+        // Si el servidor se está apagando no se avisa: la sala
+        // entera se cerró, no salió un jugador.
+        if (!stopped) {
+            broadcast(Message.PlayersUpdate(_players.value))
+            try {
+                onPlayerDisconnected?.invoke(playerId, name)
+            } catch (e: Exception) {
+                Log.e("AdivinaQuien", "Error al avisar desconexión", e)
+            }
+        }
+    }
+
+    // --- Sala Online por broker con código ---
+
+    // Se conecta al broker reclamando un código de sala. Si
+    // el código ya está en uso, prueba con otro solo.
+    private fun connectBroker() {
+        val code = newRoomCode()
+        val socket = BrokerSocket("$BROKER_URL/room/$code?role=host")
+        brokerSocket = socket
+        scope.launch {
+            try {
+                socket.connect(
+                    onText = { text ->
+                        when (val event = parseBrokerEvent(text)) {
+                            is BrokerEvent.Welcome -> {
+                                brokerAttempts = 0
+                                _brokerError.value = ""
+                                _roomCode.value = code
+                            }
+                            is BrokerEvent.BrokerError -> {
+                                if (event.code == "code_taken" &&
+                                    brokerAttempts < 5 && !stopped
+                                ) {
+                                    brokerAttempts++
+                                    socket.close()
+                                    connectBroker()
+                                } else {
+                                    _brokerError.value = event.text
+                                }
+                            }
+                            is BrokerEvent.GameData ->
+                                handleBrokerMessage(event, socket)
+                            is BrokerEvent.PeerLeft -> {
+                                val id = synchronized(brokerPeers) {
+                                    brokerPeers.remove(event.id)
+                                }
+                                if (id != null) unregisterClient(id)
+                            }
+                            else -> {}
+                        }
+                    },
+                    onClosed = {
+                        if (!stopped && _roomCode.value == code) {
+                            _brokerError.value =
+                                "Se cortó la conexión con el servidor " +
+                                    "online. Cierra la sala y créala " +
+                                    "otra vez."
+                        }
+                    }
+                )
+            } catch (e: Exception) {
+                if (!stopped) {
+                    _brokerError.value =
+                        "No se pudo conectar al servidor online. " +
+                            "Revisa tu internet e inténtalo otra vez."
+                }
+            }
+        }
+    }
+
+    // Mensaje de un invitado que llegó por el broker: el
+    // primero debe ser su JoinRoom; los demás son del juego.
+    private fun handleBrokerMessage(
+        event: BrokerEvent.GameData,
+        socket: BrokerSocket
+    ) {
+        val message = MessageFraming.decode(event.data)
+        val knownId = synchronized(brokerPeers) { brokerPeers[event.from] }
+        if (knownId != null) {
+            onClientMessage?.invoke(knownId, message)
+            return
+        }
+        if (message !is Message.JoinRoom) return
+        val id = registerClient(
+            message,
+            sendRaw = { outgoing ->
+                socket.sendText(
+                    brokerEnvelope(
+                        event.from,
+                        MessageFraming.encode(outgoing)
+                    )
+                )
+            },
+            closeRaw = {
+                // Pedir al broker que desconecte a ese invitado.
+                socket.sendText(
+                    "{\"broker\":\"kick\",\"to\":\"${event.from}\"}"
+                )
+                val playerId = synchronized(brokerPeers) {
+                    brokerPeers.remove(event.from)
+                }
+                if (playerId != null) unregisterClient(playerId)
+            }
+        )
+        if (id != null) {
+            synchronized(brokerPeers) { brokerPeers[event.from] = id }
+        } else {
+            socket.sendText(
+                "{\"broker\":\"kick\",\"to\":\"${event.from}\"}"
+            )
         }
     }
 
