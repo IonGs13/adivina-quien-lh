@@ -68,12 +68,8 @@ class CategoriesDataTest {
                 )
                 assertEquals(
                     "La ruta de imagen de ${character.id} no coincide",
-                    "categories/${category.folder}/${character.id}.webp",
+                    "categories/${category.folder}/${character.id}.webp.b64",
                     character.imagePath
-                )
-                assertTrue(
-                    "Falta la dirección de imagen de ${character.id}",
-                    character.imageUrl?.startsWith("https://") == true
                 )
                 assertTrue(
                     "El punto focal de ${character.id} debe estar entre 0 y 1",
@@ -100,6 +96,46 @@ class CategoriesDataTest {
         assertEquals(
             "Toda carpeta en assets/categories debe estar en categories.json",
             listed, onDisk
+        )
+    }
+
+    @Test
+    fun `las 120 imagenes van dentro de la app y son webp validos`() {
+        val dir = categoriesDir()
+        val assetsDir = dir.parentFile
+        val referenciadas = mutableSetOf<String>()
+        loadCategories(dir).forEach { category ->
+            loadCharacters(dir, category).forEach { character ->
+                referenciadas.add(character.imagePath)
+                val archivo = File(assetsDir, character.imagePath)
+                assertTrue(
+                    "Falta la imagen de ${character.id}: ${character.imagePath}",
+                    archivo.isFile && archivo.length() > 0
+                )
+                val bytes = java.util.Base64.getMimeDecoder()
+                    .decode(archivo.readText())
+                assertTrue(
+                    "La imagen de ${character.id} es demasiado chica o grande",
+                    bytes.size in 1_000..200_000
+                )
+                assertEquals(
+                    "La imagen de ${character.id} no es WebP (RIFF)",
+                    "RIFF", String(bytes, 0, 4, Charsets.US_ASCII)
+                )
+                assertEquals(
+                    "La imagen de ${character.id} no es WebP (WEBP)",
+                    "WEBP", String(bytes, 8, 4, Charsets.US_ASCII)
+                )
+            }
+        }
+        assertEquals("Deben ser 120 imágenes", 120, referenciadas.size)
+        val enDisco = dir.walkTopDown()
+            .filter { it.name.endsWith(".webp.b64") }
+            .map { "categories/" + it.relativeTo(dir).path.replace("\\", "/") }
+            .toSet()
+        assertEquals(
+            "No deben sobrar ni faltar imágenes en disco",
+            referenciadas, enDisco
         )
     }
 }

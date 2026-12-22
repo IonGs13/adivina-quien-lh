@@ -1,5 +1,3 @@
-// Recompilar tras el límite de descargas de Maven.
-import java.net.URI
 
 plugins {
     id("com.android.application")
@@ -22,8 +20,8 @@ android {
         applicationId = "com.jugador.adivinaquien"
         minSdk = 24
         targetSdk = 34
-        versionCode = 31
-        versionName = "3.1"
+        versionCode = 32
+        versionName = "3.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -100,86 +98,57 @@ dependencies {
     testImplementation("junit:junit:4.13.2")
 }
 
-// Descarga las imágenes de los personajes desde las direcciones
-// guardadas en los characters.json, solo las que falten, y las
-// convierte a webp ligero de máximo 480x480 si ImageMagick está.
-// Así las imágenes van dentro de la aplicación sin guardar
-// archivos binarios en el repositorio.
-val descargarImagenes by tasks.registering {
+// Las imágenes de los personajes van guardadas dentro de la
+// aplicación como texto base64 (.webp.b64 en assets), igual que
+// las fuentes. Al compilar NO se descarga nada: esta tarea solo
+// verifica, sin red, que cada imagen referenciada en los
+// characters.json existe, decodifica y es un WebP real. Si falta
+// alguna o está corrupta, la compilación FALLA aquí, en vez de
+// publicar un APK con tarjetas sin imagen. Ver IMAGENES.md.
+val verificarImagenesEmbebidas by tasks.registering {
     doLast {
         val assetsDir = file("src/main/assets")
         val categoriesDir = File(assetsDir, "categories")
         val pathRegex = Regex("\"imagePath\"\\s*:\\s*\"([^\"]+)\"")
-        val urlRegex = Regex("\"imageUrl\"\\s*:\\s*\"([^\"]+)\"")
+        val problemas = mutableListOf<String>()
+        var total = 0
         categoriesDir.walkTopDown()
             .filter { it.name == "characters.json" }
             .forEach { jsonFile ->
-                val text = jsonFile.readText()
-                val paths = pathRegex.findAll(text).map { it.groupValues[1] }.toList()
-                val urls = urlRegex.findAll(text).map { it.groupValues[1] }.toList()
-                paths.zip(urls).forEach { (path, url) ->
-                    val target = File(assetsDir, path)
-                    if (!target.exists() || target.length() == 0L) {
-                        var downloaded = false
-                        for (attempt in 1..2) {
-                            try {
-                                target.parentFile.mkdirs()
-                                val temporal = File(target.parentFile, target.name + ".tmp")
-                                val connection = URI(url).toURL().openConnection()
-                                connection.setRequestProperty(
-                                    "User-Agent",
-                                    "AdivinaQuien/0.8 (proyecto personal)"
-                                )
-                                connection.setConnectTimeout(15000)
-                                connection.setReadTimeout(30000)
-                                connection.getInputStream().use { input ->
-                                    temporal.outputStream().use { output ->
-                                        input.copyTo(output)
-                                    }
-                                }
-                                // Convertir a webp real y ligero; si no
-                                // se puede, se guarda tal cual llegó.
-                                var convertido = false
-                                try {
-                                    val proceso = ProcessBuilder(
-                                        "convert",
-                                        temporal.absolutePath + "[0]",
-                                        "-resize", "480x480>",
-                                        "-strip", "-quality", "80",
-                                        target.absolutePath
-                                    ).redirectErrorStream(true).start()
-                                    proceso.inputStream.readBytes()
-                                    convertido = proceso.waitFor() == 0 &&
-                                        target.exists() && target.length() > 0L
-                                } catch (e: Exception) {
-                                    convertido = false
-                                }
-                                if (!convertido) {
-                                    temporal.copyTo(target, overwrite = true)
-                                }
-                                temporal.delete()
-                                downloaded = target.length() > 0L
-                                if (downloaded) break
-                            } catch (e: Exception) {
-                                println("Intento $attempt falló para $path: ${e.message}")
-                                target.delete()
-                                Thread.sleep(3000L * attempt)
+                pathRegex.findAll(jsonFile.readText()).forEach { match ->
+                    val path = match.groupValues[1]
+                    total++
+                    val archivo = File(assetsDir, path)
+                    if (!archivo.exists() || archivo.length() == 0L) {
+                        problemas.add("Falta la imagen: $path")
+                    } else {
+                        try {
+                            val bytes = java.util.Base64.getMimeDecoder()
+                                .decode(archivo.readText())
+                            val esWebp = bytes.size > 12 &&
+                                String(bytes, 0, 4, Charsets.US_ASCII) == "RIFF" &&
+                                String(bytes, 8, 4, Charsets.US_ASCII) == "WEBP"
+                            if (!esWebp) {
+                                problemas.add("No es un WebP válido: $path")
                             }
+                        } catch (e: Exception) {
+                            problemas.add("Base64 corrupto en $path: ${e.message}")
                         }
-                        if (downloaded) {
-                            println("Imagen descargada: $path")
-                        } else {
-                            println("No se pudo descargar: $path")
-                        }
-                        Thread.sleep(100)
                     }
                 }
             }
+        if (problemas.isNotEmpty()) {
+            throw GradleException(
+                "Imágenes embebidas con problema:\n" +
+                    problemas.joinToString("\n")
+            )
+        }
+        println("Imágenes embebidas verificadas: $total")
     }
 }
 
 tasks.named("preBuild") {
-    dependsOn(descargarImagenes)
+    dependsOn(verificarImagenesEmbebidas)
 }
 
 

@@ -2,174 +2,161 @@
   {
     "id": "spider_man",
     "name": "Spider-Man",
-    "imagePath": "categories/heroes/spider_man.webp",
+    "imagePath": "categories/heroes/spider_man.webp.b64",
     "category": "heroes",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/2/21/Web_of_Spider-Man_Vol_1_129-1.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.3
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "iron_man",
     "name": "Iron Man",
-    "imagePath": "categories/heroes/iron_man.webp",
+    "imagePath": "categories/heroes/iron_man.webp.b64",
     "category": "heroes",
-    "imageUrl": "https://images.fineartamerica.com/images/artworkimages/medium/3/11-iron-man-tim-hill.jpg",
-    "focalY": 0.35,
+    "focalY": 0.5,
     "focalX": 0.5
   },
   {
     "id": "capitan_america",
     "name": "Capitán América",
-    "imagePath": "categories/heroes/capitan_america.webp",
+    "imagePath": "categories/heroes/capitan_america.webp.b64",
     "category": "heroes",
-    "imageUrl": "https://i.pinimg.com/736x/8a/70/8c/8a708c7c119761d38d123cc368f75d7a.jpg",
-    "focalY": 0.25,
+    "focalY": 0.5,
     "focalX": 0.5
   },
   {
     "id": "thor",
     "name": "Thor",
-    "imagePath": "categories/heroes/thor.webp",
+    "imagePath": "categories/heroes/thor.webp.b64",
     "category": "heroes",
-    "imageUrl": "https://assets.mycast.io/actor_images/actor-thor-marvel-1071615_large.jpg",
-    "focalY": 0.35,
+    "focalY": 0.5,
     "focalX": 0.5
   },
   {
     "id": "hulk",
     "name": "Hulk",
-    "imagePath": "categories/heroes/hulk.webp",
+    "imagePath": "categories/heroes/hulk.webp.b64",
     "category": "heroes",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/a/aa/Hulk_%28circa_2019%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.1
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "black_widow",
     "name": "Black Widow",
-    "imagePath": "categories/heroes/black_widow.webp",
+    "imagePath": "categories/heroes/black_widow.webp.b64",
     "category": "heroes",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/f6/Scarlett_Johansson_as_Black_Widow.jpg",
-    "focalY": 0.25
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "doctor_strange",
     "name": "Doctor Strange",
-    "imagePath": "categories/heroes/doctor_strange.webp",
+    "imagePath": "categories/heroes/doctor_strange.webp.b64",
     "category": "heroes",
-    "imageUrl": "https://img00.deviantart.net/88a6/i/2016/362/8/f/doctor_strange___fan_art_by_andromedadualitas-dat3ogz.png",
-    "focalY": 0.3,
+    "focalY": 0.5,
     "focalX": 0.5
   },
   {
     "id": "black_panther",
     "name": "Black Panther",
-    "imagePath": "categories/heroes/black_panther.webp",
+    "imagePath": "categories/heroes/black_panther.webp.b64",
     "category": "heroes",
-    "imageUrl": "https://i.pinimg.com/originals/8e/0b/cc/8e0bcc6a719d5f7f68554da7a43b35de.jpg",
-    "focalY": 0.25,
+    "focalY": 0.5,
     "focalX": 0.5
   },
   {
     "id": "capitana_marvel",
     "name": "Capitana Marvel",
-    "imagePath": "categories/heroes/capitana_marvel.webp",
+    "imagePath": "categories/heroes/capitana_marvel.webp.b64",
     "category": "heroes",
-    "imageUrl": "https://mastodon.electric-goat.net/media_proxy/110624009285425373/original",
-    "focalY": 0.25,
+    "focalY": 0.5,
     "focalX": 0.5
   },
   {
     "id": "deadpool",
     "name": "Deadpool",
-    "imagePath": "categories/heroes/deadpool.webp",
+    "imagePath": "categories/heroes/deadpool.webp.b64",
     "category": "heroes",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/c/ca/Deadpool.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "focalY": 0.25
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "wolverine",
     "name": "Wolverine",
-    "imagePath": "categories/heroes/wolverine.webp",
+    "imagePath": "categories/heroes/wolverine.webp.b64",
     "category": "heroes",
-    "imageUrl": "https://cdn.prompthero.com/31r4hdinhhpg2o2l7ygzjio67v4t",
-    "focalY": 0.3,
+    "focalY": 0.5,
     "focalX": 0.5
   },
   {
     "id": "batman",
     "name": "Batman",
-    "imagePath": "categories/heroes/batman.webp",
+    "imagePath": "categories/heroes/batman.webp.b64",
     "category": "heroes",
-    "imageUrl": "https://i.pinimg.com/originals/62/8d/ae/628daee97f14cf346bb29ed289db2354.jpg",
-    "focalY": 0.3,
+    "focalY": 0.5,
     "focalX": 0.5
   },
   {
     "id": "superman",
     "name": "Superman",
-    "imagePath": "categories/heroes/superman.webp",
+    "imagePath": "categories/heroes/superman.webp.b64",
     "category": "heroes",
-    "imageUrl": "https://artfiles.alphacoders.com/151/151155.jpg",
-    "focalY": 0.3,
+    "focalY": 0.5,
     "focalX": 0.5
   },
   {
     "id": "wonder_woman",
     "name": "Wonder Woman",
-    "imagePath": "categories/heroes/wonder_woman.webp",
+    "imagePath": "categories/heroes/wonder_woman.webp.b64",
     "category": "heroes",
-    "imageUrl": "https://images-ng.pixai.art/gi/orig/f420bdfd-fc2c-4825-b413-654e272f6157",
-    "focalY": 0.25,
+    "focalY": 0.5,
     "focalX": 0.5
   },
   {
     "id": "flash",
     "name": "Flash",
-    "imagePath": "categories/heroes/flash.webp",
+    "imagePath": "categories/heroes/flash.webp.b64",
     "category": "heroes",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/b/b7/Flash_%28Barry_Allen%29.png",
-    "focalY": 0.1
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "aquaman",
     "name": "Aquaman",
-    "imagePath": "categories/heroes/aquaman.webp",
+    "imagePath": "categories/heroes/aquaman.webp.b64",
     "category": "heroes",
-    "imageUrl": "https://i.pinimg.com/originals/59/f7/21/59f721ac735ae17d1c93dc6bd56f7bde.jpg",
-    "focalY": 0.35,
-    "focalX": 0.55
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "linterna_verde",
     "name": "Linterna Verde",
-    "imagePath": "categories/heroes/linterna_verde.webp",
+    "imagePath": "categories/heroes/linterna_verde.webp.b64",
     "category": "heroes",
-    "imageUrl": "https://image-cdn.flowgpt.com/generated_images/6d19c987-f746-43f8-9980-961cbae21f8f.png",
-    "focalY": 0.3,
-    "focalX": 0.45
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "joker",
     "name": "Joker",
-    "imagePath": "categories/heroes/joker.webp",
+    "imagePath": "categories/heroes/joker.webp.b64",
     "category": "heroes",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/55/Joker_%28DC_Comics_character%29_with_cards.png",
-    "focalY": 0.25
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "harley_quinn",
     "name": "Harley Quinn",
-    "imagePath": "categories/heroes/harley_quinn.webp",
+    "imagePath": "categories/heroes/harley_quinn.webp.b64",
     "category": "heroes",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/5/56/SuicideSquadHarleyQuinn.jpg",
-    "focalY": 0.2
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "catwoman",
     "name": "Catwoman",
-    "imagePath": "categories/heroes/catwoman.webp",
+    "imagePath": "categories/heroes/catwoman.webp.b64",
     "category": "heroes",
-    "imageUrl": "https://i.pinimg.com/originals/06/c5/46/06c546380101f6b0a6f8fe3af5284cf4.jpg",
-    "focalY": 0.25,
+    "focalY": 0.5,
     "focalX": 0.5
   }
 ]

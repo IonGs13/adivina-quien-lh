@@ -4,15 +4,14 @@ import kotlinx.serialization.Serializable
 
 // Un personaje que los jugadores pueden adivinar.
 // imagePath es la ruta de su imagen dentro de assets,
-// por ejemplo "categories/heroes/hero_solar.webp".
+// por ejemplo "categories/heroes/spider_man.webp.b64": la imagen
+// va guardada dentro de la app en base64 (ver IMAGENES.md).
 @Serializable
 data class Character(
     val id: String,
     val name: String,
     val imagePath: String,
     val category: String,
-    // Dirección de donde se descarga la imagen al compilar.
-    val imageUrl: String? = null,
     // Punto focal de la foto para el recorte de la tarjeta:
     // 0.0 es arriba/izquierda y 1.0 abajo/derecha. Por defecto
     // se prioriza el rostro o sujeto principal, nunca un

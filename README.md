@@ -29,9 +29,12 @@ y series, comida y personajes animados (20 personajes por categoría).
 - Multijugador local: descubrimiento de salas con NSD/mDNS y mensajes
   JSON por TCP entre el anfitrión y los clientes.
 - Los personajes viven en `app/src/main/assets/categories/` como archivos
-  JSON; sus imágenes se descargan al compilar desde las direcciones
-  guardadas en cada `characters.json`, por lo que no se guardan archivos
-  binarios de imágenes en el repositorio.
+  JSON y sus imágenes van guardadas dentro de la app como texto base64
+  (`.webp.b64`), igual que las fuentes. Al compilar y al jugar no se
+  descarga nada; si falta una imagen, la compilación falla. El método
+  exacto para agregar personajes o categorías está en `IMAGENES.md`
+  (léelo antes de tocar imágenes) y la procedencia de cada imagen en
+  `FUENTES.md`.
 - `minSdk` 24, `targetSdk` 34, Java 17.
 
 ## Compilar
@@ -71,10 +74,12 @@ El workflow `.github/workflows/compilar-apk.yml`:
 
 ### Al publicar una versión nueva
 
-Sube `versionCode` y `versionName` en `app/build.gradle.kts` y actualiza
+Sube `versionCode` y `versionName` en `app/build.gradle.kts`.
 `PROTOCOL_VERSION` en
 `app/src/main/java/com/jugador/adivinaquien/network/protocol/Protocol.kt`
-con el mismo número que `versionCode`. Esa constante es la que los
-teléfonos comparan al entrar a una sala para asegurarse de que todos
-tienen la misma versión.
+solo se sube cuando cambia el protocolo de red (mensajes entre
+teléfonos): es la constante que los teléfonos comparan al entrar a una
+sala. Cambios locales como temas o imágenes no la tocan, para poder
+seguir jugando contra teléfonos con la versión anterior (desde la 3.0
+va en 28).
 

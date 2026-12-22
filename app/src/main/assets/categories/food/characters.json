@@ -2,169 +2,160 @@
   {
     "id": "pizza",
     "name": "Pizza",
-    "imagePath": "categories/food/pizza.webp",
+    "imagePath": "categories/food/pizza.webp.b64",
     "category": "food",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Pizza-3007395.jpg/500px-Pizza-3007395.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "focalY": 0.5
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "hamburguesa",
     "name": "Hamburguesa",
-    "imagePath": "categories/food/hamburguesa.webp",
+    "imagePath": "categories/food/hamburguesa.webp.b64",
     "category": "food",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/RedDot_Burger.jpg/500px-RedDot_Burger.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "focalY": 0.45
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "tacos",
     "name": "Tacos",
-    "imagePath": "categories/food/tacos.webp",
+    "imagePath": "categories/food/tacos.webp.b64",
     "category": "food",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/001_Tacos_de_carnitas%2C_carne_asada_y_al_pastor.jpg/500px-001_Tacos_de_carnitas%2C_carne_asada_y_al_pastor.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "focalY": 0.45
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "sushi",
     "name": "Sushi",
-    "imagePath": "categories/food/sushi.webp",
+    "imagePath": "categories/food/sushi.webp.b64",
     "category": "food",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Sushi_platter.jpg/500px-Sushi_platter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "focalY": 0.5
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "pasta",
     "name": "Pasta",
-    "imagePath": "categories/food/pasta.webp",
+    "imagePath": "categories/food/pasta.webp.b64",
     "category": "food",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Spaghetti_bolognese_%28hozinja%29_%28cropped%29.jpg/500px-Spaghetti_bolognese_%28hozinja%29_%28cropped%29.jpg",
-    "focalY": 0.5
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "ensalada_cesar",
     "name": "Ensalada César",
-    "imagePath": "categories/food/ensalada_cesar.webp",
+    "imagePath": "categories/food/ensalada_cesar.webp.b64",
     "category": "food",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Caesar_salad_%282%29.jpg/500px-Caesar_salad_%282%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "focalY": 0.5
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "sopa_de_tomate",
     "name": "Sopa de tomate",
-    "imagePath": "categories/food/sopa_de_tomate.webp",
+    "imagePath": "categories/food/sopa_de_tomate.webp.b64",
     "category": "food",
-    "imageUrl": "https://itsonly.recipes/images/recipeimages/tomato-basil-soup.webp",
     "focalY": 0.5,
     "focalX": 0.5
   },
   {
     "id": "pollo_frito",
     "name": "Pollo frito",
-    "imagePath": "categories/food/pollo_frito.webp",
+    "imagePath": "categories/food/pollo_frito.webp.b64",
     "category": "food",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Fried-Chicken-Set.jpg/960px-Fried-Chicken-Set.jpg",
-    "focalY": 0.45,
-    "focalX": 0.62
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "papas_fritas",
     "name": "Papas fritas",
-    "imagePath": "categories/food/papas_fritas.webp",
+    "imagePath": "categories/food/papas_fritas.webp.b64",
     "category": "food",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/French_Fries.JPG/500px-French_Fries.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "focalY": 0.5
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "helado",
     "name": "Helado",
-    "imagePath": "categories/food/helado.webp",
+    "imagePath": "categories/food/helado.webp.b64",
     "category": "food",
-    "imageUrl": "https://www.cf.edu/wp-content/uploads/2023/08/ice-cream-cone.jpg",
-    "focalY": 0.42,
+    "focalY": 0.5,
     "focalX": 0.5
   },
   {
     "id": "pastel_de_chocolate",
     "name": "Pastel de chocolate",
-    "imagePath": "categories/food/pastel_de_chocolate.webp",
+    "imagePath": "categories/food/pastel_de_chocolate.webp.b64",
     "category": "food",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Chocolate_fudge_cake.jpg/500px-Chocolate_fudge_cake.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "focalY": 0.45
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "burrito",
     "name": "Burrito",
-    "imagePath": "categories/food/burrito.webp",
+    "imagePath": "categories/food/burrito.webp.b64",
     "category": "food",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Burrito.JPG/500px-Burrito.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "focalY": 0.5
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "ramen",
     "name": "Ramen",
-    "imagePath": "categories/food/ramen.webp",
+    "imagePath": "categories/food/ramen.webp.b64",
     "category": "food",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg/500px-Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "focalY": 0.5
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "paella",
     "name": "Paella",
-    "imagePath": "categories/food/paella.webp",
+    "imagePath": "categories/food/paella.webp.b64",
     "category": "food",
-    "imageUrl": "https://www.topgastronomico.es/wp-content/uploads/2020/10/AdobeStock_123158273-768x534.jpeg",
     "focalY": 0.5,
     "focalX": 0.5
   },
   {
     "id": "ceviche",
     "name": "Ceviche",
-    "imagePath": "categories/food/ceviche.webp",
+    "imagePath": "categories/food/ceviche.webp.b64",
     "category": "food",
-    "imageUrl": "https://www.civitatis.com/blog/wp-content/uploads/2022/12/ceviche-peruano.jpg",
     "focalY": 0.5,
     "focalX": 0.5
   },
   {
     "id": "empanadas",
     "name": "Empanadas",
-    "imagePath": "categories/food/empanadas.webp",
+    "imagePath": "categories/food/empanadas.webp.b64",
     "category": "food",
-    "imageUrl": "https://vivirenelpoblado.com/wp-content/uploads/2020/07/empanadas-argentinas.jpg",
     "focalY": 0.5,
     "focalX": 0.5
   },
   {
     "id": "hot_dog",
     "name": "Hot dog",
-    "imagePath": "categories/food/hot_dog.webp",
+    "imagePath": "categories/food/hot_dog.webp.b64",
     "category": "food",
-    "imageUrl": "https://133760925.cdn6.editmysite.com/uploads/1/3/3/7/133760925/LUQMBUQPRBI2HDNRBLKGAHHD.png?width=640&optimize=medium",
     "focalY": 0.5,
     "focalX": 0.5
   },
   {
     "id": "sandwich",
     "name": "Sándwich",
-    "imagePath": "categories/food/sandwich.webp",
+    "imagePath": "categories/food/sandwich.webp.b64",
     "category": "food",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Bacon%2C_lettuce%2C_tomato%2C_and_avocado.jpg/500px-Bacon%2C_lettuce%2C_tomato%2C_and_avocado.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "focalY": 0.5
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "quesadillas",
     "name": "Quesadillas",
-    "imagePath": "categories/food/quesadillas.webp",
+    "imagePath": "categories/food/quesadillas.webp.b64",
     "category": "food",
-    "imageUrl": "https://www.pequerecetas.com/wp-content/uploads/2023/11/quesadillas-receta-mexicana.jpg",
-    "focalY": 0.45,
-    "focalX": 0.42
+    "focalY": 0.5,
+    "focalX": 0.5
   },
   {
     "id": "donas",
     "name": "Donas",
-    "imagePath": "categories/food/donas.webp",
+    "imagePath": "categories/food/donas.webp.b64",
     "category": "food",
-    "imageUrl": "https://thebakeryexpress.ae/wp-content/uploads/2026/01/24-1.jpg",
     "focalY": 0.5,
     "focalX": 0.5
   }

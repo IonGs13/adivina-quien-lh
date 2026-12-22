@@ -3,6 +3,7 @@ package com.jugador.adivinaquien.ui.board
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.util.Base64
 import android.util.LruCache
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -846,12 +847,17 @@ private object CacheImagenesPersonaje {
     ): Bitmap? {
         val assets = context.applicationContext.assets
         return try {
+            // La imagen va dentro de la app como texto base64
+            // (.webp.b64), igual que las fuentes: se decodifica
+            // aquí, sin red. Ver IMAGENES.md.
+            val bytes = Base64.decode(
+                assets.open(imagePath).bufferedReader().use { it.readText() },
+                Base64.DEFAULT
+            )
             val medidas = BitmapFactory.Options().apply {
                 inJustDecodeBounds = true
             }
-            assets.open(imagePath).use { input ->
-                BitmapFactory.decodeStream(input, null, medidas)
-            }
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, medidas)
             if (medidas.outWidth <= 0 || medidas.outHeight <= 0) {
                 return null
             }
@@ -864,9 +870,7 @@ private object CacheImagenesPersonaje {
             val opciones = BitmapFactory.Options().apply {
                 this.inSampleSize = inSampleSize
             }
-            assets.open(imagePath).use { input ->
-                BitmapFactory.decodeStream(input, null, opciones)
-            }
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opciones)
         } catch (e: Exception) {
             null
         }
