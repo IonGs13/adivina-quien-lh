@@ -1,3 +1,4 @@
+import java.util.Base64
 
 plugins {
     id("com.android.application")
@@ -123,7 +124,7 @@ val verificarImagenesEmbebidas by tasks.registering {
                         problemas.add("Falta la imagen: $path")
                     } else {
                         try {
-                            val bytes = java.util.Base64.getMimeDecoder()
+                            val bytes = Base64.getMimeDecoder()
                                 .decode(archivo.readText())
                             val esWebp = bytes.size > 12 &&
                                 String(bytes, 0, 4, Charsets.US_ASCII) == "RIFF" &&
