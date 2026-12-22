@@ -138,7 +138,7 @@ val verificarImagenesEmbebidas by tasks.registering {
                 }
             }
         if (problemas.isNotEmpty()) {
-            throw GradleException(
+            throw IllegalStateException(
                 "Imágenes embebidas con problema:\n" +
                     problemas.joinToString("\n")
             )
