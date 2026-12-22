@@ -76,6 +76,7 @@ import com.jugador.adivinaquien.ui.components.Insignia
 import com.jugador.adivinaquien.ui.components.Morado
 import com.jugador.adivinaquien.ui.components.Tarjeta
 import com.jugador.adivinaquien.ui.components.TextoSuave
+import com.jugador.adivinaquien.ui.theme.Temas
 
 // Tableros de deducción y pantallas de ganador, en un teléfono y por WiFi.
 // Se separaron de GameScreens.kt sin cambiar cómo se ven ni cómo funcionan.
@@ -139,7 +140,7 @@ internal fun MpBoardScreen(
                 Box(
                     modifier = Modifier
                         .size(44.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 12.dp))
                         .background(Morado),
                     contentAlignment = Alignment.Center
                 ) { Text("🎭", style = MaterialTheme.typography.titleLarge) }
@@ -182,9 +183,9 @@ internal fun MpBoardScreen(
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Column(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(14.dp))
+                        .clip(RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 14.dp))
                         .background(Tarjeta)
-                        .border(1.dp, Dorado.copy(alpha = 0.35f), RoundedCornerShape(14.dp))
+                        .border(1.dp, Dorado.copy(alpha = 0.35f), RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 14.dp))
                         .padding(horizontal = 14.dp, vertical = 10.dp)
                 ) {
                     Text(
@@ -201,9 +202,9 @@ internal fun MpBoardScreen(
                 Column(
                     modifier = Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(14.dp))
+                        .clip(RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 14.dp))
                         .background(Tarjeta)
-                        .border(1.dp, Dorado.copy(alpha = 0.35f), RoundedCornerShape(14.dp))
+                        .border(1.dp, Dorado.copy(alpha = 0.35f), RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 14.dp))
                         .padding(horizontal = 14.dp, vertical = 10.dp)
                 ) {
                     Text(
@@ -264,9 +265,9 @@ internal fun MpBoardScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(20.dp))
+                    .clip(RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 20.dp))
                     .background(Tarjeta)
-                    .border(1.dp, Dorado.copy(alpha = 0.35f), RoundedCornerShape(20.dp))
+                    .border(1.dp, Dorado.copy(alpha = 0.35f), RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 20.dp))
                     .padding(14.dp)
             ) {
                 BotonPrincipal(
@@ -313,7 +314,7 @@ internal fun MpBoardScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(
                         onClick = { showClue = true },
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 14.dp),
                         modifier = Modifier.weight(1f)
                     ) {
                         Text(
@@ -330,7 +331,7 @@ internal fun MpBoardScreen(
                                 confirmReset = true
                             }
                         },
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 14.dp),
                         modifier = Modifier.weight(1f)
                     ) {
                         Text(
@@ -341,7 +342,7 @@ internal fun MpBoardScreen(
                     }
                     OutlinedButton(
                         onClick = { showHistory = true },
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 14.dp),
                         modifier = Modifier.weight(1f)
                     ) {
                         Text(
@@ -403,7 +404,7 @@ internal fun MpBoardScreen(
                                 containerColor = if (selected) Morado else Tarjeta,
                                 contentColor = Color.White
                             ),
-                            shape = RoundedCornerShape(14.dp),
+                            shape = RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 14.dp),
                             modifier = Modifier.weight(1f)
                         ) { Text(answer) }
                     }
@@ -586,9 +587,9 @@ internal fun MpWinnerScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(18.dp))
+                        .clip(RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 18.dp))
                         .background(Tarjeta)
-                        .border(1.dp, Dorado.copy(alpha = 0.45f), RoundedCornerShape(18.dp))
+                        .border(1.dp, Dorado.copy(alpha = 0.45f), RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 18.dp))
                         .padding(16.dp)
                 ) {
                     Text(
@@ -704,7 +705,7 @@ internal fun CharacterGrid(
     onCharacterLongClick: (Character) -> Unit = {}
 ) {
     LazyVerticalGrid(
-        columns = GridCells.Fixed(4),
+        columns = GridCells.Fixed(Temas.actual.gridColumns),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -713,7 +714,7 @@ internal fun CharacterGrid(
             val suspect = character.id in suspectIds
             Card(
                 colors = CardDefaults.cardColors(containerColor = Tarjeta),
-                shape = RoundedCornerShape(14.dp),
+                shape = RoundedCornerShape(Temas.actual.cardRadiusDp.dp),
                 modifier = Modifier
                     .combinedClickable(
                         onClick = { onCharacterClick(character) },
@@ -722,26 +723,32 @@ internal fun CharacterGrid(
                     .then(
                         when {
                             character.id == selectedId -> Modifier.border(
-                                3.dp, Dorado, RoundedCornerShape(14.dp)
+                                3.dp, Dorado, RoundedCornerShape(Temas.actual.cardRadiusDp.dp)
                             )
                             suspect -> Modifier.border(
-                                2.dp, Esmeralda, RoundedCornerShape(14.dp)
+                                2.dp, Esmeralda, RoundedCornerShape(Temas.actual.cardRadiusDp.dp)
                             )
                             eliminated -> Modifier.border(
                                 1.dp,
                                 Color(0xFF4A3A3A),
-                                RoundedCornerShape(14.dp)
+                                RoundedCornerShape(Temas.actual.cardRadiusDp.dp)
                             )
                             else -> Modifier.border(
-                                1.dp,
-                                Dorado.copy(alpha = 0.55f),
-                                RoundedCornerShape(14.dp)
+                                Temas.actual.cardBorderWidthDp.dp,
+                                Dorado.copy(
+                                    alpha = if (Temas.actual.cardBorderWidthDp > 1) {
+                                        1f
+                                    } else {
+                                        0.55f
+                                    }
+                                ),
+                                RoundedCornerShape(Temas.actual.cardRadiusDp.dp)
                             )
                         }
                     )
             ) {
                 Box {
-                    Box(modifier = Modifier.alpha(if (eliminated) 0.35f else 1f)) {
+                    Box(modifier = Modifier.alpha(if (eliminated) Temas.actual.eliminatedAlpha else 1f)) {
                         CharacterImage(character)
                     }
                     // Degradado oscuro abajo para que el nombre se lea
@@ -781,7 +788,7 @@ internal fun CharacterGrid(
                         minLines = 2,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
-                        color = if (eliminated) TextoSuave else Color.White,
+                        color = if (eliminated) TextoSuave else Temas.actual.secondary,
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
                             .fillMaxWidth()
@@ -880,7 +887,7 @@ private fun CharacterImage(character: Character) {
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(0.82f)
-                .clip(RoundedCornerShape(14.dp))
+                .clip(RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 14.dp))
         )
     } else {
         // Respaldo sin imagen: mismo tamaño y radio que la foto,
@@ -890,7 +897,7 @@ private fun CharacterImage(character: Character) {
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(0.82f)
-                .clip(RoundedCornerShape(14.dp))
+                .clip(RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 14.dp))
                 .background(colorFor(character.id).copy(alpha = 0.30f))
                 .drawBehind {
                     drawRoundRect(

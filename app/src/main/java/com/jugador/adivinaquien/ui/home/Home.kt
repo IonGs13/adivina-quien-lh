@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.jugador.adivinaquien.ui.theme.Temas
 import com.jugador.adivinaquien.ui.components.BotonPrincipal
 import com.jugador.adivinaquien.ui.components.BotonSecundario
 import com.jugador.adivinaquien.ui.components.Dorado
@@ -93,7 +94,7 @@ internal fun HomeScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(16.dp))
+                    .clip(RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 16.dp))
                     .background(Tarjeta)
                     .padding(4.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -101,7 +102,7 @@ internal fun HomeScreen(
                 Box(
                     modifier = Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(13.dp))
+                        .clip(RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 13.dp))
                         .background(if (!onlineMode) Morado else Color.Transparent)
                         .clickable { onOnlineModeChange(false) }
                         .padding(vertical = 10.dp),
@@ -117,7 +118,7 @@ internal fun HomeScreen(
                 Box(
                     modifier = Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(13.dp))
+                        .clip(RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 13.dp))
                         .background(if (onlineMode) Morado else Color.Transparent)
                         .clickable { onOnlineModeChange(true) }
                         .padding(vertical = 10.dp),
@@ -145,7 +146,7 @@ internal fun HomeScreen(
                     focusedBorderColor = Dorado,
                     unfocusedBorderColor = Color(0xFF3A4560)
                 ),
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 16.dp),
                 modifier = Modifier.fillMaxWidth()
             )
             Spacer(modifier = Modifier.weight(1f))
@@ -231,7 +232,7 @@ internal fun PlayerCountScreen(
                             containerColor = if (selected) Morado else Tarjeta,
                             contentColor = Color.White
                         ),
-                        shape = RoundedCornerShape(16.dp),
+                        shape = RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 16.dp),
                         modifier = Modifier
                             .weight(1f)
                             .height(64.dp)
@@ -261,7 +262,7 @@ internal fun PlayerCountScreen(
                         focusedBorderColor = Dorado,
                         unfocusedBorderColor = Color(0xFF3A4560)
                     ),
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 16.dp),
                     modifier = Modifier.fillMaxWidth()
                 )
             }

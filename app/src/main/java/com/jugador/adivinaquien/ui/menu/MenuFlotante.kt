@@ -1,0 +1,247 @@
+package com.jugador.adivinaquien.ui.menu
+
+import android.content.SharedPreferences
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.jugador.adivinaquien.ui.theme.TemaApp
+import com.jugador.adivinaquien.ui.theme.Temas
+
+private enum class Apartado { NINGUNO, COMO_JUGAR, AJUSTES, INFORMACION }
+
+// Botón de menú arriba a la derecha, en todas las pantallas.
+// Despliega hacia abajo: Cómo jugar, Ajustes e Información.
+@Composable
+fun MenuFlotante(prefs: SharedPreferences) {
+    var abierto by remember { mutableStateOf(false) }
+    var apartado by remember { mutableStateOf(Apartado.NINGUNO) }
+    val tema = Temas.actual
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(12.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(RoundedCornerShape(tema.buttonRadiusDp.dp))
+                    .background(tema.surface)
+                    .border(
+                        1.dp, tema.border.copy(alpha = 0.6f),
+                        RoundedCornerShape(tema.buttonRadiusDp.dp)
+                    )
+                    .clickable { abierto = true },
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    "☰",
+                    color = tema.secondary,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+            DropdownMenu(
+                expanded = abierto,
+                onDismissRequest = { abierto = false }
+            ) {
+                DropdownMenuItem(
+                    text = { Text("Cómo jugar") },
+                    onClick = {
+                        abierto = false
+                        apartado = Apartado.COMO_JUGAR
+                    }
+                )
+                DropdownMenuItem(
+                    text = { Text("Ajustes") },
+                    onClick = {
+                        abierto = false
+                        apartado = Apartado.AJUSTES
+                    }
+                )
+                DropdownMenuItem(
+                    text = { Text("Información") },
+                    onClick = {
+                        abierto = false
+                        apartado = Apartado.INFORMACION
+                    }
+                )
+            }
+        }
+    }
+
+    when (apartado) {
+        Apartado.COMO_JUGAR -> DialogoComoJugar { apartado = Apartado.NINGUNO }
+        Apartado.AJUSTES -> DialogoAjustes(prefs) { apartado = Apartado.NINGUNO }
+        Apartado.INFORMACION -> DialogoInformacion { apartado = Apartado.NINGUNO }
+        Apartado.NINGUNO -> Unit
+    }
+}
+
+@Composable
+private fun DialogoComoJugar(onCerrar: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onCerrar,
+        title = { Text("Cómo jugar") },
+        text = {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                Text(
+                    "Cada jugador tiene un personaje secreto que los " +
+                        "demás eligieron para él. Tú no sabes cuál es el tuyo.\n\n" +
+                        "• En tu turno preguntas en voz alta algo que se " +
+                        "responda solo sí o no. Ejemplo: «¿Soy hombre?»\n" +
+                        "• Con la respuesta descartas en tu tablero los " +
+                        "personajes que ya no pueden ser.\n" +
+                        "• Solo quien tiene el turno puede descartar y " +
+                        "adivinar. Los demás pueden marcar sospechosos.\n" +
+                        "• Al terminar, toca «Ya pregunté · Pasar turno».\n" +
+                        "• Si adivinas y fallas, ese personaje queda " +
+                        "descartado y el turno pasa al siguiente.\n" +
+                        "• Gana el primero que acierta su personaje secreto."
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onCerrar) { Text("Entendido") }
+        }
+    )
+}
+
+@Composable
+private fun DialogoAjustes(prefs: SharedPreferences, onCerrar: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onCerrar,
+        title = { Text("Ajustes") },
+        text = {
+            Column {
+                Text(
+                    "Temas",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    "El tema cambia solo en tu teléfono y queda guardado.",
+                    style = MaterialTheme.typography.bodySmall
+                )
+                Spacer(modifier = Modifier.height(12.dp))
+                Temas.lista.forEach { tema ->
+                    FilaTema(
+                        tema = tema,
+                        elegido = Temas.actual.id == tema.id,
+                        onClick = { Temas.aplicar(prefs, tema) }
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onCerrar) { Text("Cerrar") }
+        }
+    )
+}
+
+@Composable
+private fun FilaTema(tema: TemaApp, elegido: Boolean, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(tema.buttonRadiusDp.dp))
+            .background(tema.surface)
+            .border(
+                if (elegido) 2.dp else 1.dp,
+                if (elegido) tema.border else tema.border.copy(alpha = 0.4f),
+                RoundedCornerShape(tema.buttonRadiusDp.dp)
+            )
+            .clickable { onClick() }
+            .padding(horizontal = 12.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        // Muestra de colores del tema.
+        listOf(tema.background, tema.primary, tema.border).forEach { color ->
+            Box(
+                modifier = Modifier
+                    .size(18.dp)
+                    .clip(RoundedCornerShape(tema.cardRadiusDp.dp))
+                    .background(color)
+                    .border(
+                        1.dp, Color.White.copy(alpha = 0.35f),
+                        RoundedCornerShape(tema.cardRadiusDp.dp)
+                    )
+            )
+            Spacer(modifier = Modifier.width(6.dp))
+        }
+        Spacer(modifier = Modifier.width(6.dp))
+        Text(
+            tema.nombre,
+            color = tema.secondary,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.weight(1f)
+        )
+        if (elegido) {
+            Text("✓", color = tema.border, fontWeight = FontWeight.Bold)
+        }
+    }
+}
+
+@Composable
+private fun DialogoInformacion(onCerrar: () -> Unit) {
+    val context = LocalContext.current
+    val version = remember {
+        try {
+            context.packageManager
+                .getPackageInfo(context.packageName, 0).versionName ?: "3.0"
+        } catch (e: Exception) {
+            "3.0"
+        }
+    }
+    AlertDialog(
+        onDismissRequest = onCerrar,
+        title = { Text("Información") },
+        text = {
+            Text(
+                "Adivina Quién LH\n" +
+                    "Versión $version\n\n" +
+                    "El juego de Jony, Néstor y Erick, hecho entre los " +
+                    "tres y solo para jugar entre ellos.\n\n" +
+                    "Fuente del tema SansTill: Sans Forgetica, de RMIT " +
+                    "University (licencia CC BY-NC, uso no comercial)."
+            )
+        },
+        confirmButton = {
+            TextButton(onClick = onCerrar) { Text("Cerrar") }
+        }
+    )
+}

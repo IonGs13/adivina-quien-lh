@@ -36,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.jugador.adivinaquien.data.models.Category
 import com.jugador.adivinaquien.data.models.Character
+import com.jugador.adivinaquien.ui.theme.Temas
 import com.jugador.adivinaquien.ui.components.BotonPrincipal
 import com.jugador.adivinaquien.ui.components.Dorado
 import com.jugador.adivinaquien.ui.components.Esmeralda
@@ -93,11 +94,11 @@ internal fun CategoryScreen(
                     Card(
                         onClick = { selected = category },
                         colors = CardDefaults.cardColors(containerColor = Tarjeta),
-                        shape = RoundedCornerShape(20.dp),
+                        shape = RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 20.dp),
                         modifier = Modifier.border(
                             if (isSelected) 3.dp else 1.dp,
                             if (isSelected) Dorado else Color(0xFF3A4560),
-                            RoundedCornerShape(20.dp)
+                            RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 20.dp)
                         )
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
@@ -123,9 +124,9 @@ internal fun CategoryScreen(
                         colors = CardDefaults.cardColors(
                             containerColor = Tarjeta.copy(alpha = 0.55f)
                         ),
-                        shape = RoundedCornerShape(20.dp),
+                        shape = RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 20.dp),
                         modifier = Modifier.border(
-                            1.dp, Color(0xFF3A4560), RoundedCornerShape(20.dp)
+                            1.dp, Color(0xFF3A4560), RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 20.dp)
                         )
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
@@ -165,9 +166,9 @@ internal fun PickerScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(18.dp))
+                    .clip(RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 18.dp))
                     .background(Morado.copy(alpha = 0.18f))
-                    .border(1.dp, Dorado.copy(alpha = 0.55f), RoundedCornerShape(18.dp))
+                    .border(1.dp, Dorado.copy(alpha = 0.55f), RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 18.dp))
                     .padding(14.dp)
             ) {
                 Text(

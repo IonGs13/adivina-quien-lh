@@ -1,44 +1,49 @@
 package com.jugador.adivinaquien
 
+import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import com.jugador.adivinaquien.ui.AdivinaQuienApp
-
-private val EsquemaOscuro = darkColorScheme(
-    primary = Color(0xFF8B5CF6),
-    onPrimary = Color.White,
-    secondary = Color(0xFF10B981),
-    onSecondary = Color(0xFF06281D),
-    tertiary = Color(0xFFF5C451),
-    background = Color(0xFF121622),
-    onBackground = Color(0xFFF2F4FA),
-    surface = Color(0xFF181E2E),
-    onSurface = Color(0xFFF2F4FA),
-    surfaceVariant = Color(0xFF232B40),
-    onSurfaceVariant = Color(0xFFC7CEE0),
-    outline = Color(0xFF3A4560)
-)
+import com.jugador.adivinaquien.ui.theme.Temas
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val prefs = getSharedPreferences("adivinaquien", Context.MODE_PRIVATE)
+        Temas.cargar(this, prefs)
         setContent {
-            MaterialTheme(colorScheme = EsquemaOscuro) {
+            val tema = Temas.actual
+            val esquema = darkColorScheme(
+                primary = tema.primary,
+                onPrimary = tema.onPrimary,
+                secondary = tema.secondary,
+                onSecondary = tema.onSecondary,
+                tertiary = tema.border,
+                background = tema.background,
+                onBackground = tema.text,
+                surface = tema.surface,
+                onSurface = tema.text,
+                surfaceVariant = tema.surface,
+                onSurfaceVariant = tema.textSecondary,
+                outline = tema.border
+            )
+            MaterialTheme(
+                colorScheme = esquema,
+                typography = Temas.tipografia(tema)
+            ) {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    androidx.compose.foundation.layout.Box(
-                        modifier = Modifier.safeDrawingPadding()
-                    ) {
+                    Box(modifier = Modifier.safeDrawingPadding()) {
                         AdivinaQuienApp()
                     }
                 }

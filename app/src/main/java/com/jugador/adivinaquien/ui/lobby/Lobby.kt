@@ -53,6 +53,7 @@ import com.jugador.adivinaquien.network.NsdHelper
 import com.jugador.adivinaquien.network.normalizeRoomCode
 import com.jugador.adivinaquien.network.roomAddresses
 import com.jugador.adivinaquien.network.protocol.ROOM_PORT
+import com.jugador.adivinaquien.ui.theme.Temas
 import com.jugador.adivinaquien.ui.components.BotonPrincipal
 import com.jugador.adivinaquien.ui.components.BotonSecundario
 import com.jugador.adivinaquien.ui.components.Dorado
@@ -230,10 +231,10 @@ internal fun JoinScreen(
                     Card(
                         onClick = { onRoomSelected(room, roomPassword.trim()) },
                         colors = CardDefaults.cardColors(containerColor = Tarjeta),
-                        shape = RoundedCornerShape(18.dp),
+                        shape = RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 18.dp),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .border(1.dp, Dorado.copy(alpha = 0.4f), RoundedCornerShape(18.dp))
+                            .border(1.dp, Dorado.copy(alpha = 0.4f), RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 18.dp))
                     ) {
                         Row(
                             modifier = Modifier.padding(16.dp),
@@ -292,7 +293,7 @@ internal fun JoinScreen(
                         focusedBorderColor = Dorado,
                         unfocusedBorderColor = Color(0xFF3A4560)
                     ),
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 16.dp),
                     modifier = Modifier.fillMaxWidth()
                 )
                 Spacer(modifier = Modifier.height(12.dp))
@@ -310,7 +311,7 @@ internal fun JoinScreen(
                     focusedBorderColor = Dorado,
                     unfocusedBorderColor = Color(0xFF3A4560)
                 ),
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 16.dp),
                 modifier = Modifier.fillMaxWidth()
             )
             Spacer(modifier = Modifier.height(12.dp))
@@ -326,7 +327,7 @@ internal fun JoinScreen(
                     focusedBorderColor = Dorado,
                     unfocusedBorderColor = Color(0xFF3A4560)
                 ),
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 16.dp),
                 modifier = Modifier.fillMaxWidth()
             )
             Spacer(modifier = Modifier.height(12.dp))
@@ -340,7 +341,7 @@ internal fun JoinScreen(
                     focusedBorderColor = Dorado,
                     unfocusedBorderColor = Color(0xFF3A4560)
                 ),
-                shape = RoundedCornerShape(16.dp),
+                shape = RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 16.dp),
                 modifier = Modifier.fillMaxWidth()
             )
             if (manualError.isNotEmpty()) {
@@ -445,9 +446,9 @@ internal fun LobbyContent(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(18.dp))
+                    .clip(RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 18.dp))
                     .background(Tarjeta)
-                    .border(1.dp, Esmeralda.copy(alpha = 0.45f), RoundedCornerShape(18.dp))
+                    .border(1.dp, Esmeralda.copy(alpha = 0.45f), RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 18.dp))
                     .padding(16.dp)
             ) {
                 Text(
@@ -482,7 +483,7 @@ internal fun LobbyContent(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(16.dp))
+                        .clip(RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 16.dp))
                         .background(Tarjeta)
                         .padding(12.dp),
                     verticalAlignment = Alignment.CenterVertically
@@ -543,9 +544,9 @@ internal fun WaitingScreen(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(18.dp))
+                        .clip(RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 18.dp))
                         .background(Tarjeta)
-                        .border(1.dp, Dorado.copy(alpha = 0.5f), RoundedCornerShape(18.dp))
+                        .border(1.dp, Dorado.copy(alpha = 0.5f), RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 18.dp))
                         .pointerInput(Unit) {
                             detectTapGestures(
                                 onPress = {

@@ -39,6 +39,7 @@ import com.jugador.adivinaquien.ui.lobby.HostLobbyScreen
 import com.jugador.adivinaquien.ui.lobby.JoinScreen
 import com.jugador.adivinaquien.ui.lobby.LobbyContent
 import com.jugador.adivinaquien.ui.lobby.WaitingScreen
+import com.jugador.adivinaquien.ui.menu.MenuFlotante
 import com.jugador.adivinaquien.ui.picker.CategoryScreen
 import com.jugador.adivinaquien.ui.picker.PickerScreen
 import kotlinx.coroutines.launch
@@ -359,6 +360,9 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
         }
     }
 
+    androidx.compose.foundation.layout.Box(
+        modifier = androidx.compose.ui.Modifier.fillMaxSize()
+    ) {
     when (screen) {
         Screen.HOME -> HomeScreen(
             playerName = playerName,
@@ -869,4 +873,7 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
             onExit = { exitToHome() }
         )
     }
+    MenuFlotante(prefs)
+    }
 }
+
