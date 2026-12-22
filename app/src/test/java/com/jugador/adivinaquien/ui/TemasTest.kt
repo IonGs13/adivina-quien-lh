@@ -25,9 +25,48 @@ class TemasTest {
     }
 
     @Test
-    fun normalConservaTableroDeCuatro() {
-        assertEquals(4, Temas.Normal.gridColumns)
-        assertTrue(Temas.lista.contains(Temas.Normal))
-        assertTrue(Temas.lista.contains(Temas.SansTill))
+    fun neutralEsElTemaPrincipalPorDefecto() {
+        val tema = Temas.Neutral
+        assertEquals("neutral", tema.id)
+        assertEquals("Neutral", tema.nombre)
+        assertEquals(Color(0xFFF2F4F7), tema.background)
+        assertEquals(Color(0xFFFFFFFF), tema.surface)
+        assertEquals(Color(0xFF5B7A99), tema.primary)
+        assertEquals(Color(0xFF1F2933), tema.text)
+        assertEquals(14, tema.buttonRadiusDp)
+        assertEquals(14, tema.cardRadiusDp)
+        assertEquals(4, tema.gridColumns)
+        assertTrue(tema.esClaro)
+        // Al instalar se ve Neutral; es el primero de la lista.
+        assertEquals(Temas.Neutral, Temas.porDefecto)
+        assertEquals(Temas.Neutral, Temas.lista.first())
+    }
+
+    @Test
+    fun diezDiecisieteConservaSusColores() {
+        val tema = Temas.DiezDiecisiete
+        assertEquals("10_17", tema.id)
+        assertEquals("10/17", tema.nombre)
+        assertEquals(Color(0xFF0A0C0B), tema.background)
+        assertEquals(Color(0xFF101312), tema.surface)
+        assertEquals(Color(0xFF0E9F6E), tema.primary)
+        assertEquals(Color(0xFF12B981), tema.border)
+        assertEquals(Color(0xFFC7CDD1), tema.secondary)
+        // Dorado pálido solo para turno y ganador.
+        assertEquals(Color(0xFFD9C58A), tema.colorTurno)
+        assertEquals(6, tema.buttonRadiusDp)
+        assertEquals(6, tema.cardRadiusDp)
+        assertEquals(2, tema.cardBorderWidthDp)
+        assertEquals(4, tema.gridColumns)
+        assertTrue(tema.fondoTexturizado)
+        assertEquals("fonts/ninja_naruto.b64", tema.fuenteAsset)
+    }
+
+    @Test
+    fun listaDeTemasEnOrden() {
+        assertEquals(
+            listOf("Neutral", "SansTill", "10/17"),
+            Temas.lista.map { it.nombre }
+        )
     }
 }

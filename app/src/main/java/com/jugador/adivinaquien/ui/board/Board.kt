@@ -69,6 +69,7 @@ import com.jugador.adivinaquien.game.GameEngine
 import com.jugador.adivinaquien.game.GuessResult
 import com.jugador.adivinaquien.ui.components.BotonPrincipal
 import com.jugador.adivinaquien.ui.components.BotonSecundario
+import com.jugador.adivinaquien.ui.components.AcentoTurno
 import com.jugador.adivinaquien.ui.components.Dorado
 import com.jugador.adivinaquien.ui.components.Esmeralda
 import com.jugador.adivinaquien.ui.components.FondoJuego
@@ -176,7 +177,7 @@ internal fun MpBoardScreen(
                 Spacer(modifier = Modifier.height(8.dp))
                 Insignia(
                     if (isMyTurn) "¡Tu turno!" else "Turno de $turnPlayerName",
-                    if (isMyTurn) Esmeralda else Dorado
+                    if (isMyTurn) AcentoTurno else Dorado
                 )
             }
             Spacer(modifier = Modifier.height(12.dp))
@@ -277,7 +278,7 @@ internal fun MpBoardScreen(
                         "🎯 ¡Ya sé quién soy! Adivinar"
                     },
                     enabled = isMyTurn,
-                    color = if (guessMode) Color(0xFF3A4560) else Morado
+                    color = if (guessMode) TextoSuave.copy(alpha = 0.55f) else Morado
                 ) {
                     guessMode = !guessMode
                     onMessageChange(
@@ -304,7 +305,7 @@ internal fun MpBoardScreen(
                     Spacer(modifier = Modifier.height(10.dp))
                     BotonPrincipal(
                         texto = "Ya pregunté · Pasar turno",
-                        color = Esmeralda
+                        color = AcentoTurno
                     ) {
                         guessMode = false
                         onPassTurn?.invoke()
@@ -560,7 +561,7 @@ internal fun MpWinnerScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            Insignia("Fin de la partida")
+            Insignia("Fin de la partida", AcentoTurno)
             Spacer(modifier = Modifier.height(16.dp))
             Text(
                 text = "¡$winnerName ha ganado!",
@@ -606,7 +607,7 @@ internal fun MpWinnerScreen(
             }
             Spacer(modifier = Modifier.height(28.dp))
             if (isHost) {
-                BotonPrincipal("Revancha rápida", color = Esmeralda) { onPlayAgain() }
+                BotonPrincipal("Revancha rápida", color = AcentoTurno) { onPlayAgain() }
                 Spacer(modifier = Modifier.height(12.dp))
             } else {
                 Text(
@@ -671,7 +672,7 @@ internal fun WinnerScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            Insignia("Fin de la partida")
+            Insignia("Fin de la partida", AcentoTurno)
             Spacer(modifier = Modifier.height(18.dp))
             Text(
                 "¡Ganaste!",
@@ -685,7 +686,7 @@ internal fun WinnerScreen(
                 color = TextoSuave
             )
             Spacer(modifier = Modifier.height(32.dp))
-            BotonPrincipal("Revancha rápida", color = Esmeralda) { onPlayAgain() }
+            BotonPrincipal("Revancha rápida", color = AcentoTurno) { onPlayAgain() }
             Spacer(modifier = Modifier.height(12.dp))
             BotonSecundario("Volver al inicio") { onHome() }
         }
@@ -730,7 +731,7 @@ internal fun CharacterGrid(
                             )
                             eliminated -> Modifier.border(
                                 1.dp,
-                                Color(0xFF4A3A3A),
+                                TextoSuave.copy(alpha = 0.45f),
                                 RoundedCornerShape(Temas.actual.cardRadiusDp.dp)
                             )
                             else -> Modifier.border(
@@ -788,7 +789,15 @@ internal fun CharacterGrid(
                         minLines = 2,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
-                        color = if (eliminated) TextoSuave else Temas.actual.secondary,
+                        color = if (eliminated) {
+                                TextoSuave
+                            } else if (Temas.actual.esClaro) {
+                                // Sobre el degradado oscuro de la
+                                // tarjeta el nombre va en blanco.
+                                Color.White
+                            } else {
+                                Temas.actual.secondary
+                            },
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
                             .fillMaxWidth()

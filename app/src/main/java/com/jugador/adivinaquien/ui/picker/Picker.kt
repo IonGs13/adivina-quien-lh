@@ -97,7 +97,7 @@ internal fun CategoryScreen(
                         shape = RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 20.dp),
                         modifier = Modifier.border(
                             if (isSelected) 3.dp else 1.dp,
-                            if (isSelected) Dorado else Color(0xFF3A4560),
+                            if (isSelected) Dorado else TextoSuave.copy(alpha = 0.55f),
                             RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 20.dp)
                         )
                     ) {
@@ -126,7 +126,7 @@ internal fun CategoryScreen(
                         ),
                         shape = RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 20.dp),
                         modifier = Modifier.border(
-                            1.dp, Color(0xFF3A4560), RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 20.dp)
+                            1.dp, TextoSuave.copy(alpha = 0.55f), RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 20.dp)
                         )
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {

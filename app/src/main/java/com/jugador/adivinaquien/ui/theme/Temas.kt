@@ -37,31 +37,51 @@ data class TemaApp(
     val skewDeg: Float,
     val eliminatedAlpha: Float,
     val gridColumns: Int,
-    val usarSansForgetica: Boolean
-)
+    val usarSansForgetica: Boolean,
+    // Tema claro: usa el esquema claro de Material para que
+    // diálogos y menús también se vean claros.
+    val esClaro: Boolean = false,
+    // Acento para turno y ganador. Si no se define, se usa
+    // el color de borde del tema.
+    val acentoTurno: Color? = null,
+    // Fondo con textura sutil (rayas diagonales tipo fibra
+    // de carbono), dibujada en código sin imágenes.
+    val fondoTexturizado: Boolean = false,
+    // Fuente propia del tema: archivo base64 en assets/fonts
+    // y nombre del archivo ya decodificado en la caché.
+    val fuenteAsset: String? = null,
+    val fuenteArchivo: String? = null,
+    val fuenteInclinada: Boolean = false
+) {
+    val colorTurno: Color get() = acentoTurno ?: border
+}
 
 object Temas {
-    // El tema de siempre, tal como se veía la app.
-    val Normal = TemaApp(
-        id = "normal",
-        nombre = "Normal",
-        background = Color(0xFF121622),
-        fondoSecundario = Color(0xFF181E2E),
-        surface = Color(0xFF1E2638),
-        primary = Color(0xFF8B5CF6),
-        onPrimary = Color.White,
-        secondary = Color(0xFF10B981),
-        onSecondary = Color(0xFF06281D),
-        border = Color(0xFFF5C451),
-        text = Color(0xFFF2F4FA),
-        textSecondary = Color(0xFFAEB8CC),
-        buttonRadiusDp = 16,
+    // Tema principal de la app: simple, neutral y moderno.
+    // Es el que se ve al instalar; quien ya eligió otro tema
+    // conserva su elección guardada.
+    val Neutral = TemaApp(
+        id = "neutral",
+        nombre = "Neutral",
+        background = Color(0xFFF2F4F7),
+        fondoSecundario = Color(0xFFE6EAF0),
+        surface = Color(0xFFFFFFFF),
+        primary = Color(0xFF5B7A99),
+        onPrimary = Color(0xFFFFFFFF),
+        secondary = Color(0xFF3E5C76),
+        onSecondary = Color(0xFFFFFFFF),
+        border = Color(0xFF93A7BC),
+        text = Color(0xFF1F2933),
+        textSecondary = Color(0xFF5F6B7A),
+        buttonRadiusDp = 14,
         cardRadiusDp = 14,
         cardBorderWidthDp = 1,
         skewDeg = 0f,
-        eliminatedAlpha = 0.35f,
+        eliminatedAlpha = 0.3f,
         gridColumns = 4,
-        usarSansForgetica = false
+        usarSansForgetica = false,
+        esClaro = true,
+        acentoTurno = Color(0xFF5B7A99)
     )
 
     // Tema personal de Jony, con sus valores exactos.
@@ -84,23 +104,61 @@ object Temas {
         skewDeg = -7f,
         eliminatedAlpha = 0.1f,
         gridColumns = 5,
-        usarSansForgetica = true
+        usarSansForgetica = true,
+        fuenteAsset = "fonts/sans_forgetica.b64",
+        fuenteArchivo = "SansForgetica-Regular.otf",
+        fuenteInclinada = true
     )
 
-    val lista: List<TemaApp> = listOf(Normal, SansTill)
+    // Auto de lujo deportivo: negro texturizado, verde
+    // metálico, gris cromo y dorado pálido solo en turno
+    // y ganador. Fuente Ninja Naruto (de fans, por sk89q).
+    val DiezDiecisiete = TemaApp(
+        id = "10_17",
+        nombre = "10/17",
+        background = Color(0xFF0A0C0B),
+        fondoSecundario = Color(0xFF141816),
+        surface = Color(0xFF101312),
+        primary = Color(0xFF0E9F6E),
+        onPrimary = Color(0xFF03130C),
+        secondary = Color(0xFFC7CDD1),
+        onSecondary = Color(0xFF101312),
+        border = Color(0xFF12B981),
+        text = Color(0xFFE8ECEA),
+        textSecondary = Color(0xFF9AA5A0),
+        buttonRadiusDp = 6,
+        cardRadiusDp = 6,
+        cardBorderWidthDp = 2,
+        skewDeg = 0f,
+        eliminatedAlpha = 0.25f,
+        gridColumns = 4,
+        usarSansForgetica = false,
+        acentoTurno = Color(0xFFD9C58A),
+        fondoTexturizado = true,
+        fuenteAsset = "fonts/ninja_naruto.b64",
+        fuenteArchivo = "njnaruto.ttf"
+    )
 
-    var actual: TemaApp by mutableStateOf(Normal)
+    val lista: List<TemaApp> = listOf(Neutral, SansTill, DiezDiecisiete)
+
+    // Neutral es el tema por defecto al instalar.
+    val porDefecto: TemaApp = Neutral
+
+    var actual: TemaApp by mutableStateOf(porDefecto)
         private set
 
-    // Fuente Sans Forgetica (RMIT, CC BY-NC) cargada desde assets.
-    var fuenteForgetica: FontFamily? = null
-        private set
+    // Fuentes propias ya cargadas, por id de tema.
+    private val fuentes = mutableMapOf<String, FontFamily?>()
 
     fun cargar(context: Context, prefs: SharedPreferences) {
-        val id = prefs.getString("tema", Normal.id)
-        actual = lista.firstOrNull { it.id == id } ?: Normal
-        if (fuenteForgetica == null) {
-            fuenteForgetica = cargarFuente(context)
+        val id = prefs.getString("tema", porDefecto.id)
+        // Un id viejo que ya no existe (p. ej. "normal" de la
+        // 3.0) cae al tema principal, Neutral.
+        actual = lista.firstOrNull { it.id == id } ?: porDefecto
+        lista.forEach { tema ->
+            if (tema.fuenteAsset != null && tema.id !in fuentes) {
+                fuentes[tema.id] = cargarFuente(context, tema)
+            }
         }
     }
 
@@ -109,14 +167,16 @@ object Temas {
         prefs.edit().putString("tema", tema.id).apply()
     }
 
-    // La fuente viaja en assets como texto base64 (el repo se
-    // sube como texto); se decodifica una vez a la caché.
-    private fun cargarFuente(context: Context): FontFamily? {
+    // Las fuentes viajan en assets como texto base64 (el repo
+    // se sube como texto); se decodifican una vez a la caché.
+    private fun cargarFuente(context: Context, tema: TemaApp): FontFamily? {
+        val asset = tema.fuenteAsset ?: return null
+        val archivo = tema.fuenteArchivo ?: return null
         return try {
-            val destino = File(context.cacheDir, "SansForgetica-Regular.otf")
+            val destino = File(context.cacheDir, archivo)
             if (!destino.exists() || destino.length() == 0L) {
                 val base64 = context.assets
-                    .open("fonts/sans_forgetica.b64")
+                    .open(asset)
                     .bufferedReader().readText()
                 destino.writeBytes(Base64.decode(base64, Base64.DEFAULT))
             }
@@ -126,14 +186,24 @@ object Temas {
         }
     }
 
-    // Tipografía del tema: Sans Forgetica con inclinación
-    // (aproxima el skewX de -7 grados sin romper el layout).
+    // Tipografía del tema. SansTill usa Sans Forgetica con
+    // inclinación (aproxima su skewX de -7 grados sin romper
+    // el layout); 10/17 usa Ninja Naruto tal cual. Si la
+    // fuente no cargó, SansTill cae a cursiva y 10/17 a la
+    // fuente normal del teléfono.
     fun tipografia(tema: TemaApp): Typography {
         val base = Typography()
-        if (!tema.usarSansForgetica) return base
-        val familia = fuenteForgetica ?: FontFamily.Cursive
-        fun estilo(s: TextStyle): TextStyle =
-            s.copy(fontFamily = familia, fontStyle = FontStyle.Italic)
+        if (tema.fuenteAsset == null) return base
+        val familia = fuentes[tema.id]
+            ?: if (tema.usarSansForgetica) FontFamily.Cursive else return base
+        fun estilo(s: TextStyle): TextStyle = s.copy(
+            fontFamily = familia,
+            fontStyle = if (tema.fuenteInclinada) {
+                FontStyle.Italic
+            } else {
+                FontStyle.Normal
+            }
+        )
         return Typography(
             displayLarge = estilo(base.displayLarge),
             displayMedium = estilo(base.displayMedium),

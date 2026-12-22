@@ -222,9 +222,9 @@ private fun DialogoInformacion(onCerrar: () -> Unit) {
     val version = remember {
         try {
             context.packageManager
-                .getPackageInfo(context.packageName, 0).versionName ?: "3.0"
+                .getPackageInfo(context.packageName, 0).versionName ?: "3.1"
         } catch (e: Exception) {
-            "3.0"
+            "3.1"
         }
     }
     AlertDialog(
@@ -237,7 +237,11 @@ private fun DialogoInformacion(onCerrar: () -> Unit) {
                     "El juego de Jony, Néstor y Erick, hecho entre los " +
                     "tres y solo para jugar entre ellos.\n\n" +
                     "Fuente del tema SansTill: Sans Forgetica, de RMIT " +
-                    "University (licencia CC BY-NC, uso no comercial)."
+                    "University (licencia CC BY-NC, uso no comercial).\n\n" +
+                    "Fuente del tema 10/17: Ninja Naruto, de sk89q " +
+                    "(fuente de fans, no oficial; uso personal o " +
+                    "comercial y distribución gratuita sin modificar, " +
+                    "según su readme)."
             )
         },
         confirmButton = {

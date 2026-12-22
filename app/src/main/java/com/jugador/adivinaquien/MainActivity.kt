@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.Modifier
 import com.jugador.adivinaquien.ui.AdivinaQuienApp
 import com.jugador.adivinaquien.ui.theme.Temas
@@ -21,7 +22,10 @@ class MainActivity : ComponentActivity() {
         Temas.cargar(this, prefs)
         setContent {
             val tema = Temas.actual
-            val esquema = darkColorScheme(
+            // Neutral es claro: su esquema también, para que
+            // diálogos y menús no salgan oscuros.
+            val esquema = if (tema.esClaro) {
+                lightColorScheme(
                 primary = tema.primary,
                 onPrimary = tema.onPrimary,
                 secondary = tema.secondary,
@@ -34,7 +38,23 @@ class MainActivity : ComponentActivity() {
                 surfaceVariant = tema.surface,
                 onSurfaceVariant = tema.textSecondary,
                 outline = tema.border
-            )
+                )
+            } else {
+                darkColorScheme(
+                primary = tema.primary,
+                onPrimary = tema.onPrimary,
+                secondary = tema.secondary,
+                onSecondary = tema.onSecondary,
+                tertiary = tema.border,
+                background = tema.background,
+                onBackground = tema.text,
+                surface = tema.surface,
+                onSurface = tema.text,
+                surfaceVariant = tema.surface,
+                onSurfaceVariant = tema.textSecondary,
+                outline = tema.border
+                )
+            }
             MaterialTheme(
                 colorScheme = esquema,
                 typography = Temas.tipografia(tema)

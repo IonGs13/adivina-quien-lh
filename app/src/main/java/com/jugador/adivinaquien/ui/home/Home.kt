@@ -144,7 +144,7 @@ internal fun HomeScreen(
                 },
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = Dorado,
-                    unfocusedBorderColor = Color(0xFF3A4560)
+                    unfocusedBorderColor = TextoSuave.copy(alpha = 0.55f)
                 ),
                 shape = RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 16.dp),
                 modifier = Modifier.fillMaxWidth()
@@ -260,7 +260,7 @@ internal fun PlayerCountScreen(
                     },
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Dorado,
-                        unfocusedBorderColor = Color(0xFF3A4560)
+                        unfocusedBorderColor = TextoSuave.copy(alpha = 0.55f)
                     ),
                     shape = RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 16.dp),
                     modifier = Modifier.fillMaxWidth()
