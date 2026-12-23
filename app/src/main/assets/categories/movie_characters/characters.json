@@ -1,0 +1,162 @@
+[
+  {
+    "id": "harry_potter",
+    "name": "Harry Potter",
+    "imagePath": "categories/movie_characters/harry_potter.webp.b64",
+    "category": "movie_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "hermione_granger",
+    "name": "Hermione Granger",
+    "imagePath": "categories/movie_characters/hermione_granger.webp.b64",
+    "category": "movie_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "darth_vader",
+    "name": "Darth Vader",
+    "imagePath": "categories/movie_characters/darth_vader.webp.b64",
+    "category": "movie_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "luke_skywalker",
+    "name": "Luke Skywalker",
+    "imagePath": "categories/movie_characters/luke_skywalker.webp.b64",
+    "category": "movie_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "jack_sparrow",
+    "name": "Jack Sparrow",
+    "imagePath": "categories/movie_characters/jack_sparrow.webp.b64",
+    "category": "movie_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "forrest_gump",
+    "name": "Forrest Gump",
+    "imagePath": "categories/movie_characters/forrest_gump.webp.b64",
+    "category": "movie_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "john_wick",
+    "name": "John Wick",
+    "imagePath": "categories/movie_characters/john_wick.webp.b64",
+    "category": "movie_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "james_bond",
+    "name": "James Bond",
+    "imagePath": "categories/movie_characters/james_bond.webp.b64",
+    "category": "movie_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "sherlock_holmes",
+    "name": "Sherlock Holmes",
+    "imagePath": "categories/movie_characters/sherlock_holmes.webp.b64",
+    "category": "movie_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "rocky",
+    "name": "Rocky Balboa",
+    "imagePath": "categories/movie_characters/rocky.webp.b64",
+    "category": "movie_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "neo",
+    "name": "Neo",
+    "imagePath": "categories/movie_characters/neo.webp.b64",
+    "category": "movie_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "katniss",
+    "name": "Katniss Everdeen",
+    "imagePath": "categories/movie_characters/katniss.webp.b64",
+    "category": "movie_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "gandalf",
+    "name": "Gandalf",
+    "imagePath": "categories/movie_characters/gandalf.webp.b64",
+    "category": "movie_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "pennywise",
+    "name": "Pennywise",
+    "imagePath": "categories/movie_characters/pennywise.webp.b64",
+    "category": "movie_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "ethan_hunt",
+    "name": "Ethan Hunt",
+    "imagePath": "categories/movie_characters/ethan_hunt.webp.b64",
+    "category": "movie_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "dominic_toretto",
+    "name": "Dominic Toretto",
+    "imagePath": "categories/movie_characters/dominic_toretto.webp.b64",
+    "category": "movie_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "aragorn",
+    "name": "Aragorn",
+    "imagePath": "categories/movie_characters/aragorn.webp.b64",
+    "category": "movie_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "legolas",
+    "name": "Legolas",
+    "imagePath": "categories/movie_characters/legolas.webp.b64",
+    "category": "movie_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "han_solo",
+    "name": "Han Solo",
+    "imagePath": "categories/movie_characters/han_solo.webp.b64",
+    "category": "movie_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "chewbacca",
+    "name": "Chewbacca",
+    "imagePath": "categories/movie_characters/chewbacca.webp.b64",
+    "category": "movie_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  }
+]
