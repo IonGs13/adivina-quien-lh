@@ -1,0 +1,162 @@
+[
+  {
+    "id": "minecraft",
+    "name": "Minecraft",
+    "imagePath": "categories/videogames/minecraft.webp.b64",
+    "category": "videogames",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "fortnite",
+    "name": "Fortnite",
+    "imagePath": "categories/videogames/fortnite.webp.b64",
+    "category": "videogames",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "pubg",
+    "name": "PUBG",
+    "imagePath": "categories/videogames/pubg.webp.b64",
+    "category": "videogames",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "gta_v",
+    "name": "Grand Theft Auto V",
+    "imagePath": "categories/videogames/gta_v.webp.b64",
+    "category": "videogames",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "zelda_breath_wild",
+    "name": "Zelda: Breath of the Wild",
+    "imagePath": "categories/videogames/zelda_breath_wild.webp.b64",
+    "category": "videogames",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "super_mario_bros",
+    "name": "Super Mario Bros.",
+    "imagePath": "categories/videogames/super_mario_bros.webp.b64",
+    "category": "videogames",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "pokemon_rojo_azul",
+    "name": "Pokémon Rojo y Azul",
+    "imagePath": "categories/videogames/pokemon_rojo_azul.webp.b64",
+    "category": "videogames",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "ea_fc_24",
+    "name": "EA Sports FC 24",
+    "imagePath": "categories/videogames/ea_fc_24.webp.b64",
+    "category": "videogames",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "apex_legends",
+    "name": "Apex Legends",
+    "imagePath": "categories/videogames/apex_legends.webp.b64",
+    "category": "videogames",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "halo",
+    "name": "Halo",
+    "imagePath": "categories/videogames/halo.webp.b64",
+    "category": "videogames",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "god_of_war",
+    "name": "God of War",
+    "imagePath": "categories/videogames/god_of_war.webp.b64",
+    "category": "videogames",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "the_last_of_us",
+    "name": "The Last of Us",
+    "imagePath": "categories/videogames/the_last_of_us.webp.b64",
+    "category": "videogames",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "red_dead_redemption_2",
+    "name": "Red Dead Redemption 2",
+    "imagePath": "categories/videogames/red_dead_redemption_2.webp.b64",
+    "category": "videogames",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "among_us",
+    "name": "Among Us",
+    "imagePath": "categories/videogames/among_us.webp.b64",
+    "category": "videogames",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "fall_guys",
+    "name": "Fall Guys",
+    "imagePath": "categories/videogames/fall_guys.webp.b64",
+    "category": "videogames",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "rocket_league",
+    "name": "Rocket League",
+    "imagePath": "categories/videogames/rocket_league.webp.b64",
+    "category": "videogames",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "league_of_legends",
+    "name": "League of Legends",
+    "imagePath": "categories/videogames/league_of_legends.webp.b64",
+    "category": "videogames",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "valorant",
+    "name": "Valorant",
+    "imagePath": "categories/videogames/valorant.webp.b64",
+    "category": "videogames",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "counter_strike_2",
+    "name": "Counter-Strike 2",
+    "imagePath": "categories/videogames/counter_strike_2.webp.b64",
+    "category": "videogames",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "street_fighter_ii",
+    "name": "Street Fighter II",
+    "imagePath": "categories/videogames/street_fighter_ii.webp.b64",
+    "category": "videogames",
+    "focalY": 0.5,
+    "focalX": 0.5
+  }
+]

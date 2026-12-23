@@ -1,0 +1,162 @@
+[
+  {
+    "id": "walter_white",
+    "name": "Walter White",
+    "imagePath": "categories/series_characters/walter_white.webp.b64",
+    "category": "series_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "eleven",
+    "name": "Eleven",
+    "imagePath": "categories/series_characters/eleven.webp.b64",
+    "category": "series_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "jon_snow",
+    "name": "Jon Snow",
+    "imagePath": "categories/series_characters/jon_snow.webp.b64",
+    "category": "series_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "daenerys_targaryen",
+    "name": "Daenerys Targaryen",
+    "imagePath": "categories/series_characters/daenerys_targaryen.webp.b64",
+    "category": "series_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "michael_scott",
+    "name": "Michael Scott",
+    "imagePath": "categories/series_characters/michael_scott.webp.b64",
+    "category": "series_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "chandler_bing",
+    "name": "Chandler Bing",
+    "imagePath": "categories/series_characters/chandler_bing.webp.b64",
+    "category": "series_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "rachel_green",
+    "name": "Rachel Green",
+    "imagePath": "categories/series_characters/rachel_green.webp.b64",
+    "category": "series_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "tony_soprano",
+    "name": "Tony Soprano",
+    "imagePath": "categories/series_characters/tony_soprano.webp.b64",
+    "category": "series_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "dexter_morgan",
+    "name": "Dexter Morgan",
+    "imagePath": "categories/series_characters/dexter_morgan.webp.b64",
+    "category": "series_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "rick_grimes",
+    "name": "Rick Grimes",
+    "imagePath": "categories/series_characters/rick_grimes.webp.b64",
+    "category": "series_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "wednesday_addams",
+    "name": "Wednesday Addams",
+    "imagePath": "categories/series_characters/wednesday_addams.webp.b64",
+    "category": "series_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "saul_goodman",
+    "name": "Saul Goodman",
+    "imagePath": "categories/series_characters/saul_goodman.webp.b64",
+    "category": "series_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "tyrion",
+    "name": "Tyrion Lannister",
+    "imagePath": "categories/series_characters/tyrion.webp.b64",
+    "category": "series_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "arya",
+    "name": "Arya Stark",
+    "imagePath": "categories/series_characters/arya.webp.b64",
+    "category": "series_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "geralt",
+    "name": "Geralt de Rivia",
+    "imagePath": "categories/series_characters/geralt.webp.b64",
+    "category": "series_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "loki",
+    "name": "Loki",
+    "imagePath": "categories/series_characters/loki.webp.b64",
+    "category": "series_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "sheldon",
+    "name": "Sheldon Cooper",
+    "imagePath": "categories/series_characters/sheldon.webp.b64",
+    "category": "series_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "homelander",
+    "name": "Homelander",
+    "imagePath": "categories/series_characters/homelander.webp.b64",
+    "category": "series_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "beth_harmon",
+    "name": "Beth Harmon",
+    "imagePath": "categories/series_characters/beth_harmon.webp.b64",
+    "category": "series_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "barry_allen",
+    "name": "Barry Allen",
+    "imagePath": "categories/series_characters/barry_allen.webp.b64",
+    "category": "series_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  }
+]
