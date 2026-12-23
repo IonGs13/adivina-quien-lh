@@ -139,3 +139,124 @@ Procedencia de cada imagen guardada dentro de la app. La app NO usa estas direcc
 - **Scooby-Doo** (actual): https://upload.wikimedia.org/wikipedia/en/5/53/Scooby-Doo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled — Descargó bien y se reconoce al instante; se queda la actual (con recorte cuadrado según focal).
 - **Tom** (actual): https://upload.wikimedia.org/wikipedia/en/f/f6/Tom_Tom_and_Jerry.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled — Descargó bien y se reconoce al instante; se queda la actual (con recorte cuadrado según focal).
 - **Jerry** (actual): https://upload.wikimedia.org/wikipedia/en/2/2f/Jerry_Mouse.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled — Descargó bien y se reconoce al instante; se queda la actual (con recorte cuadrado según focal).
+
+## Imágenes mejoradas en la 3.4 (2026-12-23)
+
+Portadas completas encajadas sin recortar (Series, Videojuegos, Interestelar), logos completos (Marcas) y personajes/animales/historia con cabeza y parte del cuerpo visibles, a pedido de Erick tras probar la 3.3.
+
+### animals
+
+- **Ballena azul** (sustituida en 3.4): https://www.americanoceans.org/wp-content/uploads/2023/09/how-big-is-a-blue-whales-brain-2048x1365.jpeg
+- **Caballo** (sustituida en 3.4): https://1x.com/images/user/74ba722f4790829863baed6f3ffc6f16-sd.jpg
+- **Canguro** (sustituida en 3.4): https://media.australian.museum/media/dd/thumbnails/images/Red_Kangaroo_Peter_and_Shelly_some_rights_res.width-1200.c03bc40.jpg
+- **Cocodrilo** (sustituida en 3.4): https://worldanimalfoundation.org/wp-content/uploads/2026/03/Crocodile_202604161459-1024x572.webp
+- **Delfín** (sustituida en 3.4): https://outforia.com/wp-content/uploads/2021/10/bottlenose-dolphin.jpg
+- **Elefante** (sustituida en 3.4): https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Elefante_africano_de_sabana_%28Loxodonta_africana%29%2C_parque_nacional_de_Amboseli%2C_Kenia%2C_2024-05-22%2C_DD_07.jpg/960px-Elefante_africano_de_sabana_%28Loxodonta_africana%29%2C_parque_nacional_de_Amboseli%2C_Kenia%2C_2024-05-22%2C_DD_07.jpg
+- **Jirafa** (sustituida en 3.4): https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Giraffe_Mikumi_National_Park.jpg/960px-Giraffe_Mikumi_National_Park.jpg
+- **Perro** (sustituida en 3.4): https://images.squarespace-cdn.com/content/v1/58a3454d6a496386e525cbbc/1748879520628-POSRMC6NO905RJMQKRS5/martha-1336.JPG?format=2500w
+
+### brands
+
+- **Adidas** (sustituida en 3.4): https://cdn.pnggallery.com/wp-content/uploads/adidas-logo-01.png
+- **Amazon** (sustituida en 3.4): https://images.seeklogo.com/logo-png/53/1/amazon-logo-png_seeklogo-532830.png
+- **Apple** (sustituida en 3.4): https://logospng.org/download/apple/logo-apple-4096.png
+- **Coca-Cola** (sustituida en 3.4): https://images.seeklogo.com/logo-png/40/1/coca-cola-logo-png_seeklogo-406749.png?v=1957206897921254488
+- **Disney** (sustituida en 3.4): https://brandlogos.net/wp-content/uploads/2014/12/disney-logo_brandlogos.net_yiqww-512x216.png
+- **Ferrari** (sustituida en 3.4): https://seeklogo.com/images/F/ferrari-logo-B1FF81BEFD-seeklogo.com.png
+- **Google** (sustituida en 3.4): https://pngset.com/images/google-icon-google-logo-design-flaws-symbol-trademark-text-number-transparent-png-144110.png
+- **KFC** (sustituida en 3.4): https://seeklogo.com/images/K/kfc-logo-8E101365CC-seeklogo.com.png
+- **LEGO** (sustituida en 3.4): https://images.seeklogo.com/logo-png/49/1/lego-logo-png_seeklogo-493625.png
+- **McDonald's** (sustituida en 3.4): https://images.seeklogo.com/logo-png/29/1/mcdonalds-golden-arches-logo-png_seeklogo-299129.png
+- **Meta** (sustituida en 3.4): https://logos-world.net/wp-content/uploads/2021/10/Meta-facebook-Logo-700x394.png
+- **Microsoft** (sustituida en 3.4): https://www.downloadsource.net/image/uploaded/PNGPIX-COM-Microsoft-Logo-PNG-Transparent-1.png?fit=max&fm=webp&s=90e2d01087e251cde112fb2d61bd2a8c
+- **Netflix** (sustituida en 3.4): https://logos-world.net/wp-content/uploads/2020/04/Netflix-Symbol.png
+- **Nike** (sustituida en 3.4): https://marinamall.ae/wp-content/uploads/2024/06/Nike.png
+- **Pepsi** (sustituida en 3.4): https://cdn.freebiesupply.com/logos/large/2x/pepsi-5-logo-png-transparent.png
+- **Samsung** (sustituida en 3.4): https://cdn.freebiesupply.com/images/thumbs/2x/samsung-logo.png
+- **Spotify** (sustituida en 3.4): https://seeklogo.com/images/S/spotify-2014-logo-5D387F3EE1-seeklogo.com.png
+- **Toyota** (sustituida en 3.4): https://crystalpng.com/wp-content/uploads/2025/07/TOYOTA-768x768.png
+- **WhatsApp** (sustituida en 3.4): https://pngteam.com/images/whatsapp-png-1000x1000_b6bec25d_transparent_20269a.png.png
+- **YouTube** (sustituida en 3.4): https://pngset.com/images/youtube-logo-free-download-first-aid-symbol-trademark-label-transparent-png-2039716.png
+
+### game_characters
+
+- **Ezio Auditore** (sustituida en 3.4): https://i.pinimg.com/originals/ca/32/a7/ca32a7554251d214ceeb2dde93093421.jpg
+- **Kratos** (sustituida en 3.4): https://i.pinimg.com/originals/5d/be/7c/5dbe7c75773809443908f453de77d18e.png
+- **Lara Croft** (sustituida en 3.4): https://files.vgtimes.com/si/post_126800_1x1_fr.webp
+- **Link** (sustituida en 3.4): https://wallpapers.com/images/hd/link-in-botw-armor-png-vbl71-itfq7ni3x653si3k.jpg
+- **Master Chief** (sustituida en 3.4): https://wpassets.halowaypoint.com/wp-content/2022/12/JoshEstaway-Chief-2048x1152.jpg
+- **Pac-Man** (sustituida en 3.4): https://media.craiyon.com/2025-09-16/uO7ogzR5RtKCDUn5IVtFNQ.webp
+- **Samus Aran** (sustituida en 3.4): https://static.wikitide.net/4tourneywiki/d/d6/Samus_Aran.png
+- **Sonic** (sustituida en 3.4): https://artfiles.alphacoders.com/158/thumb-800-158569.png
+- **Spyro** (sustituida en 3.4): https://images.gamebanana.com/img/ss/requests/694466139886e.jpg
+- **Zelda** (sustituida en 3.4): https://www.nintendo.com/my/games/zelda/totk/edition/assets/img/img_about_2.webp
+
+### history
+
+- **Leonardo da Vinci** (sustituida en 3.4): https://www.grupodauro.com/webs-libros/leonardo/leonardo-portrait-dark.png
+- **Miguel Hidalgo** (sustituida en 3.4): https://upload.wikimedia.org/wikipedia/commons/d/d6/Miguel_Hidalgo_retrato.png
+- **Napoleón** (sustituida en 3.4): https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Bonaparte_premier_Consul_G%C3%A9rard_Chantilly.jpg/960px-Bonaparte_premier_Consul_G%C3%A9rard_Chantilly.jpg
+
+### movie_characters
+
+- **Aragorn** (sustituida en 3.4): https://p4.wallpaperbetter.com/wallpaper/728/955/794/the-lord-of-the-rings-aragorn-viggo-mortensen-anduril-wallpaper-preview.jpg
+- **Gandalf** (sustituida en 3.4): https://prod.assets.earlygamecdn.com/images/Gandalf.jpg?transform=Gallery+Item+Webp
+- **Legolas** (sustituida en 3.4): https://cdn.filmtotaal.nl/images/thumbnails/ft-1086087-980x551.jpg
+- **Pennywise** (sustituida en 3.4): https://geektyrant.com/news/bill-skarsgard-comments-on-his-pennywise-vs-tim-currys?format=750w
+
+### movies
+
+- **Interestelar** (sustituida en 3.4): https://image.tmdb.org/t/p/w500/yQvGrMoipbRoddT0ZR8tPoR7NfX.jpg
+
+### series
+
+- **Arrow** (sustituida en 3.4): https://cdn.wallpapersafari.com/4/55/WuCswe.jpg
+- **The Big Bang Theory** (sustituida en 3.4): https://image.tmdb.org/t/p/original/xyNgYYvKtCqSydbJMC5RkKkf9uk.jpg
+- **Bob Esponja** (sustituida en 3.4): https://image.tmdb.org/t/p/original/bFhdL2H7n7WDh1YdDvgxKYUtIJM.jpg
+- **Breaking Bad** (sustituida en 3.4): https://artworks.thetvdb.com/banners/posters/81189-13.jpg
+- **Brooklyn Nine-Nine** (sustituida en 3.4): https://images.theposterdb.com/prod/public/images/posters/optimized/shows/8476/season_c/R5mvlaYrR8GSDR1HrATFunFMnRex7jZHfrfAS5vg.webp
+- **Cobra Kai** (sustituida en 3.4): https://cinemadailyus.com/wp-content/uploads/2022/03/Cobra-kai-768x975.jpg
+- **Cómo conocí a tu madre** (sustituida en 3.4): https://image.tmdb.org/t/p/w500/9TbZ6p6jaLoRVULR9OjD74ab8bo.jpg
+- **Doctor Who** (sustituida en 3.4): https://m.media-amazon.com/images/M/MV5BZWJhYjFmZDEtNTVlYy00NGExLWJhZWItNTAxODY5YTc3MDFmXkEyXkFqcGdeQXVyMTkxNjUyNQ@@._V1_FMjpg_UX1000_.jpg
+- **El juego del calamar** (sustituida en 3.4): https://image.tmdb.org/t/p/original/j2iPYxEIoiwimelbNiADmsQohs6.jpg
+- **Loki** (sustituida en 3.4): https://lumiere-a.akamaihd.net/v1/images/16_arch_teaserposter2_1sht_displus_uk_9c59f6a1.jpeg?region=0%2C0%2C743%2C1100
+- **Lost** (sustituida en 3.4): https://i.ebayimg.com/images/g/EHsAAOSw32tinc7Z/s-l1600.jpg
+- **Peaky Blinders** (sustituida en 3.4): https://image.tmdb.org/t/p/w500/wfD5hDb61sS203D0te7JbIzeyQe.jpg
+- **Sherlock** (sustituida en 3.4): https://image.tmdb.org/t/p/original/frmk30Hf3W2gajGNbMfg3t1Wrx3.jpg
+- **Los Simpson** (sustituida en 3.4): https://d2v0nk2fa5fdyv.cloudfront.net/my-context/0001/03/a252c7b4fa027c64aef260294340394fb25bfcee.jpeg
+- **Stranger Things** (sustituida en 3.4): https://wallpapercave.com/dwp2x/wp3622803.jpg
+- **The Boys** (sustituida en 3.4): https://www.joblo.com/wp-content/uploads/2021/05/The-Boys-poster-913.jpg
+- **The Crown** (sustituida en 3.4): https://www.dolby.com/siteassets/xf-site/content-detail-pages/thecrowns4boxshot_1280x1920_en.jpg
+- **The Witcher** (sustituida en 3.4): https://assets.benable.com/rec_object_photos/2565382/full_size/2aee0fe3d03d30105338
+- **The Umbrella Academy** (sustituida en 3.4): https://image.tmdb.org/t/p/w500/scZlQQYnDVlnpxFTxaIv2g0BWnL.jpg
+- **Vikingos** (sustituida en 3.4): https://image.tmdb.org/t/p/original/bAVXOZanwqHvQcvjMw26W9SBuKN.jpg
+
+### series_characters
+
+- **Barry Allen** (sustituida en 3.4): https://www.tvinsider.com/wp-content/uploads/images/content/promos/The_flash_0512.jpg
+- **Geralt de Rivia** (sustituida en 3.4): https://the-witcher.hypnoweb.net/photo/302/14/ok/61-cappie02.jpg
+- **Homelander** (sustituida en 3.4): https://www.tvinsider.com/wp-content/uploads/2020/08/homelander-the-boys-antony-starr-980x570.jpg
+- **Sheldon Cooper** (sustituida en 3.4): https://www.thenews.com.pk/assets/uploads/updates/2021-02-11/788557_3950007_sheldon_updates.jpg
+
+### videogames
+
+- **Among Us** (sustituida en 3.4): https://yt3.ggpht.com/5qSBwC_x0BVzaVQ4n6cfvRZc5REeX0WVeA10-fCfnFrcJUZ95CVfm2a-jB7VeyA525ZridL8b-k=s800-c-k-c0x00ffffff-no-rj
+- **Apex Legends** (sustituida en 3.4): https://playtracker.net/cdn-cgi/image/format=auto/https://playtracker-apollo.fra1.cdn.digitaloceanspaces.com/thumbnails/game_thumb_125209.jpg
+- **Counter-Strike 2** (sustituida en 3.4): https://playlink.epal.gg/_next/image?url=https%3A%2F%2Fstatic-oss.epal.gg%2Fdata%2Fstatic%2Fv2%2Fimg10_CounterStrike2.png&w=1920&q=75
+- **EA Sports FC 24** (sustituida en 3.4): https://static-01.daraz.pk/p/eeabc90d3975cfe1da0934079efa4246.jpg
+- **Fall Guys** (sustituida en 3.4): https://cdn.displate.com/artwork/2026-03-01/185d4e35-5eb7-4927-898b-5691fbf14b77.jpg?speedsize=w_480
+- **Fortnite** (sustituida en 3.4): https://image.api.playstation.com/cdn/UP1477/CUSA07022_00/dbyeMZ0RZx4SbtEDOE3QUBmovH7z2VBPqYiq0k6cAEMw0BjPXiYxTxPTlaCbXbQj.png
+- **God of War** (sustituida en 3.4): https://assets.mycast.io/actor_images/actor-god-of-war-2018-video-game-266504_large.jpg
+- **Grand Theft Auto V** (sustituida en 3.4): https://storage.moegirl.org.cn/moegirl/commons/a/af/GTA5_Box_Art.jpg!/fw/1200/watermark/url/L21vZWdpcmwvd2F0ZXJtYXJrLnBuZw==/align/southeast/margin/10x10/opacity/50?v=20200905181908
+- **Halo** (sustituida en 3.4): https://cdn.awsli.com.br/2500x2500/138/138431/produto/382779037/mxx-763-g-gcz6ag6crd.jpg
+- **League of Legends** (sustituida en 3.4): https://cdn.nivoli.com/rpggamers/images/games/14813/2054b617ac11f24e23d62e05f85303d4.jpg
+- **Minecraft** (sustituida en 3.4): https://playtracker.net/cdn-cgi/image/format=auto/https://playtracker-apollo.fra1.cdn.digitaloceanspaces.com/thumbnails/game_thumb_7848.jpg
+- **Pokémon Rojo y Azul** (sustituida en 3.4): https://tiermaker.com/images/templates/pokemon-route-1-themes-620093/6200931656677487.png
+- **PUBG** (sustituida en 3.4): https://image.api.playstation.com/vulcan/ap/rnd/202504/1604/b4b87eb735d738ae903e018ea687de1778dc4b53d05b3edf.png
+- **Red Dead Redemption 2** (sustituida en 3.4): https://assets.fontsinuse.com/static/use-media-items/104/103828/upto-700xauto/69b54f75/reddeadredemption2.jpeg
+- **Rocket League** (sustituida en 3.4): https://baseball9.io/data/image/game/rocket-league/rocket-league.png
+- **Street Fighter II** (sustituida en 3.4): https://www.museumofplay.org/app/uploads/2021/08/street-fighter-sq.jpg
+- **Super Mario Bros.** (sustituida en 3.4): https://images.nintendolife.com/ce9ac7bfe7c26/eu.large.jpg
+- **The Last of Us** (sustituida en 3.4): https://www.sidequesting.com/wp-content/uploads/The-last-of-us-cover.jpg
+- **Valorant** (sustituida en 3.4): https://www.teamtavern.net/images/games/valorant.webp
+- **Zelda: Breath of the Wild** (sustituida en 3.4): https://bdjogos.com.br/capas/438-the-legend-of-zelda-breath-of-the-wild-nintendo-switch-capa-1.jpg
