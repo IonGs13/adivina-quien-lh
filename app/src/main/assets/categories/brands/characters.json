@@ -1,0 +1,162 @@
+[
+  {
+    "id": "nike",
+    "name": "Nike",
+    "imagePath": "categories/brands/nike.webp.b64",
+    "category": "brands",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "adidas",
+    "name": "Adidas",
+    "imagePath": "categories/brands/adidas.webp.b64",
+    "category": "brands",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "apple",
+    "name": "Apple",
+    "imagePath": "categories/brands/apple.webp.b64",
+    "category": "brands",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "samsung",
+    "name": "Samsung",
+    "imagePath": "categories/brands/samsung.webp.b64",
+    "category": "brands",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "coca_cola",
+    "name": "Coca-Cola",
+    "imagePath": "categories/brands/coca_cola.webp.b64",
+    "category": "brands",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "pepsi",
+    "name": "Pepsi",
+    "imagePath": "categories/brands/pepsi.webp.b64",
+    "category": "brands",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "mcdonalds",
+    "name": "McDonald's",
+    "imagePath": "categories/brands/mcdonalds.webp.b64",
+    "category": "brands",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "kfc",
+    "name": "KFC",
+    "imagePath": "categories/brands/kfc.webp.b64",
+    "category": "brands",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "netflix",
+    "name": "Netflix",
+    "imagePath": "categories/brands/netflix.webp.b64",
+    "category": "brands",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "disney",
+    "name": "Disney",
+    "imagePath": "categories/brands/disney.webp.b64",
+    "category": "brands",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "google",
+    "name": "Google",
+    "imagePath": "categories/brands/google.webp.b64",
+    "category": "brands",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "microsoft",
+    "name": "Microsoft",
+    "imagePath": "categories/brands/microsoft.webp.b64",
+    "category": "brands",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "amazon",
+    "name": "Amazon",
+    "imagePath": "categories/brands/amazon.webp.b64",
+    "category": "brands",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "meta",
+    "name": "Meta",
+    "imagePath": "categories/brands/meta.webp.b64",
+    "category": "brands",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "whatsapp",
+    "name": "WhatsApp",
+    "imagePath": "categories/brands/whatsapp.webp.b64",
+    "category": "brands",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "youtube",
+    "name": "YouTube",
+    "imagePath": "categories/brands/youtube.webp.b64",
+    "category": "brands",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "spotify",
+    "name": "Spotify",
+    "imagePath": "categories/brands/spotify.webp.b64",
+    "category": "brands",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "toyota",
+    "name": "Toyota",
+    "imagePath": "categories/brands/toyota.webp.b64",
+    "category": "brands",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "ferrari",
+    "name": "Ferrari",
+    "imagePath": "categories/brands/ferrari.webp.b64",
+    "category": "brands",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "lego",
+    "name": "LEGO",
+    "imagePath": "categories/brands/lego.webp.b64",
+    "category": "brands",
+    "focalY": 0.5,
+    "focalX": 0.5
+  }
+]

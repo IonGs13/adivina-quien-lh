@@ -1,0 +1,162 @@
+[
+  {
+    "id": "leon",
+    "name": "León",
+    "imagePath": "categories/animals/leon.webp.b64",
+    "category": "animals",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "elefante",
+    "name": "Elefante",
+    "imagePath": "categories/animals/elefante.webp.b64",
+    "category": "animals",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "jirafa",
+    "name": "Jirafa",
+    "imagePath": "categories/animals/jirafa.webp.b64",
+    "category": "animals",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "tigre",
+    "name": "Tigre",
+    "imagePath": "categories/animals/tigre.webp.b64",
+    "category": "animals",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "oso_polar",
+    "name": "Oso polar",
+    "imagePath": "categories/animals/oso_polar.webp.b64",
+    "category": "animals",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "panda",
+    "name": "Panda",
+    "imagePath": "categories/animals/panda.webp.b64",
+    "category": "animals",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "koala",
+    "name": "Koala",
+    "imagePath": "categories/animals/koala.webp.b64",
+    "category": "animals",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "canguro",
+    "name": "Canguro",
+    "imagePath": "categories/animals/canguro.webp.b64",
+    "category": "animals",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "pinguino",
+    "name": "Pingüino",
+    "imagePath": "categories/animals/pinguino.webp.b64",
+    "category": "animals",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "buho",
+    "name": "Búho",
+    "imagePath": "categories/animals/buho.webp.b64",
+    "category": "animals",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "aguila",
+    "name": "Águila",
+    "imagePath": "categories/animals/aguila.webp.b64",
+    "category": "animals",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "tiburon",
+    "name": "Tiburón",
+    "imagePath": "categories/animals/tiburon.webp.b64",
+    "category": "animals",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "delfin",
+    "name": "Delfín",
+    "imagePath": "categories/animals/delfin.webp.b64",
+    "category": "animals",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "ballena_azul",
+    "name": "Ballena azul",
+    "imagePath": "categories/animals/ballena_azul.webp.b64",
+    "category": "animals",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "caballo",
+    "name": "Caballo",
+    "imagePath": "categories/animals/caballo.webp.b64",
+    "category": "animals",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "perro",
+    "name": "Perro",
+    "imagePath": "categories/animals/perro.webp.b64",
+    "category": "animals",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "gato",
+    "name": "Gato",
+    "imagePath": "categories/animals/gato.webp.b64",
+    "category": "animals",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "chimpance",
+    "name": "Chimpancé",
+    "imagePath": "categories/animals/chimpance.webp.b64",
+    "category": "animals",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "cocodrilo",
+    "name": "Cocodrilo",
+    "imagePath": "categories/animals/cocodrilo.webp.b64",
+    "category": "animals",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "cobra",
+    "name": "Cobra",
+    "imagePath": "categories/animals/cobra.webp.b64",
+    "category": "animals",
+    "focalY": 0.5,
+    "focalX": 0.5
+  }
+]
