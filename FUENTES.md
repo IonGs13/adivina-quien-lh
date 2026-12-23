@@ -260,3 +260,93 @@ Portadas completas encajadas sin recortar (Series, Videojuegos, Interestelar), l
 - **The Last of Us** (sustituida en 3.4): https://www.sidequesting.com/wp-content/uploads/The-last-of-us-cover.jpg
 - **Valorant** (sustituida en 3.4): https://www.teamtavern.net/images/games/valorant.webp
 - **Zelda: Breath of the Wild** (sustituida en 3.4): https://bdjogos.com.br/capas/438-the-legend-of-zelda-breath-of-the-wild-nintendo-switch-capa-1.jpg
+
+## Sustituidas en 3.5
+
+### animals
+
+- **Ballena azul** (sustituida en 3.5): https://upload.wikimedia.org/wikipedia/commons/1/1c/Anim1754_-_Flickr_-_NOAA_Photo_Library.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original
+- **Cocodrilo** (sustituida en 3.5): https://upload.wikimedia.org/wikipedia/commons/b/bd/Nile_crocodile_head.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original
+- **Jirafa** (sustituida en 3.5): https://upload.wikimedia.org/wikipedia/commons/9/9e/Giraffe_Mikumi_National_Park.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original
+- **Tigre** (sustituida en 3.5): https://upload.wikimedia.org/wikipedia/commons/b/b0/Bengal_tiger_%28Panthera_tigris_tigris%29_female_3_crop.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original
+
+### animated
+
+- **Dory** (sustituida en 3.5): https://attic.sh/0nfjtpbslfjgnkpauvo0ji8w6g7r
+- **Elsa** (sustituida en 3.5): https://bracatus.com/wp-content/uploads/2017/09/Disney-Frozen-00.jpg
+
+### anime
+
+- **Eren Jaeger** (sustituida en 3.5): https://wallpapers.com/images/hd/eren-yeager-d-eg46i99qm37hr1hd.png
+- **L** (sustituida en 3.5): https://i.ytimg.com/vi/iE2ATKpb4j4/maxresdefault.jpg
+- **Naruto** (sustituida en 3.5): https://images-ng.pixai.art/ji/orig/417a0077-827e-446e-91a5-2be780336c74
+- **Nezuko** (sustituida en 3.5): https://www.dexerto.com/cdn-cgi/image/width=1200,quality=75,format=auto/https://s3.us-east-1.amazonaws.com/dexerto-assets-production-cbbdf288/uploads/2020/09/25173211/nezuko-kamado-in-demon-slayer-anime-episode-23.jpg
+
+### celebrities
+
+- **Bad Bunny** (sustituida en 3.5): https://elcomercio.pe/resizer/v2/GRMOEOHGGNDUTORK3UVAZPL5XM.jpg?auth=3be32afca851dc9c960d5862c22a21b8c3c39db7f29ff8c10f5f77f3f7be1f11&width=980&height=528&quality=75&smart=true
+- **Jennifer Lopez** (sustituida en 3.5): https://upload.wikimedia.org/wikipedia/commons/6/6e/Jennifer_Lopez_at_the_2025_Sundance_Film_Festival_%28cropped_3%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original
+- **Serena Williams** (sustituida en 3.5): https://upload.wikimedia.org/wikipedia/commons/9/98/Serena-Smiling-2020.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original
+
+### game_characters
+
+- **Creeper** (sustituida en 3.5): https://upload.wikimedia.org/wikipedia/commons/a/a9/Minecraft_Creeper_%28Crop%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original
+- **Luigi** (sustituida en 3.5): https://mario.wiki.gallery/images/thumb/d/d8/PN_Luigi_Hands_Up_Artwork.png/690px-PN_Luigi_Hands_Up_Artwork.png?20251128131512
+- **Mario** (sustituida en 3.5): https://supermariorun.com/assets/img/stage/mario03.png
+- **Master Chief** (sustituida en 3.5): https://i.blogs.es/5c9a6e/607052/1024_682.webp
+- **Pikachu** (sustituida en 3.5): https://images.wikidexcdn.net/mwuploads/wikidex/5/57/latest/20150406002120/Artwork_Pikachu_PRW.png
+- **Steve** (sustituida en 3.5): https://wallpapers.com/images/hd/minecraft-steve-character-png-sgy59-7gyixw94q01zxppd.png
+- **Yoshi** (sustituida en 3.5): https://vignette.wikia.nocookie.net/mario/images/0/0d/Art_Yoshi_CF_Ultimate.png/revision/latest?cb=20190111220229&path-prefix=fr
+
+### heroes
+
+- **Deadpool** (sustituida en 3.5): https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/7daad45f-a256-4c49-a5f8-57ed46517dc9/df4dxg2-206e33b4-9d18-4b9b-845e-25d51133575b.jpg/v1/fit/w_1280,h_1920/deadpool_by_threeoak_df4dxg2.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTkyMCIsInBhdGgiOiIvZi83ZGFhZDQ1Zi1hMjU2LTRjNDktYTVmOC01N2VkNDY1MTdkYzkvZGY0ZHhnMi0yMDZlMzNiNC05ZDE4LTRiOWItODQ1ZS0yNWQ1MTEzMzU3NWIuanBnIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.tNyAcgdRP2jQqeUepxlTyoexgdyibMP0YRkv-Q1l1F8
+- **Hulk** (sustituida en 3.5): https://img.goodfon.com/original/3072x1920/9/9d/hulk-marvel-look.jpg
+- **Spider-Man** (sustituida en 3.5): https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/3c3d0395-ed55-4580-8025-1823ef5323b9/dimvkxe-b164b7ff-cc78-44ad-9540-cfe893e66f08.jpg/v1/fit/w_832,h_1152/spider_man_2_by_batboyjw333333_dimvkxe.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTE1MiIsInBhdGgiOiIvZi8zYzNkMDM5NS1lZDU1LTQ1ODAtODAyNS0xODIzZWY1MzIzYjkvZGltdmt4ZS1iMTY0YjdmZi1jYzc4LTQ0YWQtOTU0MC1jZmU4OTNlNjZmMDguanBnIiwid2lkdGgiOiI8PTgzMiJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.-EpT0xCFDxINzULPXFWaMzbK6f0l3mRLVHV8pDiZQs8
+
+### history
+
+- **Alejandro Magno** (sustituida en 3.5): https://i.etsystatic.com/31460528/r/il/7ba1bf/3836687672/il_fullxfull.3836687672_j3j7.jpg
+- **Cleopatra** (sustituida en 3.5): https://d3d00swyhr67nd.cloudfront.net/_source/artuk_stories/725px-Cleopatra-John_William_Waterhouse.jpg
+- **Julio César** (sustituida en 3.5): https://upload.wikimedia.org/wikipedia/commons/6/62/Retrato_de_Julio_C%C3%A9sar_%2826724093101%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original
+- **Nelson Mandela** (sustituida en 3.5): https://upload.wikimedia.org/wikipedia/commons/0/02/Nelson_Mandela_1994.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original
+
+### movie_characters
+
+- **Chewbacca** (sustituida en 3.5): https://thepopinsider.com/wp-content/uploads/sites/6/2019/05/Lucasfilm_StarWars_Chewbacca-768x576.jpg
+- **Dominic Toretto** (sustituida en 3.5): https://wallpapercave.com/dwp2x/wp6073177.jpg
+- **Ethan Hunt** (sustituida en 3.5): https://image.tmdb.org/t/p/w780//w34DVegZ912E3jg7WFtZSC7B9yD.jpg
+- **Harry Potter** (sustituida en 3.5): https://trikky.ru/wp-content/blogs.dir/1/files/2020/07/08/2020-07-08-18-34-56-768x1041.jpg
+- **Hermione Granger** (sustituida en 3.5): https://cdn.wallpapersafari.com/79/0/Im7Rsc.jpg
+- **Katniss Everdeen** (sustituida en 3.5): https://upload.wikimedia.org/wikipedia/commons/7/74/Katniss_Everdeen_%28Jennifer_Lawrence%29_figure_at_Madame_Tussauds_London_%2831139647115%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original
+- **Luke Skywalker** (sustituida en 3.5): https://m.media-amazon.com/images/M/MV5BMTk3MDc3MDg4N15BMl5BanBnXkFtZTcwMzYxMzA4NA@@._V1_SY1000_CR0,0,1513,1000_AL_.jpg
+- **Rocky Balboa** (sustituida en 3.5): https://cinefrog.com/api/files/e6431574-ec0e-11f1-b938-920008209d1c?w=1200&q=85&fmt=jpeg
+
+### movies
+
+- **Avatar** (sustituida en 3.5): https://cineamo-tmdb.b-cdn.net/t/p/w780/Ar5ILNML7N3qcakoBu5FY13Y1iy.jpg?width=640
+- **Avengers: Endgame** (sustituida en 3.5): https://mmedia.eluniversal.com/18013/avengers-22346.jpg
+- **Batman: El caballero de la noche** (sustituida en 3.5): https://image.tmdb.org/t/p/original/5GTnnwpF1aj2kc91IogJHSn229K.jpg
+- **Buscando a Nemo** (sustituida en 3.5): https://cinephilecorner.com/wp-content/uploads/2024/10/finding-nemo-movie-2003.webp
+- **Coco** (sustituida en 3.5): https://img.bobshop.co.za/f_auto,c_fit,w_900,h_900,d_notfound.png/https%3A%2F%2Fcdn.shopify.com%2Fs%2Ffiles%2F1%2F2356%2F1293%2Fproducts%2FDisney_s_Coco.jpg%3Fv%3D1558989757
+- **Frozen** (sustituida en 3.5): https://cdn.quotesgram.com/img/42/92/583717432-disney-frozen-movie.jpg
+- **Gladiador** (sustituida en 3.5): https://image.tmdb.org/t/p/original/aDb548BOkFfI4nFm0kx8A3Ezh7H.jpg
+- **Harry Potter y la piedra filosofal** (sustituida en 3.5): https://cineamo-tmdb.b-cdn.net/t/p/w780/bVcMIUkUH0pbk5cyPnfUPSEPgj0.jpg?width=640
+- **Interestelar** (sustituida en 3.5): https://p1.ssl.qhimgs1.com/t03ccee0ec3a25a4267.jpg?hpgo=movie-stills-123977
+- **John Wick** (sustituida en 3.5): https://cms-cdn-bucket-prod.lionmultiverse.com/Media/JOHNWICKY_2014_MEN_Portrait_Poster_7772a17c0b.jpg?w=640&q=75
+- **Joker** (sustituida en 3.5): https://m.media-amazon.com/images/M/MV5BODNlYWNhOTItNjA5Ny00NDE3LWFkMjktMjE0NTg4YWY1OWY3XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg
+- **Jurassic Park** (sustituida en 3.5): https://xl.movieposterdb.com/22_08/1993/107290/xl_107290_02b417b2.png
+- **Matrix** (sustituida en 3.5): https://tuimdb.com/movies/posters/690fc2f312f4e5d0b64f6e0f.jpg
+- **El origen** (sustituida en 3.5): https://virtualmodel.net/images/movies/inception/poster.jpg
+- **Piratas del Caribe** (sustituida en 3.5): https://image.tmdb.org/t/p/w400/2CeDkOcKpAvJGB2jCCKXtOeYaar.jpg
+- **El Rey León** (sustituida en 3.5): https://image.tmdb.org/t/p/original/zXeWLqMwh4W6AD9SfTTpVBZ40U1.jpg
+- **Spider-Man: No Way Home** (sustituida en 3.5): https://image.tmdb.org/t/p/w600_and_h900_face/uJYYizSuA9Y3DCs0qS4qWvHfZg4.jpg
+- **Star Wars** (sustituida en 3.5): https://image.tmdb.org/t/p/original/kCDefaef7xyjIAl7qIWwU0Q1o4c.jpg
+- **Titanic** (sustituida en 3.5): https://www.foundndeal.com/thumbnail.asp?file=assets/images/titanic.jpg&maxx=500&maxy=0
+- **Toy Story** (sustituida en 3.5): https://fr.web.img4.acsta.net/r_1920_1080/pictures/14/03/17/10/20/509771.jpg
+
+### series_characters
+
+- **Arya Stark** (sustituida en 3.5): https://resizer.ladbiblegroup.com/unsafe/rs:fit:3840:0:0:0/g:sm/q:70/aHR0cHM6Ly9ldS1pbWFnZXMuY29udGVudHN0YWNrLmNvbS92My9hc3NldHMvYmx0OGJiZjE2YzJkN2EyMDllNS9ibHQxNDgzZGIyNTg3ZGEwZTU3LzYyOTYxN2IxNmQ3ZTg1MGVhMzU0Yjc0Yi9oZWxlbi1zbG9hbi1oYm8tcGhvdG8tMi53ZWJw.webp
+- **Loki** (sustituida en 3.5): https://static0.srcdn.com/wordpress/wp-content/uploads/2023/07/loki-in-loki-season-1-finale.jpg?w=1600&h=900&fit=crop
+- **Rick Grimes** (sustituida en 3.5): https://ph.userz.pro/photos/758557552.jpg
