@@ -1,0 +1,162 @@
+[
+  {
+    "id": "titanic",
+    "name": "Titanic",
+    "imagePath": "categories/movies/titanic.webp.b64",
+    "category": "movies",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "avatar",
+    "name": "Avatar",
+    "imagePath": "categories/movies/avatar.webp.b64",
+    "category": "movies",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "avengers_endgame",
+    "name": "Avengers: Endgame",
+    "imagePath": "categories/movies/avengers_endgame.webp.b64",
+    "category": "movies",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "star_wars",
+    "name": "Star Wars",
+    "imagePath": "categories/movies/star_wars.webp.b64",
+    "category": "movies",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "harry_potter_pelicula",
+    "name": "Harry Potter y la piedra filosofal",
+    "imagePath": "categories/movies/harry_potter_pelicula.webp.b64",
+    "category": "movies",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "jurassic_park",
+    "name": "Jurassic Park",
+    "imagePath": "categories/movies/jurassic_park.webp.b64",
+    "category": "movies",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "rey_leon",
+    "name": "El Rey León",
+    "imagePath": "categories/movies/rey_leon.webp.b64",
+    "category": "movies",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "frozen",
+    "name": "Frozen",
+    "imagePath": "categories/movies/frozen.webp.b64",
+    "category": "movies",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "coco",
+    "name": "Coco",
+    "imagePath": "categories/movies/coco.webp.b64",
+    "category": "movies",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "spider_man_no_way_home",
+    "name": "Spider-Man: No Way Home",
+    "imagePath": "categories/movies/spider_man_no_way_home.webp.b64",
+    "category": "movies",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "batman_caballero_noche",
+    "name": "Batman: El caballero de la noche",
+    "imagePath": "categories/movies/batman_caballero_noche.webp.b64",
+    "category": "movies",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "joker_pelicula",
+    "name": "Joker",
+    "imagePath": "categories/movies/joker_pelicula.webp.b64",
+    "category": "movies",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "origen",
+    "name": "El origen",
+    "imagePath": "categories/movies/origen.webp.b64",
+    "category": "movies",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "interstellar",
+    "name": "Interestelar",
+    "imagePath": "categories/movies/interstellar.webp.b64",
+    "category": "movies",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "matrix",
+    "name": "Matrix",
+    "imagePath": "categories/movies/matrix.webp.b64",
+    "category": "movies",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "gladiador",
+    "name": "Gladiador",
+    "imagePath": "categories/movies/gladiador.webp.b64",
+    "category": "movies",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "toy_story",
+    "name": "Toy Story",
+    "imagePath": "categories/movies/toy_story.webp.b64",
+    "category": "movies",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "buscando_nemo",
+    "name": "Buscando a Nemo",
+    "imagePath": "categories/movies/buscando_nemo.webp.b64",
+    "category": "movies",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "piratas_del_caribe",
+    "name": "Piratas del Caribe",
+    "imagePath": "categories/movies/piratas_del_caribe.webp.b64",
+    "category": "movies",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "john_wick_pelicula",
+    "name": "John Wick",
+    "imagePath": "categories/movies/john_wick_pelicula.webp.b64",
+    "category": "movies",
+    "focalY": 0.5,
+    "focalX": 0.5
+  }
+]

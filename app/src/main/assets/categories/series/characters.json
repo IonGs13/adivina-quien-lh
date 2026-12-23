@@ -1,0 +1,162 @@
+[
+  {
+    "id": "breaking_bad",
+    "name": "Breaking Bad",
+    "imagePath": "categories/series/breaking_bad.webp.b64",
+    "category": "series",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "vikingos",
+    "name": "Vikingos",
+    "imagePath": "categories/series/vikingos.webp.b64",
+    "category": "series",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "stranger_things",
+    "name": "Stranger Things",
+    "imagePath": "categories/series/stranger_things.webp.b64",
+    "category": "series",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "the_crown",
+    "name": "The Crown",
+    "imagePath": "categories/series/the_crown.webp.b64",
+    "category": "series",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "sherlock_serie",
+    "name": "Sherlock",
+    "imagePath": "categories/series/sherlock_serie.webp.b64",
+    "category": "series",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "doctor_who",
+    "name": "Doctor Who",
+    "imagePath": "categories/series/doctor_who.webp.b64",
+    "category": "series",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "arrow",
+    "name": "Arrow",
+    "imagePath": "categories/series/arrow.webp.b64",
+    "category": "series",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "juego_del_calamar",
+    "name": "El juego del calamar",
+    "imagePath": "categories/series/juego_del_calamar.webp.b64",
+    "category": "series",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "lost",
+    "name": "Lost",
+    "imagePath": "categories/series/lost.webp.b64",
+    "category": "series",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "simpsons",
+    "name": "Los Simpson",
+    "imagePath": "categories/series/simpsons.webp.b64",
+    "category": "series",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "brooklyn_nine_nine",
+    "name": "Brooklyn Nine-Nine",
+    "imagePath": "categories/series/brooklyn_nine_nine.webp.b64",
+    "category": "series",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "bob_esponja_serie",
+    "name": "Bob Esponja",
+    "imagePath": "categories/series/bob_esponja_serie.webp.b64",
+    "category": "series",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "the_witcher",
+    "name": "The Witcher",
+    "imagePath": "categories/series/the_witcher.webp.b64",
+    "category": "series",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "loki_serie",
+    "name": "Loki",
+    "imagePath": "categories/series/loki_serie.webp.b64",
+    "category": "series",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "the_boys",
+    "name": "The Boys",
+    "imagePath": "categories/series/the_boys.webp.b64",
+    "category": "series",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "peaky_blinders",
+    "name": "Peaky Blinders",
+    "imagePath": "categories/series/peaky_blinders.webp.b64",
+    "category": "series",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "cobra_kai",
+    "name": "Cobra Kai",
+    "imagePath": "categories/series/cobra_kai.webp.b64",
+    "category": "series",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "big_bang_theory",
+    "name": "The Big Bang Theory",
+    "imagePath": "categories/series/big_bang_theory.webp.b64",
+    "category": "series",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "como_conoci_a_tu_madre",
+    "name": "Cómo conocí a tu madre",
+    "imagePath": "categories/series/como_conoci_a_tu_madre.webp.b64",
+    "category": "series",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "umbrella_academy",
+    "name": "The Umbrella Academy",
+    "imagePath": "categories/series/umbrella_academy.webp.b64",
+    "category": "series",
+    "focalY": 0.5,
+    "focalX": 0.5
+  }
+]
