@@ -20,8 +20,10 @@ y descartando personajes de su tablero.
   La sala puede llevar contraseña opcional: si el anfitrión pone una,
   quien entre debe escribirla.
 
-Categorías actuales: celebridades, personajes de cómics, anime, películas
-y series, comida y personajes animados (20 personajes por categoría).
+Categorías actuales (14, con 20 opciones por categoría): celebridades,
+personajes de comics, personajes de anime, películas, series, personajes
+de película, personajes de series, comida, personajes animados, marcas,
+animales, historia, videojuegos y personajes de videojuegos.
 
 ## Tecnología
 
