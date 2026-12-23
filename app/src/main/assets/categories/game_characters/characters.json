@@ -1,0 +1,162 @@
+[
+  {
+    "id": "mario",
+    "name": "Mario",
+    "imagePath": "categories/game_characters/mario.webp.b64",
+    "category": "game_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "luigi",
+    "name": "Luigi",
+    "imagePath": "categories/game_characters/luigi.webp.b64",
+    "category": "game_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "link",
+    "name": "Link",
+    "imagePath": "categories/game_characters/link.webp.b64",
+    "category": "game_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "zelda",
+    "name": "Zelda",
+    "imagePath": "categories/game_characters/zelda.webp.b64",
+    "category": "game_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "pikachu_videojuegos",
+    "name": "Pikachu",
+    "imagePath": "categories/game_characters/pikachu_videojuegos.webp.b64",
+    "category": "game_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "sonic",
+    "name": "Sonic",
+    "imagePath": "categories/game_characters/sonic.webp.b64",
+    "category": "game_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "kirby",
+    "name": "Kirby",
+    "imagePath": "categories/game_characters/kirby.webp.b64",
+    "category": "game_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "samus",
+    "name": "Samus Aran",
+    "imagePath": "categories/game_characters/samus.webp.b64",
+    "category": "game_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "master_chief",
+    "name": "Master Chief",
+    "imagePath": "categories/game_characters/master_chief.webp.b64",
+    "category": "game_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "kratos",
+    "name": "Kratos",
+    "imagePath": "categories/game_characters/kratos.webp.b64",
+    "category": "game_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "lara_croft",
+    "name": "Lara Croft",
+    "imagePath": "categories/game_characters/lara_croft.webp.b64",
+    "category": "game_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "steve_minecraft",
+    "name": "Steve",
+    "imagePath": "categories/game_characters/steve_minecraft.webp.b64",
+    "category": "game_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "creeper",
+    "name": "Creeper",
+    "imagePath": "categories/game_characters/creeper.webp.b64",
+    "category": "game_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "pac_man",
+    "name": "Pac-Man",
+    "imagePath": "categories/game_characters/pac_man.webp.b64",
+    "category": "game_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "donkey_kong",
+    "name": "Donkey Kong",
+    "imagePath": "categories/game_characters/donkey_kong.webp.b64",
+    "category": "game_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "yoshi",
+    "name": "Yoshi",
+    "imagePath": "categories/game_characters/yoshi.webp.b64",
+    "category": "game_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "bowser",
+    "name": "Bowser",
+    "imagePath": "categories/game_characters/bowser.webp.b64",
+    "category": "game_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "crash_bandicoot",
+    "name": "Crash Bandicoot",
+    "imagePath": "categories/game_characters/crash_bandicoot.webp.b64",
+    "category": "game_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "spyro",
+    "name": "Spyro",
+    "imagePath": "categories/game_characters/spyro.webp.b64",
+    "category": "game_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "ezio",
+    "name": "Ezio Auditore",
+    "imagePath": "categories/game_characters/ezio.webp.b64",
+    "category": "game_characters",
+    "focalY": 0.5,
+    "focalX": 0.5
+  }
+]

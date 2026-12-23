@@ -1,0 +1,162 @@
+[
+  {
+    "id": "einstein",
+    "name": "Albert Einstein",
+    "imagePath": "categories/history/einstein.webp.b64",
+    "category": "history",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "newton",
+    "name": "Isaac Newton",
+    "imagePath": "categories/history/newton.webp.b64",
+    "category": "history",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "marie_curie",
+    "name": "Marie Curie",
+    "imagePath": "categories/history/marie_curie.webp.b64",
+    "category": "history",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "da_vinci",
+    "name": "Leonardo da Vinci",
+    "imagePath": "categories/history/da_vinci.webp.b64",
+    "category": "history",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "colon",
+    "name": "Cristóbal Colón",
+    "imagePath": "categories/history/colon.webp.b64",
+    "category": "history",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "napoleon",
+    "name": "Napoleón",
+    "imagePath": "categories/history/napoleon.webp.b64",
+    "category": "history",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "julio_cesar",
+    "name": "Julio César",
+    "imagePath": "categories/history/julio_cesar.webp.b64",
+    "category": "history",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "cleopatra",
+    "name": "Cleopatra",
+    "imagePath": "categories/history/cleopatra.webp.b64",
+    "category": "history",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "alejandro_magno",
+    "name": "Alejandro Magno",
+    "imagePath": "categories/history/alejandro_magno.webp.b64",
+    "category": "history",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "washington",
+    "name": "George Washington",
+    "imagePath": "categories/history/washington.webp.b64",
+    "category": "history",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "lincoln",
+    "name": "Abraham Lincoln",
+    "imagePath": "categories/history/lincoln.webp.b64",
+    "category": "history",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "gandhi",
+    "name": "Mahatma Gandhi",
+    "imagePath": "categories/history/gandhi.webp.b64",
+    "category": "history",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "martin_luther_king",
+    "name": "Martin Luther King",
+    "imagePath": "categories/history/martin_luther_king.webp.b64",
+    "category": "history",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "mandela",
+    "name": "Nelson Mandela",
+    "imagePath": "categories/history/mandela.webp.b64",
+    "category": "history",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "frida_kahlo",
+    "name": "Frida Kahlo",
+    "imagePath": "categories/history/frida_kahlo.webp.b64",
+    "category": "history",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "miguel_hidalgo",
+    "name": "Miguel Hidalgo",
+    "imagePath": "categories/history/miguel_hidalgo.webp.b64",
+    "category": "history",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "benito_juarez",
+    "name": "Benito Juárez",
+    "imagePath": "categories/history/benito_juarez.webp.b64",
+    "category": "history",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "simon_bolivar",
+    "name": "Simón Bolívar",
+    "imagePath": "categories/history/simon_bolivar.webp.b64",
+    "category": "history",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "tesla",
+    "name": "Nikola Tesla",
+    "imagePath": "categories/history/tesla.webp.b64",
+    "category": "history",
+    "focalY": 0.5,
+    "focalX": 0.5
+  },
+  {
+    "id": "darwin",
+    "name": "Charles Darwin",
+    "imagePath": "categories/history/darwin.webp.b64",
+    "category": "history",
+    "focalY": 0.5,
+    "focalX": 0.5
+  }
+]
