@@ -15,9 +15,24 @@
     "folder": "anime"
   },
   {
-    "id": "movies_series",
-    "name": "Películas y series",
-    "folder": "movies_series"
+    "id": "movies",
+    "name": "Películas",
+    "folder": "movies"
+  },
+  {
+    "id": "series",
+    "name": "Series",
+    "folder": "series"
+  },
+  {
+    "id": "movie_characters",
+    "name": "Personajes de película",
+    "folder": "movie_characters"
+  },
+  {
+    "id": "series_characters",
+    "name": "Personajes de series",
+    "folder": "series_characters"
   },
   {
     "id": "food",
@@ -28,5 +43,30 @@
     "id": "animated",
     "name": "Personajes animados",
     "folder": "animated"
+  },
+  {
+    "id": "brands",
+    "name": "Marcas",
+    "folder": "brands"
+  },
+  {
+    "id": "animals",
+    "name": "Animales",
+    "folder": "animals"
+  },
+  {
+    "id": "history",
+    "name": "Historia",
+    "folder": "history"
+  },
+  {
+    "id": "videogames",
+    "name": "Videojuegos",
+    "folder": "videogames"
+  },
+  {
+    "id": "game_characters",
+    "name": "Personajes de videojuegos",
+    "folder": "game_characters"
   }
 ]

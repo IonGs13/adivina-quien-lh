@@ -61,9 +61,17 @@ internal fun CategoryScreen(
         "celebrities" to "★",
         "heroes" to "◆",
         "anime" to "✿",
-        "movies_series" to "▶",
+        "movies" to "▶",
+        "series" to "▣",
+        "movie_characters" to "🎬",
+        "series_characters" to "📺",
         "food" to "●",
-        "animated" to "☺"
+        "animated" to "☺",
+        "brands" to "🏷",
+        "animals" to "🐾",
+        "history" to "🏛",
+        "videogames" to "🎮",
+        "game_characters" to "🕹"
     )
     FondoJuego {
         Column(
@@ -115,25 +123,7 @@ internal fun CategoryScreen(
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis
                             )
-                            Text("20 personajes", color = TextoSuave)
-                        }
-                    }
-                }
-                items(listOf("Videojuegos", "Historia")) { name ->
-                    Card(
-                        colors = CardDefaults.cardColors(
-                            containerColor = Tarjeta.copy(alpha = 0.55f)
-                        ),
-                        shape = RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 20.dp),
-                        modifier = Modifier.border(
-                            1.dp, TextoSuave.copy(alpha = 0.55f), RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 20.dp)
-                        )
-                    ) {
-                        Column(modifier = Modifier.padding(16.dp)) {
-                            Insignia("Próximo")
-                            Spacer(modifier = Modifier.height(10.dp))
-                            Text(name, fontWeight = FontWeight.Bold, color = TextoSuave)
-                            Text("En preparación", color = TextoSuave)
+                            Text("20 opciones", color = TextoSuave)
                         }
                     }
                 }

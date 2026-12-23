@@ -950,9 +950,17 @@ private fun iconoCategoria(category: String): String = when (category) {
     "celebrities" -> "⭐"
     "heroes" -> "🦸"
     "anime" -> "🌸"
-    "movies_series" -> "🎬"
+    "movies" -> "🎬"
+    "series" -> "📺"
+    "movie_characters" -> "🍿"
+    "series_characters" -> "🛋️"
     "food" -> "🍽️"
     "animated" -> "🧸"
+    "brands" -> "🏷️"
+    "animals" -> "🐾"
+    "history" -> "🏛️"
+    "videogames" -> "🎮"
+    "game_characters" -> "🕹️"
     else -> "🎭"
 }
 

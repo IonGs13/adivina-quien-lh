@@ -100,7 +100,7 @@ class CategoriesDataTest {
     }
 
     @Test
-    fun `las 120 imagenes van dentro de la app y son webp validos`() {
+    fun `las 280 imagenes van dentro de la app y son webp validos`() {
         val dir = categoriesDir()
         val assetsDir = dir.parentFile
         val referenciadas = mutableSetOf<String>()
@@ -128,7 +128,7 @@ class CategoriesDataTest {
                 )
             }
         }
-        assertEquals("Deben ser 120 imágenes", 120, referenciadas.size)
+        assertEquals("Deben ser 280 imágenes", 280, referenciadas.size)
         val enDisco = dir.walkTopDown()
             .filter { it.name.endsWith(".webp.b64") }
             .map { "categories/" + it.relativeTo(dir).path.replace("\\", "/") }
