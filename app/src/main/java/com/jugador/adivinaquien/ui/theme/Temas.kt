@@ -63,7 +63,10 @@ data class TemaApp(
     // Tema Bosque de Jahir: verdes oscuros con dorado,
     // luna, luciérnagas y pinos dibujados en código
     // sin imágenes.
-    val esBosque: Boolean = false
+    val esBosque: Boolean = false,
+    // Tema SansTill estilo porcelana marfil y dorado antiguo,
+    // con relieve 3D y esquinas ornamentadas, dibujado en código.
+    val esSansTill: Boolean = false
 ) {
     val colorTurno: Color get() = acentoTurno ?: border
 }
@@ -95,27 +98,31 @@ object Temas {
         acentoTurno = Color(0xFF5B7A99)
     )
 
-    // Tema personal de Jony, con sus valores exactos.
+    // Tema personal de Jony, ahora con estilo porcelana
+    // marfil y dorado antiguo, manteniendo la fuente
+    // Sans Forgetica y 5 columnas.
     val SansTill = TemaApp(
         id = "mi_tema",
         nombre = "SansTill",
-        background = Color(0xFF0F131D),
-        fondoSecundario = Color(0xFF000000),
-        surface = Color(0xFF000000),
-        primary = Color(0xFF818E96),
-        onPrimary = Color(0xFF000000),
-        secondary = Color(0xFFFFFFFF),
-        onSecondary = Color(0xFF000000),
-        border = Color(0xFF8D9FBA),
-        text = Color(0xFF616161),
-        textSecondary = Color(0xFF4F4F4F),
-        buttonRadiusDp = 0,
-        cardRadiusDp = 0,
-        cardBorderWidthDp = 3,
+        background = Color(0xFFF3EDE2),
+        fondoSecundario = Color(0xFFE5DBC9),
+        surface = Color(0xFFFFFCF7),
+        primary = Color(0xFFC4A265),
+        onPrimary = Color(0xFF4A351E),
+        secondary = Color(0xFFD6BC8B),
+        onSecondary = Color(0xFF3F2D18),
+        border = Color(0xFFC2A064),
+        text = Color(0xFF4A3520),
+        textSecondary = Color(0xFF7A6448),
+        buttonRadiusDp = 14,
+        cardRadiusDp = 16,
+        cardBorderWidthDp = 2,
         skewDeg = -7f,
-        eliminatedAlpha = 0.1f,
+        eliminatedAlpha = 0.35f,
         gridColumns = 5,
         usarSansForgetica = true,
+        esClaro = true,
+        esSansTill = true,
         fuenteAsset = "fonts/sans_forgetica.b64",
         fuenteArchivo = "SansForgetica-Regular.otf",
         fuenteInclinada = true
