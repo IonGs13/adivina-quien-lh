@@ -98,7 +98,7 @@ private fun obtenerTexturaPeluche(colorBase: Color): androidx.compose.ui.graphic
     val tam = 256
     val bmp = Bitmap.createBitmap(tam, tam, Bitmap.Config.ARGB_8888)
     val canvas = AndroidCanvas(bmp)
-    val rnd = Random(clave.toInt() + 777)
+    val rnd = Random(clave + 777L)
 
     val rBase = (colorBase.red * 255f).toInt().coerceIn(0, 255)
     val gBase = (colorBase.green * 255f).toInt().coerceIn(0, 255)
