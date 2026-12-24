@@ -180,6 +180,9 @@ internal fun FondoJuego(content: @Composable () -> Unit) {
         if (Temas.actual.esMorana) {
             FondoMorana()
         }
+        if (Temas.actual.esBosque) {
+            FondoBosque()
+        }
         content()
     }
 }
@@ -574,5 +577,97 @@ internal fun BotonSecundario(
                 .fillMaxWidth()
                 .height(52.dp)
         ) { Text(texto) }
+    }
+}
+
+
+// Fondo del tema Bosque, dibujado en código sin imágenes:
+// luna pálida arriba, luciérnagas doradas y verdes flotando,
+// niebla suave y pinos oscuros abajo, como mirar el bosque
+// de noche. Todo muy suave para no tapar el tablero.
+@Composable
+private fun FondoBosque() {
+    Canvas(modifier = Modifier.fillMaxSize()) {
+        val w = size.width
+        val h = size.height
+        val azar = Random(20261224)
+
+        // Resplandor suave de luna en la esquina superior.
+        drawRect(
+            brush = Brush.radialGradient(
+                colors = listOf(
+                    Color(0xFFF5EFD0).copy(alpha = 0.16f),
+                    Color.Transparent
+                ),
+                center = Offset(w * 0.85f, h * 0.08f),
+                radius = w * 0.75f
+            )
+        )
+        // Luna pálida con halo.
+        drawCircle(
+            color = Color(0xFFF5EFD0).copy(alpha = 0.18f),
+            radius = 34.dp.toPx(),
+            center = Offset(w * 0.85f, h * 0.08f)
+        )
+        drawCircle(
+            color = Color(0xFFF5EFD0).copy(alpha = 0.85f),
+            radius = 22.dp.toPx(),
+            center = Offset(w * 0.85f, h * 0.08f)
+        )
+
+        // Luciérnagas doradas y verdes flotando.
+        repeat(70) {
+            val x = azar.nextFloat() * w
+            val y = azar.nextFloat() * h * 0.85f
+            val r = 1f + azar.nextFloat() * 2.2f
+            val alfa = 0.15f + azar.nextFloat() * 0.5f
+            val color = if (azar.nextFloat() < 0.55f) {
+                Color(0xFFD4AF37)
+            } else {
+                Color(0xFF95D5B2)
+            }
+            drawCircle(color.copy(alpha = alfa * 0.35f), r * 2.6f, Offset(x, y))
+            drawCircle(color.copy(alpha = alfa), r, Offset(x, y))
+        }
+
+        // Niebla suave en dos franjas, apenas visible.
+        drawOval(
+            color = Color(0xFFB7D8C2).copy(alpha = 0.07f),
+            topLeft = Offset(-w * 0.15f, h * 0.30f),
+            size = androidx.compose.ui.geometry.Size(w * 1.3f, h * 0.09f)
+        )
+        drawOval(
+            color = Color(0xFFB7D8C2).copy(alpha = 0.05f),
+            topLeft = Offset(-w * 0.10f, h * 0.62f),
+            size = androidx.compose.ui.geometry.Size(w * 1.2f, h * 0.08f)
+        )
+
+        // Pinos oscuros en la parte baja, en dos filas:
+        // la de atrás más clara y alta, la de adelante
+        // más oscura, para dar profundidad.
+        fun pinos(baseY: Float, altoMin: Float, altoMax: Float, color: Color, semilla: Int) {
+            val azarPinos = Random(semilla)
+            var x = -20f
+            while (x < w + 20f) {
+                val anchoPino = 34f + azarPinos.nextFloat() * 30f
+                val altoPino = altoMin + azarPinos.nextFloat() * (altoMax - altoMin)
+                // Tres triángulos apilados forman el pino.
+                for (nivel in 0..2) {
+                    val anchoNivel = anchoPino * (1f - nivel * 0.22f)
+                    val baseNivel = baseY - altoPino * nivel * 0.26f
+                    val puntaY = baseNivel - altoPino * 0.52f
+                    val camino = androidx.compose.ui.graphics.Path().apply {
+                        moveTo(x - anchoNivel / 2f, baseNivel)
+                        lineTo(x + anchoNivel / 2f, baseNivel)
+                        lineTo(x, puntaY)
+                        close()
+                    }
+                    drawPath(camino, color)
+                }
+                x += anchoPino * 0.62f
+            }
+        }
+        pinos(h, h * 0.10f, h * 0.17f, Color(0xFF0E2E1F).copy(alpha = 0.75f), 7)
+        pinos(h, h * 0.06f, h * 0.11f, Color(0xFF06150E).copy(alpha = 0.9f), 13)
     }
 }
