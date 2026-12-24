@@ -21,8 +21,8 @@ android {
         applicationId = "com.jugador.adivinaquien"
         minSdk = 24
         targetSdk = 34
-        versionCode = 38
-        versionName = "3.8"
+        versionCode = 39
+        versionName = "3.9"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
