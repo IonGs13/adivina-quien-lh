@@ -32,28 +32,27 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.jugador.adivinaquien.ui.components.BotonPelucheRedondo
+import com.jugador.adivinaquien.ui.components.BotonPorcelanaRedondo
 import com.jugador.adivinaquien.ui.components.BotonPrincipal
 import com.jugador.adivinaquien.ui.components.BotonSecundario
 import com.jugador.adivinaquien.ui.components.CampoNombrePeluche
+import com.jugador.adivinaquien.ui.components.CampoTextoPorcelana
 import com.jugador.adivinaquien.ui.components.Dorado
 import com.jugador.adivinaquien.ui.components.Esmeralda
 import com.jugador.adivinaquien.ui.components.FondoJuego
 import com.jugador.adivinaquien.ui.components.Insignia
 import com.jugador.adivinaquien.ui.components.Morado
 import com.jugador.adivinaquien.ui.components.SelectorPeluche
+import com.jugador.adivinaquien.ui.components.SelectorPorcelana
 import com.jugador.adivinaquien.ui.components.Tarjeta
 import com.jugador.adivinaquien.ui.components.TextoSuave
 import com.jugador.adivinaquien.ui.components.superficiePeluche
 import com.jugador.adivinaquien.ui.theme.Temas
-
-// Pantalla de inicio y elección de cuántos van a jugar.
-// Se separaron de GameScreens.kt sin cambiar cómo se ven ni cómo funcionan.
 
 @Composable
 internal fun HomeScreen(
@@ -69,6 +68,7 @@ internal fun HomeScreen(
 ) {
     val nameOk = playerName.isNotBlank()
     val esPeluche = Temas.actual.esPeluche
+    val esSansTill = Temas.actual.esSansTill
 
     FondoJuego {
         Column(
@@ -79,51 +79,61 @@ internal fun HomeScreen(
         ) {
             Spacer(modifier = Modifier.weight(1f))
 
-            // Logo circular con "?"
-            if (esPeluche) {
-                BotonPelucheRedondo(
-                    texto = "?",
-                    colorBase = Color(0xFF28E0E0),
-                    tamanoDp = 78,
-                    fontSizeSp = 34,
-                    colorTexto = Color(0xFF1B7070)
-                )
-            } else {
-                Box(
-                    modifier = Modifier
-                        .size(76.dp)
-                        .clip(CircleShape)
-                        .background(
-                            if (Temas.actual.esMorana) {
-                                Brush.radialGradient(
-                                    listOf(
-                                        Color(0xFFF5F0FF),
-                                        Color(0xFFC4B5FD),
-                                        Color(0xFF8B5CF6)
-                                    )
-                                )
-                            } else {
-                                Brush.radialGradient(
-                                    listOf(
-                                        Morado.copy(alpha = 0.2f),
-                                        Morado.copy(alpha = 0.2f)
-                                    )
-                                )
-                            }
-                        )
-                        .border(2.dp, Dorado, CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        "?",
-                        style = MaterialTheme.typography.headlineLarge,
-                        color = if (Temas.actual.esMorana) {
-                            Color(0xFF2E1065)
-                        } else {
-                            Dorado
-                        },
-                        fontWeight = FontWeight.Bold
+            // Logo circular
+            when {
+                esSansTill -> {
+                    BotonPorcelanaRedondo(
+                        texto = "?",
+                        tamanoDp = 76,
+                        fontSizeSp = 34
                     )
+                }
+                esPeluche -> {
+                    BotonPelucheRedondo(
+                        texto = "?",
+                        colorBase = Color(0xFF28E0E0),
+                        tamanoDp = 78,
+                        fontSizeSp = 34,
+                        colorTexto = Color(0xFF1B7070)
+                    )
+                }
+                else -> {
+                    Box(
+                        modifier = Modifier
+                            .size(76.dp)
+                            .clip(CircleShape)
+                            .background(
+                                if (Temas.actual.esMorana) {
+                                    Brush.radialGradient(
+                                        listOf(
+                                            Color(0xFFF5F0FF),
+                                            Color(0xFFC4B5FD),
+                                            Color(0xFF8B5CF6)
+                                        )
+                                    )
+                                } else {
+                                    Brush.radialGradient(
+                                        listOf(
+                                            Morado.copy(alpha = 0.2f),
+                                            Morado.copy(alpha = 0.2f)
+                                        )
+                                    )
+                                }
+                            )
+                            .border(2.dp, Dorado, CircleShape),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            "?",
+                            style = MaterialTheme.typography.headlineLarge,
+                            color = if (Temas.actual.esMorana) {
+                                Color(0xFF2E1065)
+                            } else {
+                                Dorado
+                            },
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                 }
             }
 
@@ -143,7 +153,11 @@ internal fun HomeScreen(
                         null
                     }
                 ),
-                color = if (esPeluche) Color(0xFF3F0069) else MaterialTheme.colorScheme.onBackground,
+                color = when {
+                    esSansTill -> Color(0xFF6B4F2A)
+                    esPeluche -> Color(0xFF3F0069)
+                    else -> MaterialTheme.colorScheme.onBackground
+                },
                 fontWeight = FontWeight.ExtraBold,
                 textAlign = TextAlign.Center
             )
@@ -153,7 +167,11 @@ internal fun HomeScreen(
             // Subtítulo
             Text(
                 "Deducción social en tu teléfono",
-                color = if (esPeluche) Color(0xFF06166B) else TextoSuave,
+                color = when {
+                    esSansTill -> Color(0xFF7A6448)
+                    esPeluche -> Color(0xFF06166B)
+                    else -> TextoSuave
+                },
                 fontWeight = if (esPeluche) FontWeight.SemiBold else FontWeight.Normal,
                 textAlign = TextAlign.Center
             )
@@ -161,68 +179,80 @@ internal fun HomeScreen(
             Spacer(modifier = Modifier.height(24.dp))
 
             // Selector WiFi Local / Online
-            if (esPeluche) {
-                SelectorPeluche(
-                    izquierda = "WiFi Local",
-                    derecha = "Online",
-                    esIzquierda = !onlineMode,
-                    colorActivo = Color(0xFF00FFFF),
-                    colorInactivo = Color(0xFFFF8AF1),
-                    onIzquierda = { onOnlineModeChange(false) },
-                    onDerecha = { onOnlineModeChange(true) }
-                )
-            } else {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(
-                            RoundedCornerShape(
-                                if (Temas.actual.buttonRadiusDp == 0) 0.dp else 16.dp
-                            )
-                        )
-                        .background(Tarjeta)
-                        .padding(4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    Box(
+            when {
+                esSansTill -> {
+                    SelectorPorcelana(
+                        izquierda = "WiFi Local",
+                        derecha = "Online",
+                        esIzquierda = !onlineMode,
+                        onIzquierda = { onOnlineModeChange(false) },
+                        onDerecha = { onOnlineModeChange(true) }
+                    )
+                }
+                esPeluche -> {
+                    SelectorPeluche(
+                        izquierda = "WiFi Local",
+                        derecha = "Online",
+                        esIzquierda = !onlineMode,
+                        colorActivo = Color(0xFF00FFFF),
+                        colorInactivo = Color(0xFFFF8AF1),
+                        onIzquierda = { onOnlineModeChange(false) },
+                        onDerecha = { onOnlineModeChange(true) }
+                    )
+                }
+                else -> {
+                    Row(
                         modifier = Modifier
-                            .weight(1f)
+                            .fillMaxWidth()
                             .clip(
                                 RoundedCornerShape(
-                                    if (Temas.actual.buttonRadiusDp == 0) 0.dp else 13.dp
+                                    if (Temas.actual.buttonRadiusDp == 0) 0.dp else 16.dp
                                 )
                             )
-                            .background(if (!onlineMode) Morado else Color.Transparent)
-                            .clickable { onOnlineModeChange(false) }
-                            .padding(vertical = 10.dp),
-                        contentAlignment = Alignment.Center
+                            .background(Tarjeta)
+                            .padding(4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        Text(
-                            "WiFi Local",
-                            fontWeight = if (!onlineMode) FontWeight.Bold else FontWeight.Normal,
-                            color = if (!onlineMode) Color.White else TextoSuave,
-                            maxLines = 1
-                        )
-                    }
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .clip(
-                                RoundedCornerShape(
-                                    if (Temas.actual.buttonRadiusDp == 0) 0.dp else 13.dp
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(
+                                    RoundedCornerShape(
+                                        if (Temas.actual.buttonRadiusDp == 0) 0.dp else 13.dp
+                                    )
                                 )
+                                .background(if (!onlineMode) Morado else Color.Transparent)
+                                .clickable { onOnlineModeChange(false) }
+                                .padding(vertical = 10.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                "WiFi Local",
+                                fontWeight = if (!onlineMode) FontWeight.Bold else FontWeight.Normal,
+                                color = if (!onlineMode) Color.White else TextoSuave,
+                                maxLines = 1
                             )
-                            .background(if (onlineMode) Morado else Color.Transparent)
-                            .clickable { onOnlineModeChange(true) }
-                            .padding(vertical = 10.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            "Online",
-                            fontWeight = if (onlineMode) FontWeight.Bold else FontWeight.Normal,
-                            color = if (onlineMode) Color.White else TextoSuave,
-                            maxLines = 1
-                        )
+                        }
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(
+                                    RoundedCornerShape(
+                                        if (Temas.actual.buttonRadiusDp == 0) 0.dp else 13.dp
+                                    )
+                                )
+                                .background(if (onlineMode) Morado else Color.Transparent)
+                                .clickable { onOnlineModeChange(true) }
+                                .padding(vertical = 10.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                "Online",
+                                fontWeight = if (onlineMode) FontWeight.Bold else FontWeight.Normal,
+                                color = if (onlineMode) Color.White else TextoSuave,
+                                maxLines = 1
+                            )
+                        }
                     }
                 }
             }
@@ -230,44 +260,58 @@ internal fun HomeScreen(
             Spacer(modifier = Modifier.height(20.dp))
 
             // Campo Tu nombre
-            if (esPeluche) {
-                CampoNombrePeluche(
-                    valor = playerName,
-                    etiqueta = "Tu nombre",
-                    onValueChange = onPlayerNameChange
-                )
-                if (!nameOk) {
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        "Escribe tu nombre para jugar en sala",
-                        color = Color(0xFF06166B),
-                        style = MaterialTheme.typography.bodySmall
+            when {
+                esSansTill -> {
+                    CampoTextoPorcelana(
+                        valor = playerName,
+                        etiqueta = "Tu nombre",
+                        isError = !nameOk,
+                        supportingText = if (!nameOk) {
+                            { Text("Escribe tu nombre para jugar en sala") }
+                        } else null,
+                        onValueChange = onPlayerNameChange
                     )
                 }
-            } else {
-                OutlinedTextField(
-                    value = playerName,
-                    onValueChange = onPlayerNameChange,
-                    label = { Text("Tu nombre") },
-                    singleLine = true,
-                    isError = !nameOk,
-                    supportingText = {
-                        if (!nameOk) Text("Escribe tu nombre para jugar en sala")
-                    },
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = Dorado,
-                        unfocusedBorderColor = TextoSuave.copy(alpha = 0.55f)
-                    ),
-                    shape = RoundedCornerShape(
-                        if (Temas.actual.buttonRadiusDp == 0) 0.dp else 16.dp
-                    ),
-                    modifier = Modifier.fillMaxWidth()
-                )
+                esPeluche -> {
+                    CampoNombrePeluche(
+                        valor = playerName,
+                        etiqueta = "Tu nombre",
+                        onValueChange = onPlayerNameChange
+                    )
+                    if (!nameOk) {
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            "Escribe tu nombre para jugar en sala",
+                            color = Color(0xFF06166B),
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    }
+                }
+                else -> {
+                    OutlinedTextField(
+                        value = playerName,
+                        onValueChange = onPlayerNameChange,
+                        label = { Text("Tu nombre") },
+                        singleLine = true,
+                        isError = !nameOk,
+                        supportingText = {
+                            if (!nameOk) Text("Escribe tu nombre para jugar en sala")
+                        },
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = Dorado,
+                            unfocusedBorderColor = TextoSuave.copy(alpha = 0.55f)
+                        ),
+                        shape = RoundedCornerShape(
+                            if (Temas.actual.buttonRadiusDp == 0) 0.dp else 16.dp
+                        ),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(28.dp))
 
-            // Botón principal: Crear sala (cian peluche)
+            // Crear sala
             BotonPrincipal(
                 texto = "Crear sala",
                 enabled = nameOk,
@@ -278,7 +322,7 @@ internal fun HomeScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // Botón secundario 1: Unirse a una sala (rosa peluche)
+            // Unirse a una sala
             if (esPeluche) {
                 OutlinedButton(
                     onClick = onJoinRoom,
@@ -306,7 +350,7 @@ internal fun HomeScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // Botón secundario 2: Jugar en este teléfono (rosa claro peluche)
+            // Jugar en este teléfono
             if (esPeluche) {
                 OutlinedButton(
                     onClick = onPlay,
@@ -343,7 +387,11 @@ internal fun HomeScreen(
                 },
                 textAlign = TextAlign.Center,
                 style = MaterialTheme.typography.bodySmall,
-                color = if (esPeluche) Color(0xFF06166B) else TextoSuave
+                color = when {
+                    esSansTill -> Color(0xFF6B5335)
+                    esPeluche -> Color(0xFF06166B)
+                    else -> TextoSuave
+                }
             )
 
             Spacer(modifier = Modifier.weight(1f))
