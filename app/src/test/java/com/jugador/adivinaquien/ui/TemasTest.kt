@@ -105,9 +105,26 @@ class TemasTest {
     }
 
     @Test
+    fun bosqueConservaSusValores() {
+        val tema = Temas.Bosque
+        assertEquals("bosque", tema.id)
+        assertEquals("Bosque", tema.nombre)
+        assertEquals(Color(0xFF0A2116), tema.background)
+        assertEquals(Color(0xFF173B2A), tema.surface)
+        assertEquals(Color(0xFFC9A227), tema.primary)
+        assertEquals(Color(0xFFD4AF37), tema.border)
+        assertEquals(Color(0xFFF2F7ED), tema.text)
+        assertEquals(16, tema.buttonRadiusDp)
+        assertEquals(16, tema.cardRadiusDp)
+        assertEquals(1, tema.cardBorderWidthDp)
+        assertEquals(4, tema.gridColumns)
+        assertTrue(tema.esBosque)
+    }
+
+    @Test
     fun listaDeTemasEnOrden() {
         assertEquals(
-            listOf("Neutral", "SansTill", "10/17", "Plush", "Morana"),
+            listOf("Neutral", "SansTill", "10/17", "Plush", "Morana", "Bosque"),
             Temas.lista.map { it.nombre }
         )
     }
