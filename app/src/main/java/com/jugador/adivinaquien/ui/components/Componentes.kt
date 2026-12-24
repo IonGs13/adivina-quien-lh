@@ -61,11 +61,6 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.random.Random as KotlinRandom
 
-// Colores y piezas visuales que se repiten en todas las pantallas:
-// fondo, insignias y botones. Vivían en GameScreens.kt; se separaron
-// para que ese archivo se vaya partiendo en piezas chicas, sin
-// cambiar cómo se ve ni cómo se juega la aplicación.
-
 internal val FondoA: Color get() = Temas.actual.background
 internal val FondoB: Color get() = Temas.actual.fondoSecundario
 internal val Tarjeta: Color get() = Temas.actual.surface
@@ -75,7 +70,6 @@ internal val Esmeralda: Color get() = Temas.actual.secondary
 internal val TextoSuave: Color get() = Temas.actual.textSecondary
 internal val AcentoTurno: Color get() = Temas.actual.colorTurno
 
-// Mezcla dos colores: 0 = este color, 1 = el otro.
 private fun Color.mixWith(other: Color, fraction: Float): Color {
     val f = fraction.coerceIn(0f, 1f)
     return Color(
@@ -87,7 +81,7 @@ private fun Color.mixWith(other: Color, fraction: Float): Color {
 }
 
 // ============================================================
-// GENERADOR DE TEXTURA REAL DE PELUCHE (sin imágenes externas)
+// TEXTURA PELUCHE
 // ============================================================
 private val cacheTexturaPeluche = mutableMapOf<Long, androidx.compose.ui.graphics.ImageBitmap>()
 
@@ -104,19 +98,16 @@ private fun obtenerTexturaPeluche(colorBase: Color): androidx.compose.ui.graphic
     val gBase = (colorBase.green * 255f).toInt().coerceIn(0, 255)
     val bBase = (colorBase.blue * 255f).toInt().coerceIn(0, 255)
 
-    // Fondo base del color elegido
     canvas.drawColor(android.graphics.Color.rgb(rBase, gBase, bBase))
 
     val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     paint.style = Paint.Style.STROKE
     paint.strokeCap = Paint.Cap.ROUND
 
-    // Miles de pelitos curvos en 3 tonos (luz, medio, sombra)
     for (i in 0 until 4200) {
         val x = rnd.nextFloat() * tam
         val y = rnd.nextFloat() * tam
         val largo = 9f + rnd.nextFloat() * 17f
-        // Caída suave hacia abajo con ligera variación
         val ang = Math.toRadians(60.0 + rnd.nextFloat() * 55.0)
         val dx = (cos(ang) * largo).toFloat()
         val dy = (sin(ang) * largo).toFloat()
@@ -129,7 +120,6 @@ private fun obtenerTexturaPeluche(colorBase: Color): androidx.compose.ui.graphic
 
         when (rnd.nextInt(3)) {
             0 -> {
-                // Pelito brillante
                 paint.color = android.graphics.Color.argb(
                     125,
                     (rBase + (255 - rBase) * 0.68f).toInt().coerceIn(0, 255),
@@ -138,7 +128,6 @@ private fun obtenerTexturaPeluche(colorBase: Color): androidx.compose.ui.graphic
                 )
             }
             1 -> {
-                // Pelito tono medio
                 paint.color = android.graphics.Color.argb(
                     105,
                     (rBase * 0.96f).toInt().coerceIn(0, 255),
@@ -147,7 +136,6 @@ private fun obtenerTexturaPeluche(colorBase: Color): androidx.compose.ui.graphic
                 )
             }
             else -> {
-                // Pelito de sombra para dar profundidad
                 paint.color = android.graphics.Color.argb(
                     120,
                     (rBase * 0.58f).toInt().coerceIn(0, 255),
@@ -165,9 +153,6 @@ private fun obtenerTexturaPeluche(colorBase: Color): androidx.compose.ui.graphic
     return resultado
 }
 
-// ============================================================
-// COSTURA PUNTEADA
-// ============================================================
 private fun DrawScope.dibujarCosturaPeluche(
     insetPx: Float,
     radioPx: Float,
@@ -182,7 +167,6 @@ private fun DrawScope.dibujarCosturaPeluche(
     val guion = 6.dp.toPx()
     val espacio = 5.dp.toPx()
 
-    // Sombrecita bajo el hilo para que parezca cosido
     if (alphaSombra > 0f) {
         drawRoundRect(
             color = Color(0xFF3F0069).copy(alpha = alphaSombra),
@@ -209,9 +193,6 @@ private fun DrawScope.dibujarCosturaPeluche(
     )
 }
 
-// ============================================================
-// MODIFICADOR DE SUPERFICIE PELUCHE (botones, tarjetas, parches)
-// ============================================================
 internal fun Modifier.superficiePeluche(
     colorBase: Color,
     radioDp: Int,
@@ -230,18 +211,12 @@ internal fun Modifier.superficiePeluche(
         .clip(forma)
         .drawBehind {
             val r = radioDp.dp.toPx()
-            // 1. Color base
-            drawRoundRect(
-                color = colorBase,
-                cornerRadius = CornerRadius(r, r)
-            )
-            // 2. Textura de pelo
+            drawRoundRect(color = colorBase, cornerRadius = CornerRadius(r, r))
             drawRoundRect(
                 brush = ShaderBrush(ImageShader(textura, TileMode.Mirror, TileMode.Mirror)),
                 cornerRadius = CornerRadius(r, r),
                 alpha = 0.92f
             )
-            // 3. Volumen mullido: luz arriba, sombra abajo
             drawRoundRect(
                 brush = Brush.verticalGradient(
                     0f to Color.White.copy(alpha = 0.44f),
@@ -251,7 +226,6 @@ internal fun Modifier.superficiePeluche(
                 ),
                 cornerRadius = CornerRadius(r, r)
             )
-            // 4. Brillo fino superior
             drawLine(
                 color = Color.White.copy(alpha = 0.55f),
                 start = Offset(size.width * 0.18f, 4.dp.toPx()),
@@ -259,7 +233,6 @@ internal fun Modifier.superficiePeluche(
                 strokeWidth = 2.dp.toPx(),
                 cap = StrokeCap.Round
             )
-            // 5. Costura blanca punteada
             if (mostrarCostura) {
                 dibujarCosturaPeluche(
                     insetPx = 6.dp.toPx(),
@@ -272,7 +245,7 @@ internal fun Modifier.superficiePeluche(
 }
 
 // ============================================================
-// FONDO GENERAL DE LA APP
+// FONDO GENERAL
 // ============================================================
 @Composable
 internal fun FondoJuego(content: @Composable () -> Unit) {
@@ -282,8 +255,6 @@ internal fun FondoJuego(content: @Composable () -> Unit) {
             .background(Brush.verticalGradient(listOf(FondoA, FondoB)))
     ) {
         if (Temas.actual.fondoTexturizado) {
-            // Textura sutil tipo fibra de carbono: rayas
-            // diagonales apenas visibles, sin imágenes.
             Canvas(modifier = Modifier.fillMaxSize()) {
                 val paso = 14.dp.toPx()
                 val trazo = 5.dp.toPx()
@@ -299,38 +270,30 @@ internal fun FondoJuego(content: @Composable () -> Unit) {
                 }
             }
         }
+        if (Temas.actual.esSansTill) {
+            FondoPorcelana()
+        }
         if (Temas.actual.esPeluche) {
-            // Fondo real de peluche lila con volumen de cojín
             val textura = remember { obtenerTexturaPeluche(FondoA) }
             Canvas(modifier = Modifier.fillMaxSize()) {
                 val furBrush = ShaderBrush(
                     ImageShader(textura, TileMode.Mirror, TileMode.Mirror)
                 )
                 drawRect(brush = furBrush, alpha = 0.98f)
-
-                // Luz suave arriba-centro (volumen de cojín grande)
                 drawRect(
                     brush = Brush.radialGradient(
-                        colors = listOf(
-                            Color.White.copy(alpha = 0.22f),
-                            Color.Transparent
-                        ),
+                        colors = listOf(Color.White.copy(alpha = 0.22f), Color.Transparent),
                         center = Offset(size.width * 0.5f, size.height * 0.28f),
                         radius = size.width * 0.95f
                     )
                 )
-                // Sombra suave en esquinas inferiores
                 drawRect(
                     brush = Brush.radialGradient(
-                        colors = listOf(
-                            Color.Transparent,
-                            Color(0xFF5A1A80).copy(alpha = 0.26f)
-                        ),
+                        colors = listOf(Color.Transparent, Color(0xFF5A1A80).copy(alpha = 0.26f)),
                         center = Offset(size.width * 0.5f, size.height * 0.55f),
                         radius = size.width * 1.15f
                     )
                 )
-                // Costura blanca perimetral del cojín grande
                 dibujarCosturaPeluche(
                     insetPx = 10.dp.toPx(),
                     radioPx = 28.dp.toPx(),
@@ -346,10 +309,6 @@ internal fun FondoJuego(content: @Composable () -> Unit) {
         if (Temas.actual.esBosque) {
             FondoBosque()
         }
-        // El fondo llega de borde a borde (también bajo la
-        // barra transparente), pero el contenido se acomoda
-        // dentro de la zona segura para que nada quede tapado
-        // por la hora, la batería o los botones del teléfono.
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -361,7 +320,7 @@ internal fun FondoJuego(content: @Composable () -> Unit) {
 }
 
 // ============================================================
-// FONDO MORANA (sin cambios)
+// FONDO MORANA
 // ============================================================
 @Composable
 private fun FondoMorana() {
@@ -375,11 +334,7 @@ private fun FondoMorana() {
             val y = azar.nextFloat() * h * 0.55f
             val r = 0.8f + azar.nextFloat() * 1.9f
             val alfa = 0.25f + azar.nextFloat() * 0.65f
-            drawCircle(
-                color = Color(0xFFEDE9FE).copy(alpha = alfa),
-                radius = r,
-                center = Offset(x, y)
-            )
+            drawCircle(color = Color(0xFFEDE9FE).copy(alpha = alfa), radius = r, center = Offset(x, y))
         }
         repeat(14) {
             val x = azar.nextFloat() * w
@@ -397,18 +352,14 @@ private fun FondoMorana() {
             val radio = radioMax * i / 5f
             drawArc(
                 color = Color(0xFF2A1660).copy(alpha = 0.85f),
-                startAngle = 15f,
-                sweepAngle = 150f,
-                useCenter = false,
+                startAngle = 15f, sweepAngle = 150f, useCenter = false,
                 topLeft = Offset(centroCupula.x - radio, centroCupula.y - radio),
                 size = Size(radio * 2f, radio * 2f),
                 style = Stroke(width = 5f)
             )
             drawArc(
                 color = Color(0xFF8B5CF6).copy(alpha = 0.16f),
-                startAngle = 15f,
-                sweepAngle = 150f,
-                useCenter = false,
+                startAngle = 15f, sweepAngle = 150f, useCenter = false,
                 topLeft = Offset(centroCupula.x - radio, centroCupula.y - radio),
                 size = Size(radio * 2f, radio * 2f),
                 style = Stroke(width = 1.4f)
@@ -420,12 +371,7 @@ private fun FondoMorana() {
                 centroCupula.x + (radioMax * cos(rad)).toFloat(),
                 centroCupula.y + (radioMax * sin(rad)).toFloat()
             )
-            drawLine(
-                color = Color(0xFF2A1660).copy(alpha = 0.8f),
-                start = centroCupula,
-                end = fin,
-                strokeWidth = 4.5f
-            )
+            drawLine(color = Color(0xFF2A1660).copy(alpha = 0.8f), start = centroCupula, end = fin, strokeWidth = 4.5f)
         }
 
         hojasMorana(Offset(0f, h * 0.30f), -35f, azar)
@@ -454,13 +400,8 @@ private fun FondoMorana() {
                             else -> Color(0xFF7C3AED)
                         }
                         drawRect(
-                            color = tono.copy(
-                                alpha = 0.35f + azar.nextFloat() * 0.55f
-                            ),
-                            topLeft = Offset(
-                                xEdificio + 5f + cx * 16f,
-                                h - altoEdificio + 7f + fy * 20f
-                            ),
+                            color = tono.copy(alpha = 0.35f + azar.nextFloat() * 0.55f),
+                            topLeft = Offset(xEdificio + 5f + cx * 16f, h - altoEdificio + 7f + fy * 20f),
                             size = Size(4.5f, 6f)
                         )
                     }
@@ -470,12 +411,8 @@ private fun FondoMorana() {
         }
         drawRect(
             brush = Brush.verticalGradient(
-                colors = listOf(
-                    Color.Transparent,
-                    Color(0xFF7C3AED).copy(alpha = 0.20f)
-                ),
-                startY = baseCiudad,
-                endY = h
+                colors = listOf(Color.Transparent, Color(0xFF7C3AED).copy(alpha = 0.20f)),
+                startY = baseCiudad, endY = h
             ),
             topLeft = Offset(0f, baseCiudad),
             size = Size(w, h - baseCiudad)
@@ -484,9 +421,7 @@ private fun FondoMorana() {
             val x = azar.nextFloat() * w
             val y = h * 0.82f + azar.nextFloat() * h * 0.17f
             drawCircle(
-                color = Color(0xFFC084FC).copy(
-                    alpha = 0.3f + azar.nextFloat() * 0.6f
-                ),
+                color = Color(0xFFC084FC).copy(alpha = 0.3f + azar.nextFloat() * 0.6f),
                 radius = 1.2f + azar.nextFloat() * 2.2f,
                 center = Offset(x, y)
             )
@@ -494,15 +429,10 @@ private fun FondoMorana() {
     }
 }
 
-private fun DrawScope.hojasMorana(
-    esquina: Offset,
-    direccion: Float,
-    azar: KotlinRandom
-) {
+private fun DrawScope.hojasMorana(esquina: Offset, direccion: Float, azar: KotlinRandom) {
     val w = size.width
     repeat(16) { i ->
-        val angulo = direccion + (i - 8) * 9f +
-            azar.nextFloat() * 6f
+        val angulo = direccion + (i - 8) * 9f + azar.nextFloat() * 6f
         val largo = w * (0.16f + azar.nextFloat() * 0.22f)
         val ancho = largo * 0.30f
         val rad = angulo * PI / 180.0
@@ -510,18 +440,11 @@ private fun DrawScope.hojasMorana(
             esquina.x + (largo * 0.5f * cos(rad)).toFloat(),
             esquina.y + (largo * 0.5f * sin(rad)).toFloat()
         )
-        val colorHoja = if (i % 3 == 0) {
-            Color(0xFF2E1065)
-        } else {
-            Color(0xFF123524)
-        }
+        val colorHoja = if (i % 3 == 0) Color(0xFF2E1065) else Color(0xFF123524)
         rotate(degrees = angulo, pivot = centro) {
             drawOval(
                 color = colorHoja.copy(alpha = 0.75f),
-                topLeft = Offset(
-                    centro.x - largo / 2f,
-                    centro.y - ancho / 2f
-                ),
+                topLeft = Offset(centro.x - largo / 2f, centro.y - ancho / 2f),
                 size = Size(largo, ancho)
             )
         }
@@ -529,7 +452,7 @@ private fun DrawScope.hojasMorana(
 }
 
 // ============================================================
-// FONDO BOSQUE (conservado para el tema esBosque)
+// FONDO BOSQUE
 // ============================================================
 @Composable
 private fun FondoBosque() {
@@ -538,7 +461,6 @@ private fun FondoBosque() {
         val h = size.height
         val azar = KotlinRandom(20261224)
 
-        // Niebla y luz filtrándose entre los árboles arriba
         drawRect(
             brush = Brush.verticalGradient(
                 colors = listOf(
@@ -547,7 +469,6 @@ private fun FondoBosque() {
                 )
             )
         )
-        // Siluetas de pinos en dos capas
         repeat(28) { i ->
             val x = (i / 27f) * w + (azar.nextFloat() - 0.5f) * 24f
             val alto = h * (0.35f + azar.nextFloat() * 0.35f)
@@ -557,30 +478,19 @@ private fun FondoBosque() {
             } else {
                 Color(0xFF133828).copy(alpha = 0.45f)
             }
-            val path = Path().apply {
+            val path = androidx.compose.ui.graphics.Path().apply {
                 moveTo(x, h - alto)
                 lineTo(x - ancho, h)
                 lineTo(x + ancho, h)
                 close()
             }
-            drawPath(
-                path = androidx.compose.ui.graphics.Path().apply {
-                    moveTo(x, h - alto)
-                    lineTo(x - ancho, h)
-                    lineTo(x + ancho, h)
-                    close()
-                },
-                color = color
-            )
+            drawPath(path = path, color = color)
         }
-        // Luciérnagas suaves
         repeat(40) {
             val x = azar.nextFloat() * w
             val y = h * 0.35f + azar.nextFloat() * h * 0.60f
             drawCircle(
-                color = Color(0xFFB7F5C8).copy(
-                    alpha = 0.25f + azar.nextFloat() * 0.55f
-                ),
+                color = Color(0xFFB7F5C8).copy(alpha = 0.25f + azar.nextFloat() * 0.55f),
                 radius = 1.5f + azar.nextFloat() * 2.5f,
                 center = Offset(x, y)
             )
@@ -594,7 +504,24 @@ private fun FondoBosque() {
 @Composable
 internal fun Insignia(texto: String, color: Color = Temas.actual.border) {
     val forma = RoundedCornerShape(Temas.actual.buttonRadiusDp.dp)
-    if (Temas.actual.esPeluche) {
+    if (Temas.actual.esSansTill) {
+        Box(
+            modifier = Modifier
+                .superficiePorcelana(
+                    radioDp = Temas.actual.buttonRadiusDp,
+                    elevacion = 3.dp,
+                    esPrincipal = false
+                )
+                .padding(horizontal = 12.dp, vertical = 5.dp)
+        ) {
+            Text(
+                texto,
+                color = Temas.actual.textSecondary,
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.Bold
+            )
+        }
+    } else if (Temas.actual.esPeluche) {
         Box(
             modifier = Modifier
                 .superficiePeluche(
@@ -632,21 +559,20 @@ internal fun BotonPrincipal(
     texto: String,
     enabled: Boolean = true,
     color: Color = Temas.actual.primary,
-    // Altura del botón; en el tablero se usa más bajito
-    // para que se vean más personajes.
     alturaDp: Int = 54,
     onClick: () -> Unit
 ) {
     val forma = RoundedCornerShape(Temas.actual.buttonRadiusDp.dp)
     val esPeluche = Temas.actual.esPeluche
     val esMorana = Temas.actual.esMorana
+    val esSansTill = Temas.actual.esSansTill
     Button(
         onClick = onClick,
         enabled = enabled,
         colors = ButtonDefaults.buttonColors(
-            containerColor = if (esMorana || esPeluche) Color.Transparent else color,
+            containerColor = if (esMorana || esPeluche || esSansTill) Color.Transparent else color,
             contentColor = if (esPeluche) Color(0xFF06166B) else Temas.actual.onPrimary,
-            disabledContainerColor = if (esMorana || esPeluche) Color.Transparent else Tarjeta,
+            disabledContainerColor = if (esMorana || esPeluche || esSansTill) Color.Transparent else Tarjeta,
             disabledContentColor = TextoSuave
         ),
         shape = forma,
@@ -656,6 +582,11 @@ internal fun BotonPrincipal(
             .height(alturaDp.dp)
             .then(
                 when {
+                    esSansTill -> Modifier.superficiePorcelana(
+                        radioDp = Temas.actual.buttonRadiusDp,
+                        elevacion = if (enabled) 7.dp else 2.dp,
+                        esPrincipal = enabled
+                    )
                     esPeluche -> Modifier.superficiePeluche(
                         colorBase = if (enabled) color else Color(0xFFD7B8F0),
                         radioDp = Temas.actual.buttonRadiusDp,
@@ -672,16 +603,10 @@ internal fun BotonPrincipal(
                         .background(
                             if (enabled) {
                                 Brush.horizontalGradient(
-                                    listOf(
-                                        Color(0xFF5B21B6),
-                                        Color(0xFF9333EA),
-                                        Color(0xFFA855F7)
-                                    )
+                                    listOf(Color(0xFF5B21B6), Color(0xFF9333EA), Color(0xFFA855F7))
                                 )
                             } else {
-                                Brush.horizontalGradient(
-                                    listOf(Tarjeta, Tarjeta)
-                                )
+                                Brush.horizontalGradient(listOf(Tarjeta, Tarjeta))
                             }
                         )
                     else -> Modifier
@@ -706,7 +631,30 @@ internal fun BotonSecundario(
     onClick: () -> Unit
 ) {
     val forma = RoundedCornerShape(Temas.actual.buttonRadiusDp.dp)
-    if (Temas.actual.esPeluche) {
+    if (Temas.actual.esSansTill) {
+        OutlinedButton(
+            onClick = onClick,
+            enabled = enabled,
+            shape = forma,
+            border = null,
+            colors = ButtonDefaults.outlinedButtonColors(
+                containerColor = Color.Transparent,
+                contentColor = Temas.actual.text,
+                disabledContainerColor = Color.Transparent,
+                disabledContentColor = TextoSuave
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(52.dp)
+                .superficiePorcelana(
+                    radioDp = Temas.actual.buttonRadiusDp,
+                    elevacion = if (enabled) 5.dp else 2.dp,
+                    esPrincipal = false
+                )
+        ) {
+            Text(texto, fontWeight = FontWeight.Bold)
+        }
+    } else if (Temas.actual.esPeluche) {
         OutlinedButton(
             onClick = onClick,
             enabled = enabled,
@@ -742,10 +690,8 @@ internal fun BotonSecundario(
 }
 
 // ============================================================
-// COMPONENTES EXTRAS PARA INICIO ESTILO PELUCHE
+// COMPONENTES PELUCHE
 // ============================================================
-
-// Botón circular de peluche (para el logo "?" y el botón de menú)
 @Composable
 internal fun BotonPelucheRedondo(
     texto: String,
@@ -826,7 +772,6 @@ internal fun BotonPelucheRedondo(
     }
 }
 
-// Selector segmentado WiFi Local / Online estilo cojín
 @Composable
 internal fun SelectorPeluche(
     izquierda: String,
@@ -846,10 +791,7 @@ internal fun SelectorPeluche(
             .shadow(5.dp, forma, ambientColor = Color(0xFF7B2FA8), spotColor = Color(0xFF5A1A80))
             .clip(forma)
             .drawBehind {
-                drawRoundRect(
-                    color = colorInactivo,
-                    cornerRadius = CornerRadius(24.dp.toPx(), 24.dp.toPx())
-                )
+                drawRoundRect(color = colorInactivo, cornerRadius = CornerRadius(24.dp.toPx(), 24.dp.toPx()))
                 drawRoundRect(
                     brush = ShaderBrush(ImageShader(texturaRosa, TileMode.Mirror, TileMode.Mirror)),
                     cornerRadius = CornerRadius(24.dp.toPx(), 24.dp.toPx())
@@ -878,11 +820,7 @@ internal fun SelectorPeluche(
                     .padding(4.dp)
                     .then(
                         if (esIzquierda) {
-                            Modifier.superficiePeluche(
-                                colorBase = colorActivo,
-                                radioDp = 20,
-                                elevacion = 4.dp
-                            )
+                            Modifier.superficiePeluche(colorBase = colorActivo, radioDp = 20, elevacion = 4.dp)
                         } else Modifier
                     )
                     .clickable(
@@ -906,11 +844,7 @@ internal fun SelectorPeluche(
                     .padding(4.dp)
                     .then(
                         if (!esIzquierda) {
-                            Modifier.superficiePeluche(
-                                colorBase = colorActivo,
-                                radioDp = 20,
-                                elevacion = 4.dp
-                            )
+                            Modifier.superficiePeluche(colorBase = colorActivo, radioDp = 20, elevacion = 4.dp)
                         } else Modifier
                     )
                     .clickable(
@@ -930,7 +864,6 @@ internal fun SelectorPeluche(
     }
 }
 
-// Campo de texto con parche hundido y costura azul oscuro
 @Composable
 internal fun CampoNombrePeluche(
     valor: String,
@@ -943,11 +876,7 @@ internal fun CampoNombrePeluche(
         value = valor,
         onValueChange = onValueChange,
         label = {
-            Text(
-                etiqueta,
-                color = Color(0xFF08107A),
-                fontWeight = FontWeight.Bold
-            )
+            Text(etiqueta, color = Color(0xFF08107A), fontWeight = FontWeight.Bold)
         },
         singleLine = true,
         shape = forma,
