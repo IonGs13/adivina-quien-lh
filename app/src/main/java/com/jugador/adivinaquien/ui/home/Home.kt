@@ -28,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -66,16 +67,46 @@ internal fun HomeScreen(
                 .padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Spacer(modifier = Modifier.height(28.dp))
+            // Todo el conjunto va centrado en la pantalla:
+            // un espacio flexible arriba y otro abajo, sin
+            // el hueco grande entre el nombre y los botones.
+            Spacer(modifier = Modifier.weight(1f))
             Box(
                 modifier = Modifier
                     .size(76.dp)
                     .clip(CircleShape)
-                    .background(Morado.copy(alpha = 0.2f))
+                    .background(
+                        if (Temas.actual.esMorana) {
+                            // Luna lila del tema Morana.
+                            Brush.radialGradient(
+                                listOf(
+                                    Color(0xFFF5F0FF),
+                                    Color(0xFFC4B5FD),
+                                    Color(0xFF8B5CF6)
+                                )
+                            )
+                        } else {
+                            Brush.radialGradient(
+                                listOf(
+                                    Morado.copy(alpha = 0.2f),
+                                    Morado.copy(alpha = 0.2f)
+                                )
+                            )
+                        }
+                    )
                     .border(2.dp, Dorado, CircleShape),
                 contentAlignment = Alignment.Center
             ) {
-                Text("?", style = MaterialTheme.typography.headlineLarge, color = Dorado, fontWeight = FontWeight.Bold)
+                Text(
+                    "?",
+                    style = MaterialTheme.typography.headlineLarge,
+                    color = if (Temas.actual.esMorana) {
+                        Color(0xFF2E1065)
+                    } else {
+                        Dorado
+                    },
+                    fontWeight = FontWeight.Bold
+                )
             }
             Spacer(modifier = Modifier.height(18.dp))
             Text(
@@ -149,7 +180,7 @@ internal fun HomeScreen(
                 shape = RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 16.dp),
                 modifier = Modifier.fillMaxWidth()
             )
-            Spacer(modifier = Modifier.weight(1f))
+            Spacer(modifier = Modifier.height(28.dp))
             BotonPrincipal("Crear sala", enabled = nameOk) {
                 onCreateRoom()
             }
@@ -170,6 +201,7 @@ internal fun HomeScreen(
                 style = MaterialTheme.typography.bodySmall,
                 color = TextoSuave
             )
+            Spacer(modifier = Modifier.weight(1f))
         }
     }
 }

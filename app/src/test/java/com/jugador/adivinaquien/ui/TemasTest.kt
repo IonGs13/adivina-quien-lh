@@ -25,7 +25,7 @@ class TemasTest {
     }
 
     @Test
-    fun neutralEsElTemaPrincipalPorDefecto() {
+    fun neutralConservaSusValores() {
         val tema = Temas.Neutral
         assertEquals("neutral", tema.id)
         assertEquals("Neutral", tema.nombre)
@@ -37,9 +37,29 @@ class TemasTest {
         assertEquals(14, tema.cardRadiusDp)
         assertEquals(4, tema.gridColumns)
         assertTrue(tema.esClaro)
-        // Al instalar se ve Neutral; es el primero de la lista.
-        assertEquals(Temas.Neutral, Temas.porDefecto)
+        // Neutral sigue primero en la lista de Ajustes.
         assertEquals(Temas.Neutral, Temas.lista.first())
+    }
+
+    @Test
+    fun moranaEsElTemaPorDefecto() {
+        val tema = Temas.Morana
+        assertEquals("morana", tema.id)
+        assertEquals("Morana", tema.nombre)
+        assertEquals(Color(0xFF120735), tema.background)
+        assertEquals(Color(0xFF1B0B45), tema.surface)
+        assertEquals(Color(0xFF7C3AED), tema.primary)
+        assertEquals(Color(0xFFFFFFFF), tema.onPrimary)
+        assertEquals(Color(0xFFA78BFA), tema.border)
+        assertEquals(Color(0xFFEDE9FE), tema.text)
+        assertEquals(18, tema.buttonRadiusDp)
+        assertEquals(18, tema.cardRadiusDp)
+        assertEquals(1, tema.cardBorderWidthDp)
+        assertEquals(4, tema.gridColumns)
+        assertTrue(tema.esMorana)
+        // Sin elección guardada se ve Morana; quien ya
+        // eligió otro tema conserva el suyo.
+        assertEquals(Temas.Morana, Temas.porDefecto)
     }
 
     @Test
@@ -87,7 +107,7 @@ class TemasTest {
     @Test
     fun listaDeTemasEnOrden() {
         assertEquals(
-            listOf("Neutral", "SansTill", "10/17", "Plush"),
+            listOf("Neutral", "SansTill", "10/17", "Plush", "Morana"),
             Temas.lista.map { it.nombre }
         )
     }

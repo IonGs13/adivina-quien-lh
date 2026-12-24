@@ -54,15 +54,19 @@ data class TemaApp(
     val fuenteInclinada: Boolean = false,
     // Tema peluche textil: costura punteada, sombras suaves
     // y textura de tela, dibujado en código sin imágenes.
-    val esPeluche: Boolean = false
+    val esPeluche: Boolean = false,
+    // Tema Morana: noche morada con cúpula de cristal,
+    // estrellas, plantas y luces de ciudad, dibujado en
+    // código sin imágenes; letra serif elegante y botón
+    // principal en degradado morado a violeta.
+    val esMorana: Boolean = false
 ) {
     val colorTurno: Color get() = acentoTurno ?: border
 }
 
 object Temas {
-    // Tema principal de la app: simple, neutral y moderno.
-    // Es el que se ve al instalar; quien ya eligió otro tema
-    // conserva su elección guardada.
+    // Tema simple, neutral y moderno. Quien ya eligió un
+    // tema conserva su elección guardada.
     val Neutral = TemaApp(
         id = "neutral",
         nombre = "Neutral",
@@ -169,11 +173,41 @@ object Temas {
         esPeluche = true
     )
 
-    val lista: List<TemaApp> =
-        listOf(Neutral, SansTill, DiezDiecisiete, Plush)
+    // Morana, el tema de Erick: azul marino oscuro con
+    // cúpula de cristal y estrellas, plantas en las
+    // esquinas y luces de ciudad moradas y violetas.
+    // Letra serif elegante, bordes finos morados y
+    // tablero de 4 columnas como el de siempre.
+    val Morana = TemaApp(
+        id = "morana",
+        nombre = "Morana",
+        background = Color(0xFF120735),
+        fondoSecundario = Color(0xFF070218),
+        surface = Color(0xFF1B0B45),
+        primary = Color(0xFF7C3AED),
+        onPrimary = Color(0xFFFFFFFF),
+        secondary = Color(0xFFA78BFA),
+        onSecondary = Color(0xFF1E1040),
+        border = Color(0xFFA78BFA),
+        text = Color(0xFFEDE9FE),
+        textSecondary = Color(0xFFB7A6E8),
+        buttonRadiusDp = 18,
+        cardRadiusDp = 18,
+        cardBorderWidthDp = 1,
+        skewDeg = 0f,
+        eliminatedAlpha = 0.3f,
+        gridColumns = 4,
+        usarSansForgetica = false,
+        acentoTurno = Color(0xFFC084FC),
+        esMorana = true
+    )
 
-    // Neutral es el tema por defecto al instalar.
-    val porDefecto: TemaApp = Neutral
+    val lista: List<TemaApp> =
+        listOf(Neutral, SansTill, DiezDiecisiete, Plush, Morana)
+
+    // Morana es el tema por defecto si no hay elección
+    // guardada; quien ya eligió otro tema conserva el suyo.
+    val porDefecto: TemaApp = Morana
 
     var actual: TemaApp by mutableStateOf(porDefecto)
         private set
@@ -184,7 +218,7 @@ object Temas {
     fun cargar(context: Context, prefs: SharedPreferences) {
         val id = prefs.getString("tema", porDefecto.id)
         // Un id viejo que ya no existe (p. ej. "normal" de la
-        // 3.0) cae al tema principal, Neutral.
+        // 3.0) cae al tema por defecto, Morana.
         actual = lista.firstOrNull { it.id == id } ?: porDefecto
         lista.forEach { tema ->
             if (tema.fuenteAsset != null && tema.id !in fuentes) {
@@ -219,11 +253,33 @@ object Temas {
 
     // Tipografía del tema. SansTill usa Sans Forgetica con
     // inclinación (aproxima su skewX de -7 grados sin romper
-    // el layout); 10/17 usa Ninja Naruto tal cual. Si la
-    // fuente no cargó, SansTill cae a cursiva y 10/17 a la
-    // fuente normal del teléfono.
+    // el layout); 10/17 usa Ninja Naruto tal cual; Morana
+    // usa la serif elegante del teléfono, tipo portada de
+    // libro. Si la fuente no cargó, SansTill cae a cursiva
+    // y 10/17 a la fuente normal del teléfono.
     fun tipografia(tema: TemaApp): Typography {
         val base = Typography()
+        if (tema.esMorana) {
+            fun serif(s: TextStyle): TextStyle =
+                s.copy(fontFamily = FontFamily.Serif)
+            return Typography(
+                displayLarge = serif(base.displayLarge),
+                displayMedium = serif(base.displayMedium),
+                displaySmall = serif(base.displaySmall),
+                headlineLarge = serif(base.headlineLarge),
+                headlineMedium = serif(base.headlineMedium),
+                headlineSmall = serif(base.headlineSmall),
+                titleLarge = serif(base.titleLarge),
+                titleMedium = serif(base.titleMedium),
+                titleSmall = serif(base.titleSmall),
+                bodyLarge = serif(base.bodyLarge),
+                bodyMedium = serif(base.bodyMedium),
+                bodySmall = serif(base.bodySmall),
+                labelLarge = serif(base.labelLarge),
+                labelMedium = serif(base.labelMedium),
+                labelSmall = serif(base.labelSmall)
+            )
+        }
         if (tema.fuenteAsset == null) return base
         val familia = fuentes[tema.id]
             ?: if (tema.usarSansForgetica) FontFamily.Cursive else return base
