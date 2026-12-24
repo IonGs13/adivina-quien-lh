@@ -12,16 +12,17 @@ class TemasTest {
         val tema = Temas.SansTill
         assertEquals("mi_tema", tema.id)
         assertEquals("SansTill", tema.nombre)
-        assertEquals(Color(0xFF0F131D), tema.background)
-        assertEquals(Color(0xFF000000), tema.surface)
-        assertEquals(Color(0xFF818E96), tema.primary)
-        assertEquals(Color(0xFF616161), tema.text)
-        assertEquals(0, tema.buttonRadiusDp)
-        assertEquals(0, tema.cardRadiusDp)
-        assertEquals(3, tema.cardBorderWidthDp)
-        assertEquals(0.1f, tema.eliminatedAlpha)
+        assertEquals(Color(0xFFF3EDE2), tema.background)
+        assertEquals(Color(0xFFFFFCF7), tema.surface)
+        assertEquals(Color(0xFFC4A265), tema.primary)
+        assertEquals(Color(0xFF4A3520), tema.text)
+        assertEquals(14, tema.buttonRadiusDp)
+        assertEquals(16, tema.cardRadiusDp)
+        assertEquals(2, tema.cardBorderWidthDp)
+        assertEquals(0.35f, tema.eliminatedAlpha)
         assertEquals(5, tema.gridColumns)
         assertTrue(tema.usarSansForgetica)
+        assertTrue(tema.esSansTill)
     }
 
     @Test
