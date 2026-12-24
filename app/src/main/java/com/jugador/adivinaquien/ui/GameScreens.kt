@@ -45,6 +45,7 @@ import com.jugador.adivinaquien.ui.lobby.JoinScreen
 import com.jugador.adivinaquien.ui.lobby.LobbyContent
 import com.jugador.adivinaquien.ui.lobby.WaitingScreen
 import com.jugador.adivinaquien.ui.menu.MenuFlotante
+import com.jugador.adivinaquien.ui.menu.OpcionPartida
 import com.jugador.adivinaquien.ui.picker.CategoryScreen
 import com.jugador.adivinaquien.ui.picker.PickerScreen
 import kotlinx.coroutines.delay
@@ -118,6 +119,11 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
     var turnOrder by vm.turnOrder
     var endedMessage by vm.endedMessage
     val assignAcked = vm.assignAcked
+    // Acciones de la partida que el tablero registra para
+    // el menú de las rayitas; vacío fuera de partida.
+    var opcionesPartida by remember {
+        mutableStateOf<List<OpcionPartida>>(emptyList())
+    }
     val chosenIds = vm.chosenIds
     val appScope = rememberCoroutineScope()
 
@@ -575,7 +581,8 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
                             }?.name ?: ""
                         screen = Screen.WINNER
                     },
-                    onExit = { screen = Screen.HOME }
+                    onExit = { screen = Screen.HOME },
+                    onRegistrarAcciones = { opcionesPartida = it }
                 )
             }
         }
@@ -897,7 +904,8 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
                         )
                     }
                 },
-                onExit = { exitToHome() }
+                onExit = { exitToHome() },
+                onRegistrarAcciones = { opcionesPartida = it }
             )
         }
 
@@ -927,7 +935,7 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
             onExit = { exitToHome() }
         )
     }
-    MenuFlotante(prefs)
+    MenuFlotante(prefs, opcionesPartida)
     }
 }
 

@@ -4,6 +4,10 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -180,7 +184,17 @@ internal fun FondoJuego(content: @Composable () -> Unit) {
         if (Temas.actual.esMorana) {
             FondoMorana()
         }
-        content()
+        // El fondo llega de borde a borde (también bajo la
+        // barra transparente), pero el contenido se acomoda
+        // dentro de la zona segura para que nada quede tapado
+        // por la hora, la batería o los botones del teléfono.
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .windowInsetsPadding(WindowInsets.safeDrawing)
+        ) {
+            content()
+        }
     }
 }
 
@@ -416,6 +430,9 @@ internal fun BotonPrincipal(
     texto: String,
     enabled: Boolean = true,
     color: Color = Temas.actual.primary,
+    // Altura del botón; en el tablero se usa más bajito
+    // para que se vean más personajes.
+    alturaDp: Int = 54,
     onClick: () -> Unit
 ) {
     val forma = RoundedCornerShape(Temas.actual.buttonRadiusDp.dp)
@@ -431,9 +448,10 @@ internal fun BotonPrincipal(
             disabledContentColor = TextoSuave
         ),
         shape = forma,
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .height(54.dp)
+            .height(alturaDp.dp)
             .then(
                 when {
                     esPeluche -> Modifier

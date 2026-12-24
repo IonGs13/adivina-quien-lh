@@ -35,10 +35,10 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -78,6 +78,7 @@ import com.jugador.adivinaquien.ui.components.Insignia
 import com.jugador.adivinaquien.ui.components.Morado
 import com.jugador.adivinaquien.ui.components.Tarjeta
 import com.jugador.adivinaquien.ui.components.TextoSuave
+import com.jugador.adivinaquien.ui.menu.OpcionPartida
 import com.jugador.adivinaquien.ui.theme.Temas
 
 // Tableros de deducción y pantallas de ganador, en un teléfono y por WiFi.
@@ -109,7 +110,10 @@ internal fun MpBoardScreen(
     onlineMode: Boolean = false,
     turnPlayerName: String = "",
     isMyTurn: Boolean = true,
-    onPassTurn: (() -> Unit)? = null
+    onPassTurn: (() -> Unit)? = null,
+    // Registra en el menú de las rayitas las acciones que
+    // antes eran botones abajo del tablero.
+    onRegistrarAcciones: (List<OpcionPartida>) -> Unit = {}
 ) {
     var eliminatedIds by remember { mutableStateOf<Set<String>>(emptySet()) }
     var suspectIds by remember { mutableStateOf<Set<String>>(emptySet()) }
@@ -125,6 +129,27 @@ internal fun MpBoardScreen(
     var clueAnswer by remember { mutableStateOf("Sí") }
     val remaining = characters.size - eliminatedIds.size
 
+    // Preguntar, reiniciar descartes e historial ya no son
+    // botones del tablero: viven en el menú de las rayitas
+    // mientras dura la partida, con el mismo comportamiento.
+    val sinDescartes = eliminatedIds.isEmpty()
+    DisposableEffect(sinDescartes) {
+        onRegistrarAcciones(
+            listOf(
+                OpcionPartida("💬 Preguntar en voz alta") {
+                    showClue = true
+                },
+                OpcionPartida("🔄 Reiniciar descartes") {
+                    if (!sinDescartes) confirmReset = true
+                },
+                OpcionPartida("🕐 Historial / Rondas") {
+                    showHistory = true
+                }
+            )
+        )
+        onDispose { onRegistrarAcciones(emptyList()) }
+    }
+
     LaunchedEffect(isMyTurn) {
         if (!isMyTurn) {
             guessMode = false
@@ -136,7 +161,7 @@ internal fun MpBoardScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = 16.dp, vertical = 12.dp)
+                .padding(horizontal = 16.dp, vertical = 8.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
@@ -263,15 +288,11 @@ internal fun MpBoardScreen(
                     }
                 )
             }
-            Spacer(modifier = Modifier.height(12.dp))
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 20.dp))
-                    .background(Tarjeta)
-                    .border(1.dp, Dorado.copy(alpha = 0.35f), RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 20.dp))
-                    .padding(14.dp)
-            ) {
+            Spacer(modifier = Modifier.height(8.dp))
+            // Sin recuadro grande: los botones y textos van
+            // directo sobre el fondo, en una franja bajita
+            // para que se vean más personajes.
+            Column(modifier = Modifier.fillMaxWidth()) {
                 BotonPrincipal(
                     texto = if (guessMode) {
                         "Cancelar adivinanza"
@@ -279,7 +300,8 @@ internal fun MpBoardScreen(
                         "🎯 ¡Ya sé quién soy! Adivinar"
                     },
                     enabled = isMyTurn,
-                    color = if (guessMode) TextoSuave.copy(alpha = 0.55f) else Morado
+                    color = if (guessMode) TextoSuave.copy(alpha = 0.55f) else Morado,
+                    alturaDp = 42
                 ) {
                     guessMode = !guessMode
                     onMessageChange(
@@ -291,7 +313,7 @@ internal fun MpBoardScreen(
                     )
                 }
                 if (!isMyTurn) {
-                    Spacer(modifier = Modifier.height(10.dp))
+                    Spacer(modifier = Modifier.height(6.dp))
                     Text(
                         "Espera tu turno: por ahora solo puedes marcar " +
                             "sospechosos manteniendo pulsado un personaje. " +
@@ -303,78 +325,43 @@ internal fun MpBoardScreen(
                     )
                 }
                 if (isMyTurn && onPassTurn != null) {
-                    Spacer(modifier = Modifier.height(10.dp))
+                    Spacer(modifier = Modifier.height(6.dp))
                     BotonPrincipal(
                         texto = "Ya pregunté · Pasar turno",
-                        color = AcentoTurno
+                        color = AcentoTurno,
+                        alturaDp = 42
                     ) {
                         guessMode = false
                         onPassTurn?.invoke()
                     }
                 }
-                Spacer(modifier = Modifier.height(10.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(
-                        onClick = { showClue = true },
-                        shape = RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 14.dp),
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text(
-                            "💬 Preguntar en voz alta",
-                            textAlign = TextAlign.Center,
-                            style = MaterialTheme.typography.labelMedium
-                        )
-                    }
-                    OutlinedButton(
-                        onClick = {
-                            if (eliminatedIds.isEmpty()) {
-                                // Nada que reiniciar.
-                            } else {
-                                confirmReset = true
-                            }
-                        },
-                        shape = RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 14.dp),
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text(
-                            "🔄 Reiniciar descartes",
-                            textAlign = TextAlign.Center,
-                            style = MaterialTheme.typography.labelMedium
-                        )
-                    }
-                    OutlinedButton(
-                        onClick = { showHistory = true },
-                        shape = RoundedCornerShape(if (Temas.actual.buttonRadiusDp == 0) 0.dp else 14.dp),
-                        modifier = Modifier.weight(1f)
-                    ) {
-                        Text(
-                            "🕐 Historial / Rondas",
-                            textAlign = TextAlign.Center,
-                            style = MaterialTheme.typography.labelMedium
-                        )
-                    }
-                }
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(6.dp))
                 Text(
                     if (isMyTurn) {
-                        "Toca un personaje para descartar · Mantén pulsado " +
-                            "para marcar sospechoso · Pregunta a tus amigos " +
-                            "para adivinar tu personaje asignado"
+                        "Toca para descartar · Mantén para marcar " +
+                            "sospechoso · Pregunta para adivinar"
                     } else {
                         "Mantén pulsado un personaje para marcarlo " +
                             "sospechoso mientras esperas tu turno"
                     },
                     color = TextoSuave,
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.labelSmall,
                     textAlign = TextAlign.Center,
+                    maxLines = 2,
                     modifier = Modifier.fillMaxWidth()
                 )
                 if (onExit != null) {
                     TextButton(
                         onClick = { confirmExit = true },
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(32.dp)
                     ) {
-                        Text("Salir de la partida", color = TextoSuave)
+                        Text(
+                            "Salir de la partida",
+                            color = TextoSuave,
+                            style = MaterialTheme.typography.bodySmall
+                        )
                     }
                 }
             }
@@ -630,7 +617,8 @@ internal fun BoardScreen(
     characters: List<Character>,
     engine: GameEngine,
     onWin: () -> Unit,
-    onExit: () -> Unit
+    onExit: () -> Unit,
+    onRegistrarAcciones: (List<OpcionPartida>) -> Unit = {}
 ) {
     var message by remember { mutableStateOf("") }
     MpBoardScreen(
@@ -655,7 +643,8 @@ internal fun BoardScreen(
         // Modo local, un solo teléfono: siempre es tu turno y
         // no hay botón de pasar turno.
         isMyTurn = true,
-        onPassTurn = null
+        onPassTurn = null,
+        onRegistrarAcciones = onRegistrarAcciones
     )
 }
 

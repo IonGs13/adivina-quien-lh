@@ -7,6 +7,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -37,15 +40,27 @@ import com.jugador.adivinaquien.ui.theme.Temas
 
 private enum class Apartado { NINGUNO, COMO_JUGAR, AJUSTES, INFORMACION }
 
+// Una acción de la partida que vive en el menú de las
+// rayitas (antes era un botón abajo del tablero).
+data class OpcionPartida(val texto: String, val accion: () -> Unit)
+
 // Botón de menú arriba a la derecha, en todas las pantallas.
-// Despliega hacia abajo: Cómo jugar, Ajustes e Información.
+// Despliega hacia abajo: las acciones de la partida (si hay
+// partida en curso), Cómo jugar, Ajustes e Información.
 @Composable
-fun MenuFlotante(prefs: SharedPreferences) {
+fun MenuFlotante(
+    prefs: SharedPreferences,
+    opcionesPartida: List<OpcionPartida> = emptyList()
+) {
     var abierto by remember { mutableStateOf(false) }
     var apartado by remember { mutableStateOf(Apartado.NINGUNO) }
     val tema = Temas.actual
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .windowInsetsPadding(WindowInsets.safeDrawing)
+    ) {
         if (abierto) {
             Box(
                 modifier = Modifier
@@ -88,7 +103,7 @@ fun MenuFlotante(prefs: SharedPreferences) {
                     modifier = Modifier
                         .align(Alignment.TopEnd)
                         .padding(top = 52.dp)
-                        .width(210.dp)
+                        .width(if (opcionesPartida.isEmpty()) 210.dp else 248.dp)
                         .clip(
                             RoundedCornerShape(tema.cardRadiusDp.dp)
                         )
@@ -100,6 +115,23 @@ fun MenuFlotante(prefs: SharedPreferences) {
                         )
                         .padding(vertical = 6.dp)
                 ) {
+                    // Acciones de la partida en curso, con el
+                    // mismo formato de opción del menú.
+                    opcionesPartida.forEach { opcion ->
+                        OpcionMenu(opcion.texto) {
+                            abierto = false
+                            opcion.accion()
+                        }
+                    }
+                    if (opcionesPartida.isNotEmpty()) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 6.dp)
+                                .height(1.dp)
+                                .background(tema.border.copy(alpha = 0.35f))
+                        )
+                    }
                     OpcionMenu("Cómo jugar") {
                         abierto = false
                         apartado = Apartado.COMO_JUGAR
