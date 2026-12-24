@@ -16,6 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -32,6 +33,7 @@ import com.jugador.adivinaquien.game.PlayerLeftResult
 import com.jugador.adivinaquien.network.ClientConnection
 import com.jugador.adivinaquien.network.HostServer
 import com.jugador.adivinaquien.network.protocol.Message
+import com.jugador.adivinaquien.network.protocol.TurnSeqTracker
 import com.jugador.adivinaquien.ui.board.BoardScreen
 import com.jugador.adivinaquien.ui.board.MpBoardScreen
 import com.jugador.adivinaquien.ui.board.MpWinnerScreen
@@ -45,6 +47,7 @@ import com.jugador.adivinaquien.ui.lobby.WaitingScreen
 import com.jugador.adivinaquien.ui.menu.MenuFlotante
 import com.jugador.adivinaquien.ui.picker.CategoryScreen
 import com.jugador.adivinaquien.ui.picker.PickerScreen
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 // Vibración suave cuando te toca el turno.
@@ -120,6 +123,10 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
 
     var confirmExit by remember { mutableStateOf(false) }
 
+    // Cuenta de los avisos de turno: el anfitrión numera cada
+    // aviso y el cliente ignora los que lleguen viejos.
+    val turnSeq = remember { TurnSeqTracker() }
+
     fun currentPlayers(): List<Player> =
         if (isHostMp) hostServer?.players?.value ?: emptyList()
         else lobbyPlayers
@@ -148,7 +155,7 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
         }
     }
 
-    fun broadcastTurn() {
+    fun broadcastTurn(vibrate: Boolean = true) {
         val engineNow = mpEngine ?: return
         currentTurnPlayerId = engineNow.currentTurnPlayerId ?: ""
         turnOrder = engineNow.turnOrder
@@ -156,10 +163,13 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
             Message.TurnUpdate(
                 currentTurnPlayerId = currentTurnPlayerId,
                 turnOrder = turnOrder,
-                players = hostServer?.players?.value ?: emptyList()
+                players = hostServer?.players?.value ?: emptyList(),
+                turnSeq = turnSeq.next()
             )
         )
-        if (currentTurnPlayerId == myPlayerId) vibrateTurn(context)
+        if (vibrate && currentTurnPlayerId == myPlayerId) {
+            vibrateTurn(context)
+        }
     }
 
     fun checkGameplayStarted() {
@@ -173,7 +183,8 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
             hostServer?.broadcast(
                 Message.GameplayStarted(
                     currentTurnPlayerId = currentTurnPlayerId,
-                    turnOrder = turnOrder
+                    turnOrder = turnOrder,
+                    turnSeq = turnSeq.next()
                 )
             )
             if (currentTurnPlayerId == myPlayerId) vibrateTurn(context)
@@ -349,6 +360,21 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
         )
     }
 
+    // Mientras el anfitrión está en el tablero, repite el
+    // aviso de turno cada pocos segundos: si a un teléfono se
+    // le cruzó un aviso, se corrige solo sin esperar al
+    // siguiente cambio de turno.
+    LaunchedEffect(isHostMp, screen) {
+        if (isHostMp && screen == Screen.MP_BOARD) {
+            while (true) {
+                delay(3000)
+                if (mpEngine?.phase == GamePhase.GAMEPLAY) {
+                    broadcastTurn(vibrate = false)
+                }
+            }
+        }
+    }
+
     // Pantalla encendida durante la partida.
     val keepScreenOn = screen == Screen.MP_BOARD ||
         screen == Screen.BOARD || screen == Screen.MP_PICKER ||
@@ -465,7 +491,8 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
                                             Message.GuessWrong(
                                                 message.characterId,
                                                 mpEngine?.currentTurnPlayerId
-                                                    ?: ""
+                                                    ?: "",
+                                                turnSeq.next()
                                             )
                                         )
                                         broadcastTurn()
@@ -591,6 +618,7 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
                             onMessage = { message ->
                                 when (message) {
                                     is Message.RoomJoined -> {
+                                        turnSeq.reset()
                                         myPlayerId = message.playerId
                                         lobbyPlayers = message.players
                                         lobbyStatus = "Ya estás en la sala. " +
@@ -646,27 +674,48 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
                                         screen = Screen.MP_PICKER
                                     }
                                     is Message.GameplayStarted -> {
-                                        currentTurnPlayerId =
-                                            message.currentTurnPlayerId
-                                        turnOrder = message.turnOrder
-                                        if (currentTurnPlayerId == myPlayerId) {
-                                            vibrateTurn(context)
+                                        if (turnSeq.shouldApply(
+                                                message.turnSeq
+                                            )
+                                        ) {
+                                            currentTurnPlayerId =
+                                                message.currentTurnPlayerId
+                                            turnOrder = message.turnOrder
+                                            if (currentTurnPlayerId ==
+                                                myPlayerId
+                                            ) {
+                                                vibrateTurn(context)
+                                            }
+                                            screen = Screen.MP_BOARD
                                         }
-                                        screen = Screen.MP_BOARD
                                     }
                                     is Message.TurnUpdate -> {
-                                        val wasMine =
-                                            currentTurnPlayerId == myPlayerId
-                                        currentTurnPlayerId =
-                                            message.currentTurnPlayerId
-                                        turnOrder = message.turnOrder
-                                        if (message.players.isNotEmpty()) {
-                                            lobbyPlayers = message.players
-                                        }
-                                        if (!wasMine &&
-                                            currentTurnPlayerId == myPlayerId
+                                        // Aviso viejo (llegó fuera de
+                                        // orden): se ignora para no
+                                        // quedarse con el turno
+                                        // anterior.
+                                        if (turnSeq.shouldApply(
+                                                message.turnSeq
+                                            )
                                         ) {
-                                            vibrateTurn(context)
+                                            val wasMine =
+                                                currentTurnPlayerId ==
+                                                    myPlayerId
+                                            currentTurnPlayerId =
+                                                message.currentTurnPlayerId
+                                            turnOrder = message.turnOrder
+                                            if (message.players
+                                                    .isNotEmpty()
+                                            ) {
+                                                lobbyPlayers =
+                                                    message.players
+                                            }
+                                            if (!wasMine &&
+                                                currentTurnPlayerId ==
+                                                myPlayerId
+                                            ) {
+                                                vibrateTurn(context)
+                                            }
                                         }
                                     }
                                     is Message.PlayerLeft -> {
@@ -679,7 +728,10 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
                                                 it.id == message.characterId
                                             }?.name ?: ""
                                         if (message.currentTurnPlayerId
-                                                .isNotEmpty()
+                                                .isNotEmpty() &&
+                                            turnSeq.shouldApply(
+                                                message.turnSeq
+                                            )
                                         ) {
                                             currentTurnPlayerId =
                                                 message.currentTurnPlayerId
@@ -709,6 +761,7 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
                                         screen = Screen.MP_MESSAGE
                                     }
                                     is Message.ReturnToLobby -> {
+                                        turnSeq.reset()
                                         mpMessage = ""
                                         assignedCharacterName = ""
                                         lobbyStatus = "Ya estás en la sala. " +

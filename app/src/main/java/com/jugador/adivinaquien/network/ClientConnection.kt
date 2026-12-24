@@ -139,6 +139,15 @@ class ClientConnection {
         val broker = BrokerSocket("$BROKER_URL/room/$code?role=guest")
         brokerSocket = broker
         var welcomed = false
+        // Cola de recepción: una sola corrutina aplica los
+        // mensajes en el hilo principal y en el orden en que
+        // llegaron, igual que por WiFi. Antes cada mensaje se
+        // lanzaba por su cuenta y podían aplicarse al revés
+        // (un aviso de turno viejo pisaba al nuevo).
+        val incoming = Channel<() -> Unit>(Channel.UNLIMITED)
+        scope.launch(Dispatchers.Main) {
+            for (action in incoming) action()
+        }
         // La escritora: manda en orden lo que se encole.
         scope.launch {
             for (message in queue) {
@@ -171,18 +180,15 @@ class ClientConnection {
                                     )
                                 )
                             }
-                            is BrokerEvent.GameData -> scope.launch {
-                                withContext(Dispatchers.Main) {
-                                    onMessage(
-                                        MessageFraming.decode(event.data)
-                                    )
-                                }
+                            is BrokerEvent.GameData -> {
+                                val message =
+                                    MessageFraming.decode(event.data)
+                                incoming.trySend { onMessage(message) }
                             }
-                            is BrokerEvent.BrokerError -> scope.launch {
-                                withContext(Dispatchers.Main) {
-                                    onMessage(
-                                        Message.ErrorMessage(event.text)
-                                    )
+                            is BrokerEvent.BrokerError -> {
+                                val text = event.text
+                                incoming.trySend {
+                                    onMessage(Message.ErrorMessage(text))
                                 }
                             }
                             is BrokerEvent.HostLeft -> broker.close()
@@ -193,20 +199,21 @@ class ClientConnection {
                         if (!closedByUser &&
                             disconnectedNotified.compareAndSet(false, true)
                         ) {
-                            scope.launch {
-                                withContext(Dispatchers.Main) {
-                                    if (!welcomed) {
-                                        onMessage(
-                                            Message.ErrorMessage(
-                                                "No se pudo conectar al " +
-                                                    "servidor online. " +
-                                                    "Revisa tu internet " +
-                                                    "y el código."
-                                            )
+                            // También en la cola, para que el
+                            // aviso de desconexión no se adelante
+                            // a mensajes que ya llegaron.
+                            incoming.trySend {
+                                if (!welcomed) {
+                                    onMessage(
+                                        Message.ErrorMessage(
+                                            "No se pudo conectar al " +
+                                                "servidor online. " +
+                                                "Revisa tu internet " +
+                                                "y el código."
                                         )
-                                    }
-                                    onDisconnected()
+                                    )
                                 }
+                                onDisconnected()
                             }
                         }
                     }

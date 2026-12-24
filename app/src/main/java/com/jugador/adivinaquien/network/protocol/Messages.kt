@@ -88,7 +88,10 @@ sealed class Message {
     @SerialName("gameplay_started")
     data class GameplayStarted(
         val currentTurnPlayerId: String = "",
-        val turnOrder: List<String> = emptyList()
+        val turnOrder: List<String> = emptyList(),
+        // Número creciente del aviso de turno: sirve para
+        // ignorar avisos viejos que lleguen fuera de orden.
+        val turnSeq: Long = 0
     ) : Message()
 
     // Un cliente intenta adivinar su personaje.
@@ -102,7 +105,8 @@ sealed class Message {
     @SerialName("guess_wrong")
     data class GuessWrong(
         val characterId: String,
-        val currentTurnPlayerId: String = ""
+        val currentTurnPlayerId: String = "",
+        val turnSeq: Long = 0
     ) : Message()
 
     // Un cliente termina su turno sin adivinar. El anfitrión
@@ -124,7 +128,8 @@ sealed class Message {
     data class TurnUpdate(
         val currentTurnPlayerId: String,
         val turnOrder: List<String>,
-        val players: List<Player>
+        val players: List<Player>,
+        val turnSeq: Long = 0
     ) : Message()
 
     // Un jugador se salió. Trae quién era, quiénes quedan y
@@ -163,6 +168,31 @@ sealed class Message {
     @Serializable
     @SerialName("error")
     data class ErrorMessage(val text: String) : Message()
+}
+
+// Lleva la cuenta de los avisos de turno. El anfitrión
+// numera cada aviso (1, 2, 3...) y cada cliente recuerda el
+// último número que aplicó: si llega un aviso con número
+// menor o igual, es viejo (llegó fuera de orden) y se ignora.
+// Así ningún teléfono se queda con el turno anterior.
+class TurnSeqTracker {
+    private var lastApplied: Long = 0
+
+    // Siguiente número, para el anfitrión al mandar un aviso.
+    fun next(): Long = ++lastApplied
+
+    // true si el aviso es nuevo y debe aplicarse.
+    fun shouldApply(seq: Long): Boolean {
+        if (seq <= lastApplied) return false
+        lastApplied = seq
+        return true
+    }
+
+    // Al entrar a otra sala o empezar otra partida, la
+    // cuenta vuelve a cero.
+    fun reset() {
+        lastApplied = 0
+    }
 }
 
 // Convierte mensajes a texto JSON y de vuelta, y los escribe

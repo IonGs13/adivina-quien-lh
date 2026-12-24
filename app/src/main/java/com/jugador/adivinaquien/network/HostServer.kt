@@ -69,6 +69,32 @@ class HostServer(
     // (se salió, se le cayó la red o se le cerró la conexión).
     var onPlayerDisconnected: ((playerId: String, playerName: String) -> Unit)? = null
 
+    // Cola de eventos del juego: los mensajes de los clientes
+    // y los avisos de desconexión se atienden de uno en uno
+    // en el hilo principal, igual que las acciones del propio
+    // anfitrión en su pantalla. Antes cada mensaje se atendía
+    // en el hilo de red que lo recibía y dos mensajes podían
+    // tocar el motor y la pantalla a la vez. Ojo: esto no
+    // escribe en la red; los envíos siguen saliendo por la
+    // cola escritora de cada cliente, en su hilo de red.
+    private val gameEvents = Channel<() -> Unit>(Channel.UNLIMITED)
+
+    init {
+        scope.launch(Dispatchers.Main) {
+            for (event in gameEvents) {
+                try {
+                    event()
+                } catch (e: Exception) {
+                    Log.e("AdivinaQuien", "Error al atender un evento", e)
+                }
+            }
+        }
+    }
+
+    private fun enqueueGameEvent(event: () -> Unit) {
+        gameEvents.trySend(event)
+    }
+
     // Con la sala cerrada ya no entra nadie más: quien intente
     // unirse recibe un aviso y se le cierra la conexión.
     @Volatile
@@ -134,6 +160,7 @@ class HostServer(
             session.closeRaw()
         }
         brokerSocket?.close()
+        gameEvents.close()
         scope.cancel()
     }
 
@@ -180,7 +207,9 @@ class HostServer(
             }
             while (true) {
                 val message = MessageFraming.read(input) ?: break
-                onClientMessage?.invoke(playerId, message)
+                enqueueGameEvent {
+                    onClientMessage?.invoke(playerId, message)
+                }
             }
         } catch (e: Exception) {
             // El cliente se desconectó o hubo un error de red.
@@ -283,10 +312,8 @@ class HostServer(
         // entera se cerró, no salió un jugador.
         if (!stopped) {
             broadcast(Message.PlayersUpdate(_players.value))
-            try {
+            enqueueGameEvent {
                 onPlayerDisconnected?.invoke(playerId, name)
-            } catch (e: Exception) {
-                Log.e("AdivinaQuien", "Error al avisar desconexión", e)
             }
         }
     }
@@ -359,7 +386,9 @@ class HostServer(
         val message = MessageFraming.decode(event.data)
         val knownId = synchronized(brokerPeers) { brokerPeers[event.from] }
         if (knownId != null) {
-            onClientMessage?.invoke(knownId, message)
+            enqueueGameEvent {
+                onClientMessage?.invoke(knownId, message)
+            }
             return
         }
         if (message !is Message.JoinRoom) return

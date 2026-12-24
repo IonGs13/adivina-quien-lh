@@ -4,6 +4,7 @@ import com.jugador.adivinaquien.data.models.Player
 import com.jugador.adivinaquien.network.protocol.Message
 import com.jugador.adivinaquien.network.protocol.MessageFraming
 import com.jugador.adivinaquien.network.protocol.PROTOCOL_VERSION
+import com.jugador.adivinaquien.network.protocol.TurnSeqTracker
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import com.jugador.adivinaquien.network.protocol.roomPasswordMatches
@@ -51,16 +52,18 @@ class ProtocolTest {
             Message.StatusUpdate(mapOf("host" to "listo", "p2" to "eligiendo")),
             Message.GameplayStarted(
                 currentTurnPlayerId = "p2",
-                turnOrder = listOf("host", "p2", "p3")
+                turnOrder = listOf("host", "p2", "p3"),
+                turnSeq = 7
             ),
             Message.GuessCharacter("c4"),
-            Message.GuessWrong("c4", currentTurnPlayerId = "p3"),
+            Message.GuessWrong("c4", currentTurnPlayerId = "p3", turnSeq = 8),
             Message.PassTurn,
             Message.LeaveRoom,
             Message.TurnUpdate(
                 currentTurnPlayerId = "p3",
                 turnOrder = listOf("host", "p2", "p3"),
-                players = players
+                players = players,
+                turnSeq = 9
             ),
             Message.PlayerLeft(
                 playerId = "p3",
@@ -93,8 +96,39 @@ class ProtocolTest {
     }
 
     @Test
-    fun `la version del protocolo es la 28`() {
-        assertEquals(28, PROTOCOL_VERSION)
+    fun `la version del protocolo es la 29`() {
+        assertEquals(29, PROTOCOL_VERSION)
+    }
+
+    @Test
+    fun `un aviso de turno viejo se ignora`() {
+        val tracker = TurnSeqTracker()
+        // Avisos en orden: se aplican.
+        assertTrue(tracker.shouldApply(1))
+        assertTrue(tracker.shouldApply(2))
+        assertTrue(tracker.shouldApply(3))
+        // Un aviso viejo que llega tarde no pisa al nuevo.
+        assertFalse(tracker.shouldApply(2))
+        assertFalse(tracker.shouldApply(3))
+        assertFalse(tracker.shouldApply(1))
+        // El siguiente aviso nuevo sí se aplica.
+        assertTrue(tracker.shouldApply(4))
+    }
+
+    @Test
+    fun `el anfitrion numera los avisos en orden creciente`() {
+        val host = TurnSeqTracker()
+        assertEquals(1L, host.next())
+        assertEquals(2L, host.next())
+        assertEquals(3L, host.next())
+    }
+
+    @Test
+    fun `al reiniciar la cuenta se aceptan avisos desde el uno`() {
+        val tracker = TurnSeqTracker()
+        assertTrue(tracker.shouldApply(10))
+        tracker.reset()
+        assertTrue(tracker.shouldApply(1))
     }
 
     @Test

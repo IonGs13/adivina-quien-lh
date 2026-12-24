@@ -2,9 +2,11 @@ package com.jugador.adivinaquien.network.protocol
 
 // Versión que los teléfonos comparan al entrar a una sala para
 // asegurarse de que todos tienen la misma versión de la aplicación.
-// Debe coincidir con versionCode en app/build.gradle.kts: al publicar
-// una versión nueva se actualizan los dos números a la vez.
-const val PROTOCOL_VERSION = 28
+// Sube solo cuando cambia el protocolo de mensajes (por
+// ejemplo al agregar un campo nuevo), para que nadie juegue
+// mezclando versiones que no se entienden. La 29 agregó el
+// número de aviso de turno (turnSeq).
+const val PROTOCOL_VERSION = 29
 
 // Puerto fijo de la sala: así, para entrar por IP (por ejemplo
 // con una VPN como Tailscale), basta escribir la IP del

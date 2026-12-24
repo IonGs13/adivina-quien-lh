@@ -18,8 +18,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -31,7 +29,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -49,6 +46,13 @@ fun MenuFlotante(prefs: SharedPreferences) {
     val tema = Temas.actual
 
     Box(modifier = Modifier.fillMaxSize()) {
+        if (abierto) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .clickable { abierto = false }
+            )
+        }
         Box(
             modifier = Modifier
                 .align(Alignment.TopEnd)
@@ -56,6 +60,7 @@ fun MenuFlotante(prefs: SharedPreferences) {
         ) {
             Box(
                 modifier = Modifier
+                    .align(Alignment.TopEnd)
                     .size(44.dp)
                     .clip(RoundedCornerShape(tema.buttonRadiusDp.dp))
                     .background(tema.surface)
@@ -63,7 +68,7 @@ fun MenuFlotante(prefs: SharedPreferences) {
                         1.dp, tema.border.copy(alpha = 0.6f),
                         RoundedCornerShape(tema.buttonRadiusDp.dp)
                     )
-                    .clickable { abierto = true },
+                    .clickable { abierto = !abierto },
                 contentAlignment = Alignment.Center
             ) {
                 Text(
@@ -73,31 +78,41 @@ fun MenuFlotante(prefs: SharedPreferences) {
                     fontWeight = FontWeight.Bold
                 )
             }
-            DropdownMenu(
-                expanded = abierto,
-                onDismissRequest = { abierto = false }
-            ) {
-                DropdownMenuItem(
-                    text = { Text("Cómo jugar") },
-                    onClick = {
+            if (abierto) {
+                // Recuadro del menú con el mismo formato que
+                // las tarjetas del tema: mismas esquinas,
+                // borde y fondo. Antes era el menú de fábrica
+                // de Material, que cambiaba de color y letra
+                // pero no de forma.
+                Column(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(top = 52.dp)
+                        .width(210.dp)
+                        .clip(
+                            RoundedCornerShape(tema.cardRadiusDp.dp)
+                        )
+                        .background(tema.surface)
+                        .border(
+                            tema.cardBorderWidthDp.dp,
+                            tema.border.copy(alpha = 0.6f),
+                            RoundedCornerShape(tema.cardRadiusDp.dp)
+                        )
+                        .padding(vertical = 6.dp)
+                ) {
+                    OpcionMenu("Cómo jugar") {
                         abierto = false
                         apartado = Apartado.COMO_JUGAR
                     }
-                )
-                DropdownMenuItem(
-                    text = { Text("Ajustes") },
-                    onClick = {
+                    OpcionMenu("Ajustes") {
                         abierto = false
                         apartado = Apartado.AJUSTES
                     }
-                )
-                DropdownMenuItem(
-                    text = { Text("Información") },
-                    onClick = {
+                    OpcionMenu("Información") {
                         abierto = false
                         apartado = Apartado.INFORMACION
                     }
-                )
+                }
             }
         }
     }
@@ -108,6 +123,22 @@ fun MenuFlotante(prefs: SharedPreferences) {
         Apartado.INFORMACION -> DialogoInformacion { apartado = Apartado.NINGUNO }
         Apartado.NINGUNO -> Unit
     }
+}
+
+// Una opción del menú de las rayitas, con el color de
+// texto del tema.
+@Composable
+private fun OpcionMenu(texto: String, onClick: () -> Unit) {
+    val tema = Temas.actual
+    Text(
+        texto,
+        color = tema.secondary,
+        style = MaterialTheme.typography.bodyLarge,
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onClick() }
+            .padding(horizontal = 16.dp, vertical = 12.dp)
+    )
 }
 
 @Composable
@@ -189,21 +220,6 @@ private fun FilaTema(tema: TemaApp, elegido: Boolean, onClick: () -> Unit) {
             .padding(horizontal = 12.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // Muestra de colores del tema.
-        listOf(tema.background, tema.primary, tema.border).forEach { color ->
-            Box(
-                modifier = Modifier
-                    .size(18.dp)
-                    .clip(RoundedCornerShape(tema.cardRadiusDp.dp))
-                    .background(color)
-                    .border(
-                        1.dp, Color.White.copy(alpha = 0.35f),
-                        RoundedCornerShape(tema.cardRadiusDp.dp)
-                    )
-            )
-            Spacer(modifier = Modifier.width(6.dp))
-        }
-        Spacer(modifier = Modifier.width(6.dp))
         Text(
             tema.nombre,
             color = tema.secondary,
