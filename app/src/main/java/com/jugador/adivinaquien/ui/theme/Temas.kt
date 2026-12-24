@@ -59,7 +59,11 @@ data class TemaApp(
     // estrellas, plantas y luces de ciudad, dibujado en
     // código sin imágenes; letra serif elegante y botón
     // principal en degradado morado a violeta.
-    val esMorana: Boolean = false
+    val esMorana: Boolean = false,
+    // Tema Bosque de Jahir: verdes oscuros con dorado,
+    // luna, luciérnagas y pinos dibujados en código
+    // sin imágenes.
+    val esBosque: Boolean = false
 ) {
     val colorTurno: Color get() = acentoTurno ?: border
 }
@@ -202,8 +206,35 @@ object Temas {
         esMorana = true
     )
 
+    // Bosque, el tema de Jahir: verdes oscuros elegantes
+    // con dorado, que combina con el marco dorado de las
+    // tarjetas. Tablero de 4 columnas como el de siempre.
+    val Bosque = TemaApp(
+        id = "bosque",
+        nombre = "Bosque",
+        background = Color(0xFF0A2116),
+        fondoSecundario = Color(0xFF1B4332),
+        surface = Color(0xFF173B2A),
+        primary = Color(0xFFC9A227),
+        onPrimary = Color(0xFF1A1200),
+        secondary = Color(0xFF95D5B2),
+        onSecondary = Color(0xFF0A2116),
+        border = Color(0xFFD4AF37),
+        text = Color(0xFFF2F7ED),
+        textSecondary = Color(0xFFB7D8C2),
+        buttonRadiusDp = 16,
+        cardRadiusDp = 16,
+        cardBorderWidthDp = 1,
+        skewDeg = 0f,
+        eliminatedAlpha = 0.3f,
+        gridColumns = 4,
+        usarSansForgetica = false,
+        acentoTurno = Color(0xFFD4AF37),
+        esBosque = true
+    )
+
     val lista: List<TemaApp> =
-        listOf(Neutral, SansTill, DiezDiecisiete, Plush, Morana)
+        listOf(Neutral, SansTill, DiezDiecisiete, Plush, Morana, Bosque)
 
     // Morana es el tema por defecto si no hay elección
     // guardada; quien ya eligió otro tema conserva el suyo.
