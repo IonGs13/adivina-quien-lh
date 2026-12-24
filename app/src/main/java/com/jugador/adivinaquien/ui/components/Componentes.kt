@@ -17,6 +17,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -29,7 +30,7 @@ import com.jugador.adivinaquien.ui.theme.Temas
 // para que ese archivo se vaya partiendo en piezas chicas, sin
 // cambiar cómo se ve ni cómo se juega la aplicación.
 
-// Los colores salen del tema elegido (Neutral, SansTill o 10/17);
+// Los colores salen del tema elegido (Neutral, SansTill, 10/17 o Plush);
 // al cambiar de tema, toda la app se repinta al momento.
 internal val FondoA: Color get() = Temas.actual.background
 internal val FondoB: Color get() = Temas.actual.fondoSecundario
@@ -64,6 +65,33 @@ internal fun FondoJuego(content: @Composable () -> Unit) {
                         strokeWidth = trazo
                     )
                     x += paso
+                }
+            }
+        }
+        if (Temas.actual.esPeluche) {
+            // Textura de tela sutil: trama cruzada apenas
+            // visible y puntos suaves, sin imágenes.
+            Canvas(modifier = Modifier.fillMaxSize()) {
+                val paso = 10.dp.toPx()
+                var x = 0f
+                while (x < size.width) {
+                    drawLine(
+                        color = Color.White.copy(alpha = 0.05f),
+                        start = Offset(x, 0f),
+                        end = Offset(x, size.height),
+                        strokeWidth = 1.5f
+                    )
+                    x += paso
+                }
+                var y = 0f
+                while (y < size.height) {
+                    drawLine(
+                        color = Color.White.copy(alpha = 0.05f),
+                        start = Offset(0f, y),
+                        end = Offset(size.width, y),
+                        strokeWidth = 1.5f
+                    )
+                    y += paso
                 }
             }
         }
@@ -107,6 +135,18 @@ internal fun BotonPrincipal(
         modifier = Modifier
             .fillMaxWidth()
             .height(54.dp)
+            .then(
+                if (Temas.actual.esPeluche) {
+                    Modifier.shadow(
+                        elevation = 8.dp,
+                        shape = RoundedCornerShape(
+                            Temas.actual.buttonRadiusDp.dp
+                        )
+                    )
+                } else {
+                    Modifier
+                }
+            )
     ) { Text(texto, fontWeight = FontWeight.Bold) }
 }
 

@@ -717,6 +717,13 @@ internal fun CharacterGrid(
             Card(
                 colors = CardDefaults.cardColors(containerColor = Tarjeta),
                 shape = RoundedCornerShape(Temas.actual.cardRadiusDp.dp),
+                elevation = CardDefaults.cardElevation(
+                    defaultElevation = if (Temas.actual.esPeluche) {
+                        8.dp
+                    } else {
+                        1.dp
+                    }
+                ),
                 modifier = Modifier
                     .combinedClickable(
                         onClick = { onCharacterClick(character) },
@@ -768,6 +775,41 @@ internal fun CharacterGrid(
                                 )
                             )
                     )
+                    if (Temas.actual.esPeluche) {
+                        // Costura punteada de peluche, por
+                        // dentro del borde de la tarjeta.
+                        Box(
+                            modifier = Modifier
+                                .matchParentSize()
+                                .drawBehind {
+                                    val inset = 5.dp.toPx()
+                                    drawRoundRect(
+                                        color = Color.White
+                                            .copy(alpha = 0.75f),
+                                        topLeft = Offset(inset, inset),
+                                        size = androidx.compose.ui
+                                            .geometry.Size(
+                                                size.width - inset * 2,
+                                                size.height - inset * 2
+                                            ),
+                                        cornerRadius = CornerRadius(
+                                            (Temas.actual.cardRadiusDp - 4)
+                                                .dp.toPx()
+                                        ),
+                                        style = Stroke(
+                                            width = 2.dp.toPx(),
+                                            pathEffect = PathEffect
+                                                .dashPathEffect(
+                                                    floatArrayOf(
+                                                        7.dp.toPx(),
+                                                        5.dp.toPx()
+                                                    )
+                                                )
+                                        )
+                                    )
+                                }
+                        )
+                    }
                     Text(
                         text = character.name,
                         textAlign = TextAlign.Center,

@@ -51,7 +51,10 @@ data class TemaApp(
     // y nombre del archivo ya decodificado en la caché.
     val fuenteAsset: String? = null,
     val fuenteArchivo: String? = null,
-    val fuenteInclinada: Boolean = false
+    val fuenteInclinada: Boolean = false,
+    // Tema peluche textil: costura punteada, sombras suaves
+    // y textura de tela, dibujado en código sin imágenes.
+    val esPeluche: Boolean = false
 ) {
     val colorTurno: Color get() = acentoTurno ?: border
 }
@@ -139,7 +142,35 @@ object Temas {
         fuenteArchivo = "njnaruto.ttf"
     )
 
-    val lista: List<TemaApp> = listOf(Neutral, SansTill, DiezDiecisiete)
+    // Peluche textil, con los valores exactos de Jony:
+    // lila, rosa y cian, todo muy redondeado, tablero de
+    // 5 columnas y fuente normal del teléfono.
+    val Plush = TemaApp(
+        id = "plush",
+        nombre = "Plush",
+        background = Color(0xFFD699FF),
+        fondoSecundario = Color(0xFFE8BFFF),
+        surface = Color(0xFFFF8AF1),
+        primary = Color(0xFF00FFFF),
+        onPrimary = Color(0xFF0000FF),
+        secondary = Color(0xFFA800EB),
+        onSecondary = Color(0xFFFFFFFF),
+        border = Color(0xFF00FFFF),
+        text = Color(0xFF3F0069),
+        textSecondary = Color(0xFF0000FF),
+        buttonRadiusDp = 26,
+        cardRadiusDp = 26,
+        cardBorderWidthDp = 4,
+        skewDeg = 0f,
+        eliminatedAlpha = 0.76f,
+        gridColumns = 5,
+        usarSansForgetica = false,
+        esClaro = true,
+        esPeluche = true
+    )
+
+    val lista: List<TemaApp> =
+        listOf(Neutral, SansTill, DiezDiecisiete, Plush)
 
     // Neutral es el tema por defecto al instalar.
     val porDefecto: TemaApp = Neutral

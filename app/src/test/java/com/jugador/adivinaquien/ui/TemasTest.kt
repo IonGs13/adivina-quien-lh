@@ -63,9 +63,31 @@ class TemasTest {
     }
 
     @Test
+    fun plushConservaLosValoresDeJony() {
+        val tema = Temas.Plush
+        assertEquals("plush", tema.id)
+        assertEquals("Plush", tema.nombre)
+        assertEquals(Color(0xFFD699FF), tema.background)
+        assertEquals(Color(0xFFFF8AF1), tema.surface)
+        assertEquals(Color(0xFF00FFFF), tema.primary)
+        assertEquals(Color(0xFF0000FF), tema.onPrimary)
+        assertEquals(Color(0xFFA800EB), tema.secondary)
+        assertEquals(Color(0xFF00FFFF), tema.border)
+        assertEquals(Color(0xFF3F0069), tema.text)
+        assertEquals(Color(0xFF0000FF), tema.textSecondary)
+        assertEquals(26, tema.buttonRadiusDp)
+        assertEquals(26, tema.cardRadiusDp)
+        assertEquals(4, tema.cardBorderWidthDp)
+        assertEquals(0.76f, tema.eliminatedAlpha)
+        assertEquals(5, tema.gridColumns)
+        assertTrue(tema.esPeluche)
+        assertTrue(tema.esClaro)
+    }
+
+    @Test
     fun listaDeTemasEnOrden() {
         assertEquals(
-            listOf("Neutral", "SansTill", "10/17"),
+            listOf("Neutral", "SansTill", "10/17", "Plush"),
             Temas.lista.map { it.nombre }
         )
     }
