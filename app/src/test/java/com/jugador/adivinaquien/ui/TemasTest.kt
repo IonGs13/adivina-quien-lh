@@ -5,6 +5,8 @@ import com.jugador.adivinaquien.ui.theme.Temas
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
+import java.util.Base64
 
 class TemasTest {
     @Test
@@ -128,5 +130,36 @@ class TemasTest {
             listOf("Neutral", "SansTill", "10/17", "Plush", "Morana", "Bosque"),
             Temas.lista.map { it.nombre }
         )
+    }
+
+    @Test
+    fun texturasPelucheDelPrototipoEstanDentroYValidas() {
+        // Prototipo 4.1: texturas de peluche como imagen para
+        // la pantalla de inicio con Plush, dentro de la app.
+        val dir = listOf(
+            File("src/main/assets/texturas"),
+            File("app/src/main/assets/texturas")
+        ).firstOrNull { it.isDirectory }
+            ?: error("No se encontró la carpeta de texturas")
+        listOf("fondo", "cian", "rosa", "rosa_claro", "campo")
+            .forEach { nombre ->
+                val archivo = File(dir, "plush_$nombre.webp.b64")
+                assertTrue("Falta la textura $nombre", archivo.isFile)
+                val bytes = Base64.getMimeDecoder()
+                    .decode(archivo.readText())
+                assertTrue(
+                    "La textura $nombre está vacía",
+                    bytes.size > 1000
+                )
+                // Cabecera WebP: RIFF....WEBP
+                assertEquals(
+                    "RIFF",
+                    String(bytes.copyOfRange(0, 4), Charsets.US_ASCII)
+                )
+                assertEquals(
+                    "WEBP",
+                    String(bytes.copyOfRange(8, 12), Charsets.US_ASCII)
+                )
+            }
     }
 }

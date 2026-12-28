@@ -153,7 +153,7 @@ private fun obtenerTexturaPeluche(colorBase: Color): androidx.compose.ui.graphic
     return resultado
 }
 
-private fun DrawScope.dibujarCosturaPeluche(
+internal fun DrawScope.dibujarCosturaPeluche(
     insetPx: Float,
     radioPx: Float,
     color: Color,
@@ -248,7 +248,10 @@ internal fun Modifier.superficiePeluche(
 // FONDO GENERAL
 // ============================================================
 @Composable
-internal fun FondoJuego(content: @Composable () -> Unit) {
+internal fun FondoJuego(
+    prototipoPlushFoto: Boolean = false,
+    content: @Composable () -> Unit
+) {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -274,7 +277,11 @@ internal fun FondoJuego(content: @Composable () -> Unit) {
             FondoPorcelana()
         }
         if (Temas.actual.esPeluche) {
-            val textura = remember { obtenerTexturaPeluche(FondoA) }
+            val texturaFoto = rememberTexturaPelucheFoto(
+                if (prototipoPlushFoto) "fondo" else null
+            )
+            val textura = texturaFoto
+                ?: remember { obtenerTexturaPeluche(FondoA) }
             Canvas(modifier = Modifier.fillMaxSize()) {
                 val furBrush = ShaderBrush(
                     ImageShader(textura, TileMode.Mirror, TileMode.Mirror)
@@ -560,12 +567,16 @@ internal fun BotonPrincipal(
     enabled: Boolean = true,
     color: Color = Temas.actual.primary,
     alturaDp: Int = 54,
+    texturaFoto: String? = null,
     onClick: () -> Unit
 ) {
     val forma = RoundedCornerShape(Temas.actual.buttonRadiusDp.dp)
     val esPeluche = Temas.actual.esPeluche
     val esMorana = Temas.actual.esMorana
     val esSansTill = Temas.actual.esSansTill
+    val texturaBotonFoto = rememberTexturaPelucheFoto(
+        if (esPeluche) texturaFoto else null
+    )
     Button(
         onClick = onClick,
         enabled = enabled,
@@ -587,6 +598,13 @@ internal fun BotonPrincipal(
                         elevacion = if (enabled) 7.dp else 2.dp,
                         esPrincipal = enabled
                     )
+                    esPeluche && texturaFoto != null ->
+                        Modifier.superficiePelucheFoto(
+                            textura = if (enabled) texturaBotonFoto else null,
+                            colorBase = if (enabled) color else Color(0xFFD7B8F0),
+                            radioDp = Temas.actual.buttonRadiusDp,
+                            elevacion = if (enabled) 9.dp else 2.dp
+                        )
                     esPeluche -> Modifier.superficiePeluche(
                         colorBase = if (enabled) color else Color(0xFFD7B8F0),
                         radioDp = Temas.actual.buttonRadiusDp,
@@ -699,10 +717,15 @@ internal fun BotonPelucheRedondo(
     tamanoDp: Int = 62,
     fontSizeSp: Int = 26,
     colorTexto: Color = Color(0xFF3F0069),
+    texturaFoto: String? = null,
     onClick: (() -> Unit)? = null
 ) {
     val forma = CircleShape
-    val textura = remember(colorBase) { obtenerTexturaPeluche(colorBase) }
+    val texturaFotoBitmap = rememberTexturaPelucheFoto(
+        if (Temas.actual.esPeluche) texturaFoto else null
+    )
+    val textura = texturaFotoBitmap
+        ?: remember(colorBase) { obtenerTexturaPeluche(colorBase) }
     Box(
         contentAlignment = Alignment.Center,
         modifier = Modifier
@@ -779,11 +802,15 @@ internal fun SelectorPeluche(
     esIzquierda: Boolean,
     colorActivo: Color = Color(0xFF00FFFF),
     colorInactivo: Color = Color(0xFFFF8AF1),
+    foto: Boolean = false,
     onIzquierda: () -> Unit,
     onDerecha: () -> Unit
 ) {
     val forma = RoundedCornerShape(24.dp)
-    val texturaRosa = remember(colorInactivo) { obtenerTexturaPeluche(colorInactivo) }
+    val texturaRosaFoto = rememberTexturaPelucheFoto(if (foto) "rosa" else null)
+    val texturaCianFoto = rememberTexturaPelucheFoto(if (foto) "cian" else null)
+    val texturaRosa = texturaRosaFoto
+        ?: remember(colorInactivo) { obtenerTexturaPeluche(colorInactivo) }
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -820,7 +847,16 @@ internal fun SelectorPeluche(
                     .padding(4.dp)
                     .then(
                         if (esIzquierda) {
-                            Modifier.superficiePeluche(colorBase = colorActivo, radioDp = 20, elevacion = 4.dp)
+                            if (foto) {
+                                Modifier.superficiePelucheFoto(
+                                    textura = texturaCianFoto,
+                                    colorBase = colorActivo,
+                                    radioDp = 20,
+                                    elevacion = 4.dp
+                                )
+                            } else {
+                                Modifier.superficiePeluche(colorBase = colorActivo, radioDp = 20, elevacion = 4.dp)
+                            }
                         } else Modifier
                     )
                     .clickable(
@@ -844,7 +880,16 @@ internal fun SelectorPeluche(
                     .padding(4.dp)
                     .then(
                         if (!esIzquierda) {
-                            Modifier.superficiePeluche(colorBase = colorActivo, radioDp = 20, elevacion = 4.dp)
+                            if (foto) {
+                                Modifier.superficiePelucheFoto(
+                                    textura = texturaCianFoto,
+                                    colorBase = colorActivo,
+                                    radioDp = 20,
+                                    elevacion = 4.dp
+                                )
+                            } else {
+                                Modifier.superficiePeluche(colorBase = colorActivo, radioDp = 20, elevacion = 4.dp)
+                            }
                         } else Modifier
                     )
                     .clickable(
@@ -868,10 +913,13 @@ internal fun SelectorPeluche(
 internal fun CampoNombrePeluche(
     valor: String,
     etiqueta: String,
+    foto: Boolean = false,
     onValueChange: (String) -> Unit
 ) {
     val forma = RoundedCornerShape(16.dp)
-    val textura = remember { obtenerTexturaPeluche(Color(0xFFE6BAFF)) }
+    val texturaFoto = rememberTexturaPelucheFoto(if (foto) "campo" else null)
+    val textura = texturaFoto
+        ?: remember { obtenerTexturaPeluche(Color(0xFFE6BAFF)) }
     TextField(
         value = valor,
         onValueChange = onValueChange,
@@ -896,7 +944,7 @@ internal fun CampoNombrePeluche(
                         drawRoundRect(
                             brush = ShaderBrush(ImageShader(textura, TileMode.Mirror, TileMode.Mirror)),
                             cornerRadius = CornerRadius(16.dp.toPx(), 16.dp.toPx()),
-                            alpha = 0.30f
+                            alpha = if (texturaFoto != null) 0.85f else 0.30f
                         )
                         drawRoundRect(
                             brush = Brush.verticalGradient(

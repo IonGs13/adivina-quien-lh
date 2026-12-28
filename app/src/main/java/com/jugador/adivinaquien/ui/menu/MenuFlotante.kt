@@ -35,6 +35,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.jugador.adivinaquien.ui.components.rememberTexturaPelucheFoto
+import com.jugador.adivinaquien.ui.components.superficiePelucheFoto
 import com.jugador.adivinaquien.ui.theme.TemaApp
 import com.jugador.adivinaquien.ui.theme.Temas
 
@@ -50,11 +52,17 @@ data class OpcionPartida(val texto: String, val accion: () -> Unit)
 @Composable
 fun MenuFlotante(
     prefs: SharedPreferences,
-    opcionesPartida: List<OpcionPartida> = emptyList()
+    opcionesPartida: List<OpcionPartida> = emptyList(),
+    // Prototipo 4.1: botón con textura de peluche como
+    // imagen, solo en la pantalla de inicio con Plush.
+    prototipoPlushFoto: Boolean = false
 ) {
     var abierto by remember { mutableStateOf(false) }
     var apartado by remember { mutableStateOf(Apartado.NINGUNO) }
     val tema = Temas.actual
+    val texturaMenuFoto = rememberTexturaPelucheFoto(
+        if (prototipoPlushFoto && tema.esPeluche) "rosa" else null
+    )
 
     Box(
         modifier = Modifier
@@ -77,11 +85,23 @@ fun MenuFlotante(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .size(44.dp)
-                    .clip(RoundedCornerShape(tema.buttonRadiusDp.dp))
-                    .background(tema.surface)
-                    .border(
-                        1.dp, tema.border.copy(alpha = 0.6f),
-                        RoundedCornerShape(tema.buttonRadiusDp.dp)
+                    .then(
+                        if (texturaMenuFoto != null) {
+                            Modifier.superficiePelucheFoto(
+                                textura = texturaMenuFoto,
+                                colorBase = tema.surface,
+                                radioDp = 22,
+                                elevacion = 6.dp
+                            )
+                        } else {
+                            Modifier
+                                .clip(RoundedCornerShape(tema.buttonRadiusDp.dp))
+                                .background(tema.surface)
+                                .border(
+                                    1.dp, tema.border.copy(alpha = 0.6f),
+                                    RoundedCornerShape(tema.buttonRadiusDp.dp)
+                                )
+                        }
                     )
                     .clickable { abierto = !abierto },
                 contentAlignment = Alignment.Center

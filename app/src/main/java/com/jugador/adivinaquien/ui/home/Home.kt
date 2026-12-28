@@ -51,7 +51,8 @@ import com.jugador.adivinaquien.ui.components.SelectorPeluche
 import com.jugador.adivinaquien.ui.components.SelectorPorcelana
 import com.jugador.adivinaquien.ui.components.Tarjeta
 import com.jugador.adivinaquien.ui.components.TextoSuave
-import com.jugador.adivinaquien.ui.components.superficiePeluche
+import com.jugador.adivinaquien.ui.components.rememberTexturaPelucheFoto
+import com.jugador.adivinaquien.ui.components.superficiePelucheFoto
 import com.jugador.adivinaquien.ui.theme.Temas
 
 @Composable
@@ -69,8 +70,16 @@ internal fun HomeScreen(
     val nameOk = playerName.isNotBlank()
     val esPeluche = Temas.actual.esPeluche
     val esSansTill = Temas.actual.esSansTill
+    // Prototipo 4.1: texturas de peluche como imagen, solo
+    // en esta pantalla de inicio y solo con el tema Plush.
+    val texturaRosaFoto = rememberTexturaPelucheFoto(
+        if (esPeluche) "rosa" else null
+    )
+    val texturaRosaClaroFoto = rememberTexturaPelucheFoto(
+        if (esPeluche) "rosa_claro" else null
+    )
 
-    FondoJuego {
+    FondoJuego(prototipoPlushFoto = esPeluche) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -91,6 +100,7 @@ internal fun HomeScreen(
                 esPeluche -> {
                     BotonPelucheRedondo(
                         texto = "?",
+                        texturaFoto = "cian",
                         colorBase = Color(0xFF28E0E0),
                         tamanoDp = 78,
                         fontSizeSp = 34,
@@ -191,6 +201,7 @@ internal fun HomeScreen(
                 }
                 esPeluche -> {
                     SelectorPeluche(
+                        foto = true,
                         izquierda = "WiFi Local",
                         derecha = "Online",
                         esIzquierda = !onlineMode,
@@ -274,6 +285,7 @@ internal fun HomeScreen(
                 }
                 esPeluche -> {
                     CampoNombrePeluche(
+                        foto = true,
                         valor = playerName,
                         etiqueta = "Tu nombre",
                         onValueChange = onPlayerNameChange
@@ -315,7 +327,8 @@ internal fun HomeScreen(
             BotonPrincipal(
                 texto = "Crear sala",
                 enabled = nameOk,
-                color = if (esPeluche) Color(0xFF00FFFF) else Morado
+                color = if (esPeluche) Color(0xFF00FFFF) else Morado,
+                texturaFoto = if (esPeluche) "cian" else null
             ) {
                 onCreateRoom()
             }
@@ -336,7 +349,8 @@ internal fun HomeScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(54.dp)
-                        .superficiePeluche(
+                        .superficiePelucheFoto(
+                            textura = if (nameOk) texturaRosaFoto else null,
                             colorBase = Color(0xFFFF8AF1),
                             radioDp = 26,
                             elevacion = if (nameOk) 8.dp else 2.dp
@@ -363,7 +377,8 @@ internal fun HomeScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(54.dp)
-                        .superficiePeluche(
+                        .superficiePelucheFoto(
+                            textura = texturaRosaClaroFoto,
                             colorBase = Color(0xFFFFC4FB),
                             radioDp = 26,
                             elevacion = 8.dp

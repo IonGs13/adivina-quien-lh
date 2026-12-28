@@ -935,7 +935,11 @@ fun AdivinaQuienApp(vm: AppViewModel = viewModel()) {
             onExit = { exitToHome() }
         )
     }
-    MenuFlotante(prefs, opcionesPartida)
+    MenuFlotante(
+        prefs,
+        opcionesPartida,
+        prototipoPlushFoto = screen == Screen.HOME
+    )
     }
 }
 
